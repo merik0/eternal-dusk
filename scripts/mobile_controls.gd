@@ -10,6 +10,7 @@ var _joystick_center: Vector2 = Vector2.ZERO
 var _knob_position: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	add_to_group("mobile_controls")
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_joystick_center = Vector2(edge_margin + joystick_radius, size.y - edge_margin - joystick_radius)
 	_knob_position = _joystick_center
@@ -37,6 +38,9 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag and event.index == _active_touch:
 		_update_stick(event.position)
 		get_viewport().set_input_as_handled()
+
+func get_movement_vector() -> Vector2:
+	return movement_vector
 
 func _is_in_joystick_area(point: Vector2) -> bool:
 	return point.x <= size.x * 0.5 and point.y >= size.y * 0.45
