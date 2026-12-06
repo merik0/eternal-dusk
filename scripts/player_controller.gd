@@ -6,6 +6,8 @@ extends CharacterBody3D
 var _mobile_controls: Control
 
 func _ready() -> void:
+	# Wait one frame so the mobile UI has joined its group before looking it up.
+	await get_tree().process_frame
 	_mobile_controls = get_tree().get_first_node_in_group("mobile_controls") as Control
 
 func _physics_process(delta: float) -> void:
