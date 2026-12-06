@@ -5,6 +5,7 @@ config_version=5
 
 [application]
 config/name="Eternal Dusk"
+config/icon="res://assets/ui/eternal_dusk_emblem.svg"
 run/main_scene="res://scenes/main_menu.tscn"
 
 [display]
