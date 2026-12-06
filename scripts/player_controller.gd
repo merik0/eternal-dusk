@@ -4,11 +4,12 @@ extends CharacterBody3D
 @export var rotation_speed: float = 10.0
 
 func _physics_process(delta: float) -> void:
+	# Uses Godot's built-in UI actions (arrow keys and configured gamepad input).
 	var input_vector := Input.get_vector(
-		"move_left",
-		"move_right",
-		"move_forward",
-		"move_backward"
+		"ui_left",
+		"ui_right",
+		"ui_up",
+		"ui_down"
 	)
 
 	var direction := Vector3(input_vector.x, 0.0, input_vector.y)
