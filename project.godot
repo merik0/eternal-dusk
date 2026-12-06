@@ -12,6 +12,9 @@ run/main_scene="res://scenes/main_menu.tscn"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 
-[autoload]\nGameSession="*res://scripts/game_session.gd"\n\n[rendering]
+[autoload]
+GameSession="*res://scripts/game_session.gd"
+
+[rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
