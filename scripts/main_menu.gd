@@ -53,7 +53,7 @@ func _style_button(button: Button) -> void:
 @onready var back_button: Button = $CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/BackButton
 
 func _on_new_game_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/party_select.tscn")
 
 func _on_continue_button_pressed() -> void:
 	# Save loading is intentionally disabled until the save system is implemented.
