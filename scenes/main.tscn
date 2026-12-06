@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="2_mobile_controls"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -29,8 +30,6 @@ material_override = SubResource("Material_ground")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 0, 2)
-
-[ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="2_mobile_controls"]
 
 [node name="MobileUI" type="CanvasLayer" parent="."]
 
