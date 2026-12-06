@@ -29,3 +29,9 @@ material_override = SubResource("Material_ground")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 0, 2)
+
+[ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="2_mobile_controls"]
+
+[node name="MobileUI" type="CanvasLayer" parent="."]
+
+[node name="MobileControls" parent="MobileUI" instance=ExtResource("2_mobile_controls")]
