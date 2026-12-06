@@ -50,3 +50,29 @@ Design direction selected for implementation planning. The UI pack below is a re
 
 ## Important
 This plan does not claim any UI art has been downloaded, imported, or tested in the game. The first implementation stage is to verify the pack contents and then integrate only the assets actually obtained.
+
+
+## Additional reviewed sources (December 2026)
+The project is not locked to one pack. These are supplementary candidates, not yet imported:
+
+- **Cursed Essentials — 16 Free Dark Fantasy RPG UI Icons**: https://eldrion-team.itch.io/cursed-essentials-free
+  - 16 system icons with transparent PNG sizes from 64 to 1024 px and sprite atlases.
+  - Listing permits use in personal and commercial games; source-pack resale/redistribution is not permitted.
+  - AI-assisted graphics are disclosed. Use only if the visual style matches and retain the license/credit note in project records.
+- **Kenney Fantasy UI Borders**: https://kenney.nl/assets/fantasy-ui-borders
+  - 130+ fantasy window/dialog border sprites and 9-slice-friendly pieces.
+  - CC0 according to the publisher listing; useful as optional supplementary borders, not as the main visual identity.
+- **Fantasy RPG UI Kit — Free Sample**: https://stationsupply.itch.io/fantasy-rpg-ui-kit-free-sample
+  - 23 SVG elements / 69 files, with Godot 4 compatibility stated for the full kit. Free sample license permits personal and commercial use, but do not assume the paid full kit is included.
+
+### Source selection rules
+1. Main pack remains **Classic Dark Fantasy RPG UI Kit** because its publisher listing specifically describes Godot 4 theme resources, scalable panels, and a complete dark-fantasy interface set.
+2. Supplementary icon/border packs are only used where they improve clarity or fill a real gap; do not mix incompatible art styles.
+3. Do not include raw asset archives or files in the game repository until the actual download and included license are checked. Keep license/attribution notices with imported assets.
+4. Prefer PNG for runtime UI unless SVG import is verified on the target Godot version; avoid oversized textures and unnecessary atlases on mobile.
+5. All UI must be wired to actual game functions. A decorative button is not considered complete.
+
+## Current implementation status
+- Main menu and shared UI theme: planned for implementation in Godot scenes/scripts.
+- External art packs: researched only; **not downloaded or imported**.
+- Runtime validation: not yet performed in Godot.
