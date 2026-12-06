@@ -8,7 +8,7 @@ extends Control
 func _ready() -> void:
 	_apply_ui_style()
 	settings_panel.hide()
-	continue_button.disabled = not FileAccess.file_exists("user://savegame.json")
+	continue_button.disabled = true
 	volume_slider.value = AudioServer.get_bus_volume_linear(0) * 100.0
 
 func _apply_ui_style() -> void:
