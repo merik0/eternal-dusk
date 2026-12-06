@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
 background_color = Color(0.018, 0.024, 0.04, 1)
@@ -20,12 +22,10 @@ environment = SubResource("Environment_world")
 rotation_degrees = Vector3(-52, -28, 0)
 light_energy = 1.15
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 5, 9)
-rotation_degrees = Vector3(-25, 0, 0)
-current = true
-
 [node name="Ground" type="MeshInstance3D" parent="."]
 position = Vector3(0, -0.1, 0)
 mesh = SubResource("Plane_ground")
 material_override = SubResource("Material_ground")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0, 2)
