@@ -6,7 +6,7 @@ var selected_heroes: Array[String] = ["kael", "lyra", "soren"]
 const HEROES := [
 	{"id":"kael","name":"Kael Veyr","title":"Yeminli Muhafız","role":"Savunma","style":"Koruma, savunma ve karşı saldırı"},
 	{"id":"lyra","name":"Lyra Venn","title":"Yıldız Arşivcisi","role":"Destek / Büyü","style":"İyileştirme, güçlendirme ve kaynak desteği"},
-	{"id":"soren","name":"Soren Ashfall","title":"Alacakaranlık Gezginı","role":"Çevik Saldırı","style":"Hız, açık yakalama ve bozma"},
+	{"id":"soren","name":"Soren Ashfall","title":"Alacakaranlık Gezgini","role":"Çevik Saldırı","style":"Hız, açık yakalama ve bozma"},
 	{"id":"eira","name":"Eira Solenne","title":"Buz Kehanetçisi","role":"Kontrol","style":"Yavaşlatma ve düşman sırasını bozma"},
 	{"id":"dain","name":"Dain Orvek","title":"Demir Vahşi","role":"Ağır Saldırı","style":"Sersemletme baskısı ve güçlü darbeler"},
 	{"id":"nym","name":"Nym Aurel","title":"Peçe Bekçisi","role":"Taktik","style":"İşaretleme, yanıltma ve takım komboları"}
