@@ -25,4 +25,4 @@ The game is being built in small, verifiable stages. Art assets and gameplay sys
 
 ## Design direction
 
-An original dark-fantasy RPG featuring a party of three combat characters, turn-based battles, exploration, quests, character progression, equipment and a camp hub.
+An original dark-fantasy RPG featuring a roster of six playable heroes, with three selected for each battle, turn-based battles, exploration, quests, character progression, equipment and a camp hub.
