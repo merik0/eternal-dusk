@@ -1,0 +1,19 @@
+name: Godot project check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  import-and-run:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4.1
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+      - name: Run main scene briefly
+        run: godot --headless --path . --quit-after 10
