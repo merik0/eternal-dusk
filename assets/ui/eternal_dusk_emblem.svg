@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="92" fill="#090e17"/>
+<circle cx="256" cy="238" r="142" fill="none" stroke="#a9a18a" stroke-width="17"/>
+<path d="M132 145 A142 142 0 0 1 373 151" fill="none" stroke="#d1c7a7" stroke-width="9" stroke-linecap="round"/>
+<path d="M377 168 A142 142 0 0 1 151 361" fill="none" stroke="#6c9b9b" stroke-width="14" stroke-linecap="round"/>
+<path d="M256 75 L277 203 L397 238 L278 272 L256 401 L234 273 L115 238 L234 203 Z" fill="#111c28" stroke="#b6ad94" stroke-width="5"/>
+<circle cx="256" cy="238" r="34" fill="#101c27" stroke="#7da7a2" stroke-width="8"/>
+<path d="M256 204 L256 272 M222 238 L290 238" stroke="#d2c8a8" stroke-width="4" opacity=".8"/>
+<path d="M120 420 Q256 388 392 420" fill="none" stroke="#746c5a" stroke-width="5" opacity=".8"/>
+<text x="256" y="474" text-anchor="middle" font-family="serif" font-size="28" letter-spacing="6" fill="#c9c0a8">ETERNAL DUSK</text>
+</svg>
