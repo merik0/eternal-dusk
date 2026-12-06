@@ -7,5 +7,4 @@
 <circle cx="256" cy="238" r="34" fill="#101c27" stroke="#7da7a2" stroke-width="8"/>
 <path d="M256 204 L256 272 M222 238 L290 238" stroke="#d2c8a8" stroke-width="4" opacity=".8"/>
 <path d="M120 420 Q256 388 392 420" fill="none" stroke="#746c5a" stroke-width="5" opacity=".8"/>
-<text x="256" y="474" text-anchor="middle" font-family="serif" font-size="28" letter-spacing="6" fill="#c9c0a8">ETERNAL DUSK</text>
 </svg>
