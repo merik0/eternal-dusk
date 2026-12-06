@@ -3,14 +3,23 @@ extends CharacterBody3D
 @export var move_speed: float = 4.5
 @export var rotation_speed: float = 10.0
 
+var _mobile_controls: Control
+
+func _ready() -> void:
+	_mobile_controls = get_tree().get_first_node_in_group("mobile_controls") as Control
+
 func _physics_process(delta: float) -> void:
-	# Uses Godot's built-in UI actions (arrow keys and configured gamepad input).
 	var input_vector := Input.get_vector(
 		"ui_left",
 		"ui_right",
 		"ui_up",
 		"ui_down"
 	)
+
+	if _mobile_controls != null and _mobile_controls.has_method("get_movement_vector"):
+		var touch_vector: Vector2 = _mobile_controls.get_movement_vector()
+		if touch_vector.length_squared() > 0.001:
+			input_vector = touch_vector
 
 	var direction := Vector3(input_vector.x, 0.0, input_vector.y)
 
