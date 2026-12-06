@@ -76,3 +76,11 @@ The project is not locked to one pack. These are supplementary candidates, not y
 - Main menu and shared UI theme: planned for implementation in Godot scenes/scripts.
 - External art packs: researched only; **not downloaded or imported**.
 - Runtime validation: not yet performed in Godot.
+
+
+## Additional main-menu/HUD source
+- **Dark Fantasy FREE UI & HUD Kit — AnnoMotion Studio**: https://annomotion.studio/packs/dark-fantasy-ui-hud-kit
+  - Publisher listing describes 40 transparent UI pieces: button states, dialogue panels, portrait frames, health/mana/stamina bars, inventory slots, sliders and HUD glyphs.
+  - Publisher states CC0 1.0 and 9-slice-friendly flat centres.
+  - Candidate for the in-game HUD and inventory once downloaded and the included license is checked. It is a stronger supplementary source than mixing unrelated icon packs into the main menu.
+  - Status: researched, not downloaded/imported.
