@@ -2,7 +2,9 @@
 
 ## Visual target
 
-Three distinct party members in one coherent dark-fantasy world. Characters must read clearly at mobile screen size and remain visually consistent with the environments. Do not lock a final character design based only on a pack thumbnail: inspect the actual model, materials, rig, and animation deformation first.
+The roster contains six playable heroes; the player selects three for each battle. Assets and rigs must support six distinct characters without multiplying memory use unnecessarily.
+
+Six distinct playable heroes in one coherent dark-fantasy world. Characters must read clearly at mobile screen size and remain visually consistent with the environments. Do not lock a final character design based only on a pack thumbnail: inspect the actual model, materials, rig, and animation deformation first.
 
 ## First asset pipeline candidate
 
@@ -25,11 +27,11 @@ https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
 
 **Animation:** No animation pack is approved yet. First priority is to obtain clean idle, walk, run, turn, and non-combat expressive clips that can be used safely and retargeted to the selected rig. Any animation source must be reviewed clip-by-clip and its license preserved. Do not import unrelated or unsuitable clips merely because they are bundled together.
 
-## Party differentiation
+## Six-hero roster and asset variation
 
-Keep the three heroes in the same art direction, but distinguish them through:
-- different outfit silhouettes and layered clothing;
-- different hair and head silhouettes;
+Keep the six heroes in the same art direction, but distinguish them through:
+- six distinct outfit silhouettes and layered clothing;
+- six different hair and head silhouettes;
 - controlled, distinct material/color palettes;
 - different idle poses and movement animation choices where available.
 
@@ -54,6 +56,6 @@ Do not finalize names, biographies, facial details, or exact outfits in this tec
 - [ ] First character imported into Godot.
 - [ ] Animation retargeting checked.
 - [ ] Mobile visual/performance check completed.
-- [ ] Three final hero designs approved.
+- [ ] Six final hero designs approved.
 
 **Important:** The models are selected as the first pipeline candidate, not yet integrated. No imported character or runtime test is claimed until the actual asset files are in the repository and inspected.
