@@ -23,13 +23,7 @@ https://quaternius.com/packs/modularcharacteroutfitsfantasy.html
 - Designed to work with Universal Base Characters and a humanoid rig.
 - glTF and FBX formats; CC0 according to the publisher.
 
-**Animation:** Quaternius — Universal Animation Library  
-https://quaternius.com/packs/universalanimationlibrary.html
-
-- 120+ humanoid animations.
-- Includes locomotion in multiple directions and general movement/action clips.
-- Publisher states that exports were tested in Godot.
-- GLB/FBX formats; CC0 according to the publisher.
+**Animation:** No animation pack is approved yet. First priority is to obtain clean idle, walk, run, turn, and non-combat expressive clips that can be used safely and retargeted to the selected rig. Any animation source must be reviewed clip-by-clip and its license preserved. Do not import unrelated or unsuitable clips merely because they are bundled together.
 
 ## Party differentiation
 
@@ -53,7 +47,8 @@ Do not finalize names, biographies, facial details, or exact outfits in this tec
 
 ## Current status
 
-- [x] Candidate pipeline researched.
+- [x] Candidate character mesh/clothing pipeline researched.
+- [ ] Suitable non-combat animation set selected.
 - [x] License and format information checked against publisher pages.
 - [ ] Asset archives downloaded into the project.
 - [ ] First character imported into Godot.
