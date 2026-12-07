@@ -43,21 +43,22 @@ func _setup_battle_data() -> void:
 		hero["hp"] = HERO_MAX_HP
 		hero["max_hp"] = HERO_MAX_HP
 		hero["energy"] = 2
+		hero["ultimate"] = 0
 		heroes.append(hero)
 
 	enemies = [
-		{"name":"Oathless Sentry A","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true},
-		{"name":"Oathless Sentry B","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true}
+		{"name":"Oathless Sentry A","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":45,"broken":false},
+		{"name":"Oathless Sentry B","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Taş","weakness":"Buz","break":0,"break_max":45,"broken":false}
 	]
 
 func _hero_data(hero_id: String) -> Dictionary:
 	var data := {
-		"kael":{"name":"Kael","role":"Koruyucu","basic":13,"skill":"Muhafız Duruşu","skill_desc":"Takımı bir sonraki düşman saldırısından korur."},
-		"lyra":{"name":"Lyra","role":"Destek","basic":9,"skill":"Yıldız Onarımı","skill_desc":"Tüm ekibi 24 can iyileştirir."},
-		"soren":{"name":"Soren","role":"Çevik saldırı","basic":15,"skill":"Açık Yakalama","skill_desc":"Bir düşmana 27 hasar verir."},
-		"eira":{"name":"Eira","role":"Kontrol","basic":11,"skill":"Kırağı Mührü","skill_desc":"Bir düşmana 20 hasar verir; sonraki saldırısını zayıflatır."},
-		"dain":{"name":"Dain","role":"Ağır saldırı","basic":16,"skill":"Demir Darbe","skill_desc":"Bir düşmana 29 hasar verir."},
-		"nym":{"name":"Nym","role":"Taktik","basic":10,"skill":"Peçe İşareti","skill_desc":"Bir düşmana 23 hasar verir; sonraki müttefik saldırısını güçlendirir."}
+		"kael":{"name":"Kael","role":"Koruyucu","element":"Işık","basic":13,"skill":"Muhafız Duruşu","skill_desc":"Takımı bir sonraki düşman saldırısından korur."},
+		"lyra":{"name":"Lyra","role":"Destek","element":"Yıldız","basic":9,"skill":"Yıldız Onarımı","skill_desc":"Tüm ekibi 24 can iyileştirir."},
+		"soren":{"name":"Soren","role":"Çevik saldırı","element":"Rüzgâr","basic":15,"skill":"Açık Yakalama","skill_desc":"Bir düşmana 27 hasar verir."},
+		"eira":{"name":"Eira","role":"Kontrol","element":"Buz","basic":11,"skill":"Kırağı Mührü","skill_desc":"Bir düşmana 20 hasar verir; sonraki saldırısını zayıflatır."},
+		"dain":{"name":"Dain","role":"Ağır saldırı","element":"Ateş","basic":16,"skill":"Demir Darbe","skill_desc":"Bir düşmana 29 hasar verir."},
+		"nym":{"name":"Nym","role":"Taktik","element":"Gölge","basic":10,"skill":"Peçe İşareti","skill_desc":"Bir düşmana 23 hasar verir; sonraki müttefik saldırısını güçlendirir."}
 	}
 	return (data.get(hero_id, data["kael"]) as Dictionary).duplicate(true)
 
@@ -165,7 +166,7 @@ func _refresh_ui() -> void:
 	for enemy in enemies:
 		if enemy["alive"]:
 			alive_count += 1
-			enemy_lines.append("%s  •  %d / %d CAN" % [enemy["name"], enemy["hp"], enemy["max_hp"]])
+			enemy_lines.append("%s  •  %d/%d CAN  •  %s  •  Denge %d/%d%s" % [enemy["name"], enemy["hp"], enemy["max_hp"], enemy["element"], enemy["break"], enemy["break_max"], "  •  SERSEM" if enemy["broken"] else ""])
 		else:
 			enemy_lines.append("%s  •  Etkisiz" % enemy["name"])
 	enemy_label.text = "\n".join(enemy_lines)
@@ -177,7 +178,7 @@ func _refresh_ui() -> void:
 	for i in range(heroes.size()):
 		var hero: Dictionary = heroes[i]
 		var marker := "▶ " if i == active_hero_index and not battle_finished else "  "
-		party_lines.append("%s%s (%s)  %d/%d CAN  •  Enerji %d" % [marker, hero["name"], hero["role"], hero["hp"], hero["max_hp"], hero["energy"]])
+		party_lines.append("%s%s (%s / %s)  %d/%d CAN  •  Enerji %d  •  Özel %%%d" % [marker, hero["name"], hero["role"], hero["element"], hero["hp"], hero["max_hp"], hero["energy"], hero["ultimate"]])
 	party_label.text = "\n".join(party_lines)
 
 	if not battle_finished and heroes.size() > 0:
@@ -304,6 +305,10 @@ func _enemy_phase() -> void:
 		var target := _first_living_hero()
 		if target == -1:
 			break
+		if enemy.get("broken", false):
+			enemy["broken"] = false
+			_log("%s DENGE KIRILMASI nedeniyle bu tur saldırmadı." % enemy["name"])
+			continue
 		var damage := ENEMY_DAMAGE
 		if enemy.get("weakened", false):
 			damage = 4
@@ -314,6 +319,7 @@ func _enemy_phase() -> void:
 			damage = int(ceil(float(damage) * 0.5))
 			heroes[target]["guarding"] = false
 		heroes[target]["hp"] = maxi(0, int(heroes[target]["hp"]) - damage)
+		heroes[target]["ultimate"] = mini(100, int(heroes[target]["ultimate"]) + 12)
 		_log("%s, %s kahramanına %d hasar verdi." % [enemy["name"], heroes[target]["name"], damage])
 	team_guard = false
 	for hero in heroes:
@@ -322,7 +328,19 @@ func _enemy_phase() -> void:
 func _damage_enemy(index: int, amount: int) -> void:
 	if index < 0 or index >= enemies.size() or not enemies[index]["alive"]:
 		return
-	enemies[index]["hp"] = maxi(0, int(enemies[index]["hp"]) - amount)
+	var hero_element := String(heroes[active_hero_index].get("element", ""))
+	var final_damage := amount
+	if hero_element == String(enemies[index].get("weakness", "")):
+		final_damage = int(round(amount * 1.5))
+		_log("ELEMENT AVANTAJI! %s zayıflığına vuruldu: %d hasar." % [enemies[index]["name"], final_damage])
+	else:
+		_log("%s hedefine %d hasar." % [enemies[index]["name"], final_damage])
+	enemies[index]["hp"] = maxi(0, int(enemies[index]["hp"]) - final_damage)
+	enemies[index]["break"] = mini(int(enemies[index]["break_max"]), int(enemies[index]["break"]) + maxi(5, int(final_damage * 0.45)))
+	if enemies[index]["break"] >= enemies[index]["break_max"] and enemies[index]["alive"]:
+		enemies[index]["broken"] = true
+		enemies[index]["break"] = 0
+		_log("%s DENGESİ KIRILDI! Bir sonraki turunu kaybedecek." % enemies[index]["name"])
 	if enemies[index]["hp"] == 0:
 		enemies[index]["alive"] = false
 		_log("%s etkisiz hâle geldi." % enemies[index]["name"])
