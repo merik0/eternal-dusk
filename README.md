@@ -35,6 +35,7 @@ The existence of these starter files does not by itself prove that the project c
 - `SIDE_QUESTS_AND_NPCS.md` — 18 regional side-quest chains, hub and regional NPCs, six companion quest arcs, fixed rewards and quest-system requirements
 - `DUNGEON_DESIGN.md` — six detailed regional dungeons with room flows, puzzles, mini-bosses, fixed rewards, optional challenges and Godot implementation checklist
 - `OPENING_CINEMATIC.md` — opening cinematic script, dialogue, shot plan and gameplay handoff
+- `CINEMATIC_PRODUCTION_PLAN.md` — six-mark reunion, final journey, Sovereign reveal, final phase transition, ending, post-credits scene and six companion cinematic scripts with Godot implementation checklist
 - `CHARACTER_ROSTER.md` — six playable hero concepts and party rules
 - `WORLD_MAP_AND_REGIONS.md` — six-region world and route design
 - `ENEMIES_AND_BOSSES.md` — enemy, elite and boss design targets
