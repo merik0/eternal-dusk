@@ -546,7 +546,7 @@ func _finish_battle(victory: bool) -> void:
 		if not battle_rewards_granted:
 			battle_rewards_granted = true
 			var rewards: Dictionary = GameSession.award_battle_rewards(180, 90, 5)
-			_log("GANİMET: %d XP / kahraman • %d Soluk Akçe • %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
+			_log("GANİMET: %d ortak XP • %d Soluk Akçe • %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			for level_up in rewards["level_ups"]:
 				_log("ORTAK SEVİYE %d%s" % [level_up["level"], " • Ustalık dönüm noktası!" if level_up["milestone"] else ""])
 			var fixed_loot: Dictionary = GameSession.claim_fixed_battle_loot("oath_eater_trial")
