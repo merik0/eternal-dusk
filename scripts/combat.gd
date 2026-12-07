@@ -548,8 +548,12 @@ func _finish_battle(victory: bool) -> void:
 			var rewards: Dictionary = GameSession.award_battle_rewards(180, 90, 5)
 			_log("GANİMET: %d XP / kahraman • %d Soluk Akçe • %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			for level_up in rewards["level_ups"]:
-				var hero_name := String(level_up["hero_id"]).capitalize()
-				_log("SEVİYE ATLADI: %s artık seviye %d! +%d yetenek puanı." % [hero_name, level_up["level"], level_up["gained"]])
+				_log("ORTAK SEVİYE %d%s" % [level_up["level"], " • Ustalık dönüm noktası!" if level_up["milestone"] else ""])
+			var fixed_loot: Dictionary = GameSession.claim_fixed_battle_loot("oath_eater_trial")
+			if not fixed_loot["items"].is_empty():
+				_log("SABİT GANİMET: " + ", ".join(fixed_loot["items"]))
+			if int(fixed_loot["soluk_akce"]) > 0 or int(fixed_loot["yanki_kristali"]) > 0:
+				_log("İLK ZAFER EK ÖDÜLÜ: %d Soluk Akçe • %d Yankı Kristali" % [fixed_loot["soluk_akce"], fixed_loot["yanki_kristali"]])
 		turn_label.text = "ZAFER — Ödüller kazanıldı."
 	else:
 		_log("Ekip yenildi. Yeniden deneyebilirsin.")
