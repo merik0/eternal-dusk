@@ -10,12 +10,13 @@ Implemented in Godot project files:
 - One shared starter armor and two starter accessories.
 - Four equipment slots per hero: weapon, armor, accessory I, accessory II.
 - Compatibility checks prevent equipping another hero's signature weapon.
-- Equipping does not consume the item; the same owned gear can be moved between heroes.
+- Equipping does not consume the item; the same owned gear can be moved between heroes. A physical item cannot be equipped in two slots at once.
 - Unequip action.
 - Equipment attack and defense bonuses are applied to the current combat prototype.
 - Item upgrade ranks from 0 to 5, with previewable costs in the UI label.
 - Purchases use Soluk Akçe and Yankı Kristali.
-- Inventory, equipped slots, upgrade ranks and currency balances are included in local JSON save data.
+- Inventory, equipped slots, upgrade ranks, currency balances and one-time reward claims are included in local JSON save data.
+- The Oath-Eater test encounter grants a one-time fixed Keskinlik Yüzüğü reward; it is recorded so a retry cannot grant it again.
 
 ## Starter/test item catalogue
 
@@ -47,11 +48,13 @@ The first six weapons are starter prototypes assigned to their matching hero. Th
 ## Important remaining work
 
 - Replace this small test catalogue with the planned full collection: 36 weapons, 24 armor pieces, 48 accessories and 18 relics.
+- Align the six-node prototype trees with the Core / Technique / Synergy branch design and each hero's distinct identity.
 - Add equipment icons, rarity frames, compare screen, filters, sorting and mobile touch polish.
 - Add fixed reward tables for quests, dungeons, bosses and exploration chests.
 - Implement actual loot pickup and reward presentation in the world.
 - Add character-specific build presets and camp-only equipment changes.
 - Verify save migration and all item operations in Godot runtime.
+- Implement the planned three saved build presets per hero and camp-only loadout changes.
 - Reconcile progression implementation with the design baseline: shared roster level 1–60 and milestone skill points. Current prototype still has per-hero level 1–50; do not treat this mismatch as resolved yet.
 
 ## Related files
