@@ -46,8 +46,10 @@ func _setup_battle_data() -> void:
 	for hero_id in GameSession.selected_heroes:
 		var hero := _hero_data(hero_id)
 		var bonuses: Dictionary = GameSession.get_hero_bonuses(hero_id)
+		var gear: Dictionary = GameSession.get_equipment_stats(hero_id)
 		hero["skill_bonuses"] = bonuses
-		hero["basic"] = int(hero["basic"]) + int(bonuses["attack_bonus"])
+		hero["gear_defense"] = int(gear["defense"])
+		hero["basic"] = int(hero["basic"]) + int(bonuses["attack_bonus"]) + int(gear["attack"])
 		hero["max_hp"] = HERO_MAX_HP + int(bonuses["max_hp_bonus"])
 		hero["hp"] = hero["max_hp"]
 		hero["energy"] = 2
@@ -425,6 +427,7 @@ func _enemy_phase() -> void:
 		if enemy.get("weakened", false):
 			damage = int(damage * 0.6)
 			enemy["weakened"] = false
+		damage = maxi(1, damage - int(heroes[target].get("gear_defense", 0)))
 		if team_guard:
 			damage = int(ceil(float(damage) * 0.5))
 		if heroes[target].get("guarding", false):
