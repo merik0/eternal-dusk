@@ -19,6 +19,7 @@ var next_attack_bonus := 0
 var using_ultimate := false
 var boss_spawned := false
 var target_buttons: Array[Button] = []
+var target_row: HBoxContainer
 
 var title_label: Label
 var round_label: Label
@@ -50,8 +51,9 @@ func _setup_battle_data() -> void:
 		heroes.append(hero)
 
 	enemies = [
-		{"name":"Oathless Sentry","role":"hunter","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":45,"broken":false,"intent":"Hızlı Saldırı"},
-		{"name":"Oathless Channeler","role":"channeler","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Taş","weakness":"Buz","break":0,"break_max":45,"broken":false,"intent":"Mühürlü Işın"}
+		{"name":"Oathless Sentry","role":"hunter","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":45,"broken":false,"intent":"Hızlı Saldırı","damage":9,"shield":0},
+		{"name":"Oathless Channeler","role":"channeler","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Taş","weakness":"Buz","break":0,"break_max":45,"broken":false,"intent":"Mühürlü Işın","damage":9,"shield":0},
+		{"name":"Oathless Warden","role":"warden","hp":82,"max_hp":82,"alive":true,"element":"Taş","weakness":"Ateş","break":0,"break_max":55,"broken":false,"intent":"Koruyucu Mühür","damage":7,"shield":0}
 	]
 
 func _hero_data(hero_id: String) -> Dictionary:
@@ -103,7 +105,7 @@ func _build_ui() -> void:
 
 	var target_title := _label("HEDEF SEÇ", 15, Color(0.53, 0.72, 0.72))
 	layout.add_child(target_title)
-	var target_row := HBoxContainer.new()
+	target_row = HBoxContainer.new()
 	target_row.add_theme_constant_override("separation", 8)
 	layout.add_child(target_row)
 	for i in range(enemies.size()):
@@ -319,6 +321,13 @@ func _valid_selected_enemy() -> int:
 	return selected_enemy_index
 
 func _refresh_target_buttons() -> void:
+	while target_buttons.size() < enemies.size():
+		var i := target_buttons.size()
+		var button := _make_button(String(enemies[i]["name"]))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(_on_target_selected.bind(i))
+		target_row.add_child(button)
+		target_buttons.append(button)
 	for i in range(target_buttons.size()):
 		var button := target_buttons[i]
 		button.disabled = battle_finished or not enemies[i]["alive"]
@@ -444,6 +453,12 @@ func _damage_enemy(index: int, amount: int) -> void:
 		_log("%s hedefine %d hasar." % [enemies[index]["name"], final_damage])
 	if not using_ultimate and active_hero_index >= 0 and active_hero_index < heroes.size():
 		heroes[active_hero_index]["ultimate"] = mini(100, int(heroes[active_hero_index]["ultimate"]) + 18)
+	var shield_points := int(enemies[index].get("shield", 0))
+	if shield_points > 0:
+		var absorbed := mini(shield_points, final_damage)
+		enemies[index]["shield"] = shield_points - absorbed
+		final_damage -= absorbed
+		_log("%s kalkanı %d hasarı engelledi." % [enemies[index]["name"], absorbed])
 	enemies[index]["hp"] = maxi(0, int(enemies[index]["hp"]) - final_damage)
 	enemies[index]["break"] = mini(int(enemies[index]["break_max"]), int(enemies[index]["break"]) + maxi(5, int(final_damage * 0.45)))
 	if enemies[index]["break"] >= enemies[index]["break_max"] and enemies[index]["alive"]:
