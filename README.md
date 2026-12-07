@@ -29,7 +29,7 @@ These files exist in the repository as starter implementation:
 - `assets/ui/eternal_dusk_emblem.svg` and `assets/ui/main_menu_backdrop.svg` — initial UI graphics
 - `.github/workflows/godot-check.yml` — automated project-check workflow configuration
 
-The combat prototype is an early playable-system implementation using placeholder UI and values; it is not yet visually finished or runtime-verified. The current slice also awards shared-party XP, Kor and Dusk Shards after the Oath-Eater encounter, tracks hero levels up to 50, grants one skill point per level and applies a small basic-attack level bonus. Each hero now has a six-node, three-branch skill tree; unlocked bonuses affect combat stats and active skill damage/healing. Local JSON saving stores party selection, hero levels, skill points, currencies and unlocked skills. The campaign Continue button remains disabled until real story checkpoints and world-state restoration are implemented. The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
+The combat prototype is an early playable-system implementation using placeholder UI and values; it is not yet visually finished or runtime-verified. The current slice also awards shared-party XP, Kor and Dusk Shards after the Oath-Eater encounter, uses one shared roster level up to 60, grants one shared Skill Point at even levels and applies skill-tree bonuses. Each hero now has a six-node, three-branch skill tree; unlocked bonuses affect combat stats and active skill damage/healing. Local JSON saving stores party selection, shared level and Skill Points, currencies, unlocked skills, inventory, equipment and one-time reward claims. The campaign Continue button remains disabled until real story checkpoints and world-state restoration are implemented. The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
 
 ## Design and pre-production documents
 
@@ -58,7 +58,7 @@ Design documents describe intended content. They are not equivalent to implement
 2. Build the playable 3D world, six regions, hub, traversal, interactions and save/load.
 3. Create or integrate original/licensed character, enemy, environment, animation, VFX and audio assets.
 4. Expand and validate the first turn-based combat prototype: target selection, full enemy intent, status effects, animations, bosses, rewards and balance.
-5. Implement the six-hero roster, recruitment, shared progression, equipment, relics, currencies and merchants. The first skill-tree, local progression-save and starter equipment slices exist, but need Godot validation, broader campaign save data and full loot/reward integration.
+5. Implement the six-hero roster, recruitment, shared progression, equipment, relics, currencies and merchants. The first skill-tree, shared progression/save, starter equipment and one-time fixed battle reward slices exist, but need Godot validation, broader campaign save data and full quest/dungeon/boss loot integration.
 6. Implement main quests, side quests, NPCs, dungeons, companion scenes and boss encounters.
 7. Turn the opening and ending scripts into real-time in-engine cinematics with camera work, animation, subtitles and sound.
 8. Add mobile UI, accessibility options, performance optimization and device testing.
