@@ -129,13 +129,15 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 ## Optional legendary challenges
 
 ### The Unwritten Knight
-- **Discovery:** A hidden trial unlocked by collecting clues in several regions.
+- **Discovery:** A concealed trial chamber beneath an abandoned battlefield. Inscriptions and old records in nearby regions hint at its location, but clues are optional; players may find the entrance through exploration alone.
+- **Access:** Never locked behind main-story completion. Players may challenge the Knight as soon as they find it; its extreme difficulty, not a story requirement, is the barrier.
 - **Encounter identity:** A disciplined guardian that mirrors the party's most-used tactical pattern.
 - **Challenge:** Tests flexible builds and switching between defense, control, and synergy.
 - **Reward:** One guaranteed Legendary weapon on first victory.
 
 ### The Starless Archivist
-- **Discovery:** A post-story secret beneath the forgotten archive, reached through a multi-step exploration quest.
+- **Discovery:** A forgotten archive beneath an abandoned scholarly ruin. Damaged books, environmental details, and NPC conversations hint at its location, but clues are optional; players may find the entrance through exploration alone.
+- **Access:** Never locked behind main-story completion. Players may challenge the Archivist as soon as they find it; its extreme difficulty, not a story requirement, is the barrier.
 - **Encounter identity:** A mysterious keeper who rearranges the arena's rune patterns and tests adaptation.
 - **Challenge:** A high-difficulty optional encounter designed for a prepared level-60 party.
 - **Reward:** One guaranteed Legendary accessory on first victory.
