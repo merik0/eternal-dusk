@@ -62,7 +62,10 @@ func _build_interface() -> void:
 		card.custom_minimum_size = CARD_SIZE
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.toggle_mode = true
-		card.text = "%s\n%s  •  %s\n%s" % [hero["name"], hero["title"], hero["role"], hero["style"]]
+		var hero_id := String(hero["id"])
+		var available := GameSession.is_hero_unlocked(hero_id)
+		card.text = "%s\n%s  •  %s\n%s%s" % [hero["name"], hero["title"], hero["role"], hero["style"], "" if available else "\nKİLİTLİ — Hikâyede açılır"]
+		card.disabled = not available
 		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.add_theme_font_size_override("font_size", 15)
 		card.pressed.connect(_on_hero_pressed.bind(hero["id"]))
@@ -82,6 +85,9 @@ func _build_interface() -> void:
 	layout.add_child(start_button)
 
 func _on_hero_pressed(hero_id: String) -> void:
+	if not GameSession.is_hero_unlocked(hero_id):
+		status_label.text = "Bu kahraman henüz ekibine katılmadı."
+		return
 	if selected_ids.has(hero_id):
 		selected_ids.erase(hero_id)
 	else:
@@ -102,6 +108,7 @@ func _refresh_buttons() -> void:
 	for hero_id in hero_buttons:
 		var card: Button = hero_buttons[hero_id]
 		card.button_pressed = selected_ids.has(hero_id)
+		card.disabled = not GameSession.is_hero_unlocked(String(hero_id))
 
 func _on_confirm_pressed() -> void:
 	if not GameSession.set_party(selected_ids):
