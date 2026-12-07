@@ -153,3 +153,86 @@ Both optional challenges are discoverable without completing the main story. The
 
 ## Status
 Design baseline only. Enemy rosters, boss names, stats, turn scripts, arenas, reward IDs, and encounter data will be authored and tested after the three-hero combat prototype is playable.
+
+
+## Expanded enemy roster target — six regions
+
+**Planned variety:** 30 standard enemy types (five distinct types per region), plus 12 elite variants (two per region), six regional main bosses, and two optional super-bosses. That is **48 named enemy/encounter designs** in the initial full-game target, counting elite variants and bosses separately. Individual enemies may have multiple combat moves and visual variants; these are not all implemented yet.
+
+### Oathlands — settlement outskirts
+1. **Ashfang Scavenger** — quick melee attacker that pressures an exposed hero.
+2. **Briarback Hound** — charges a marked target; its intent is easy to read and guard against.
+3. **Oathless Sentry** — defensive fighter that protects an ally.
+4. **Hollow Bell Adept** — charges a team-wide disruption effect that can be interrupted.
+5. **Grave-Dust Stalker** — evasive enemy that weakens a hero's accuracy.
+- Elite variants: **Ruin-Captain** (stronger protector with a rally action), **Ashfang Alpha** (fast hunter that coordinates with hounds).
+
+### Verdant Reach — ancient forest
+1. **Rootbound Brute** — slow, durable enemy that builds a root barrier.
+2. **Spore Lantern** — channeler that creates a visible spore field.
+3. **Thorn Prowler** — fast hunter that targets weakened heroes.
+4. **Mossback Guardian** — shields nearby enemies while preparing a heavy strike.
+5. **Whispering Bloom** — applies a mild debuff and changes its target after a tell.
+- Elite variants: **Elder Rootheart** (regenerating defender with a clear interruption window), **Pale Spore-Mother** (elite channeler that changes the field pattern).
+
+### Gloamspire — dark castle
+1. **Gloam Guard** — armored frontline unit with a stance change.
+2. **Echo Wraith** — fragile disruptor that delays a hero's next action.
+3. **Cinder Arbalist** — ranged attacker that marks a target before firing.
+4. **Hex Scribe** — channeler that weakens the party unless interrupted.
+5. **Bannerbound Knight** — defensive unit whose banner signals its current protection.
+- Elite variants: **Black-Iron Marshal** (coordinates guards), **Chapel Revenant** (alternates between curse and recovery denial).
+
+### Palecrag — snowy mountains
+1. **Rimehorn Grazer** — charging beast with a strong telegraph.
+2. **Frostbitten Hunter** — quick attacker that exploits slowed heroes.
+3. **Avalanche Sentinel** — sturdy defender that accumulates Frost Pressure.
+4. **Glacier Moth** — support creature that shields another enemy with frost.
+5. **Whiteout Seer** — channeler that obscures intent briefly but signals the affected area clearly.
+- Elite variants: **Crownhorn Alpha** (multi-target charge pattern), **Icebound Pilgrim** (defender that changes stance as its frost guard breaks).
+
+### The Underdeep — underground world
+1. **Shard Husk** — crystal-armored frontline enemy.
+2. **Burrow Skitter** — disruptor that changes target after a visible underground tell.
+3. **Resonance Node** — stationary channeler that strengthens nearby enemies.
+4. **Deepstone Sentinel** — slow guardian that counters repeated attacks.
+5. **Gloom Leech** — weak support enemy that drains a small amount of team resource.
+- Elite variants: **Prism Warden** (rotating elemental resistance), **Hollow Excavator** (burrow pattern that changes turn order).
+
+### Veil-Tide Coast — forgotten coast
+1. **Drowned Drifter** — basic frontline enemy with a tide-linked stance.
+2. **Saltveil Siren** — channeler that marks a hero before a control effect.
+3. **Reef Stalker** — fast hunter that attacks after a tide cue.
+4. **Barnacle Colossus** — durable defender with a breakable shell guard.
+5. **Mistbound Echo** — disruptor that creates a decoy and reveals itself through a clear tell.
+- Elite variants: **Tideworn Herald** (changes the tide cycle), **Abyssal Harrier** (elite hunter with a marked-target combo).
+
+### Variety and fairness rules
+- Each named type needs a recognizable silhouette, readable intent cue, role, and at least two distinct combat actions.
+- Elite variants add a mechanic or tactical twist; they should not be only larger health bars.
+- Reuse rigs and animation sets where appropriate for mobile performance, but distinguish types through proportions, equipment, materials, VFX, and behavior.
+- Standard battles usually contain 2–4 enemies. Avoid excessive simultaneous units.
+- Do not require a particular hero or Legendary equipment to defeat any standard or elite encounter.
+- The 30 standard types and 12 elite variants are full-game content targets, not a claim that the current prototype already contains them.
+
+
+## Main-story final boss — The Duskbound Sovereign
+
+**Status:** New final-boss design target. This is the true final confrontation of the main story and is separate from the six regional bosses and the two optional super-bosses.
+
+- **Story role:** The source of the spreading Dusk and the force that has been binding the regions' broken memories together. The six regional bosses guard fragments of the truth; defeating them and assembling the final relic component opens the route to the Sovereign.
+- **Location:** The Eclipse Throne, a sealed realm reached through the final story route after the six regional story arcs converge.
+- **Visual identity:** A towering, ancient figure in layered dusk-black ceremonial armor, with a shifting halo of dim light and drifting fragments of the six regions around it. Keep the design eerie and memorable without graphic imagery.
+- **Arena:** A wide circular platform above a silent, starless horizon. The arena changes its lighting and symbolic details between phases, while keeping the active battle area clear on a phone screen.
+- **Signature mechanic — Dusk Alignment:** The Sovereign changes the arena's alignment between Oath, Root, Echo, Frost, Resonance, and Tide. Each alignment previews its effect and asks the player to adapt protection, control, target priority, or support.
+- **Phase 1 — The Last Seal:** Teaches the alignment cycle and tests the player's understanding of the regional mechanics.
+- **Phase 2 — Fractured Memories:** Combines two previously learned alignments at once. The player can identify the next combination from clear cues and respond with team skills.
+- **Final phase — Beyond the Veil:** The Sovereign abandons its defensive pattern and tests full-party synergy. The phase changes its action options, not merely its health or damage.
+- **Fairness:** The battle must be beatable with a well-built party and non-Legendary equipment. Major actions are telegraphed; no unavoidable surprise defeat or mandatory single-hero solution.
+- **Reward:** Main-story ending, a guaranteed signature Epic reward, and access to post-story exploration. Legendary equipment remains optional and is not required to finish the story.
+- **After the ending:** Players can continue exploring the world, finish companion and regional side quests, discover both optional super-bosses, and pursue endgame trials.
+
+## Final boss separation
+- Six regional bosses are major story milestones, not the final boss.
+- The Duskbound Sovereign is the seventh main-story boss and the true story finale.
+- The Unwritten Knight and The Starless Archivist are separate optional super-bosses; neither is required for the ending and neither is locked behind story completion.
