@@ -28,7 +28,8 @@ jobs:
             res://scenes/party_select.tscn \
             res://scenes/skill_tree.tscn \
             res://scenes/equipment.tscn \
-            res://scenes/combat.tscn
+            res://scenes/combat.tscn \
+            res://scenes/campaign_world.tscn
           do
             echo "Smoke-testing $scene"
             godot --headless --path . "$scene" --quit-after 10
