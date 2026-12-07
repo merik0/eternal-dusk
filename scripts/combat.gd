@@ -1,0 +1,328 @@
+extends Control
+
+## First playable turn-based combat slice. Intentionally uses placeholder UI and
+## values so the combat loop can be tested before final art and animation exist.
+
+const HERO_MAX_HP := 100
+const ENEMY_MAX_HP := 72
+const ENEMY_DAMAGE := 9
+const SKILL_COST := 1
+
+var heroes: Array[Dictionary] = []
+var enemies: Array[Dictionary] = []
+var active_hero_index := 0
+var round_number := 1
+var team_guard := false
+var battle_finished := false
+
+var title_label: Label
+var round_label: Label
+var party_label: Label
+var enemy_label: Label
+var intent_label: Label
+var turn_label: Label
+var log_label: RichTextLabel
+var basic_button: Button
+var skill_button: Button
+var defend_button: Button
+var next_button: Button
+
+func _ready() -> void:
+	_setup_battle_data()
+	_build_ui()
+	_refresh_ui()
+	_log("Savaş başladı. Düşman niyeti açıkça gösterilir; sıranı planla.")
+
+func _setup_battle_data() -> void:
+	heroes.clear()
+	for hero_id in GameSession.selected_heroes:
+		var hero := _hero_data(hero_id)
+		hero["hp"] = HERO_MAX_HP
+		hero["max_hp"] = HERO_MAX_HP
+		hero["energy"] = 2
+		heroes.append(hero)
+
+	enemies = [
+		{"name":"Oathless Sentry A","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true},
+		{"name":"Oathless Sentry B","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true}
+	]
+
+func _hero_data(hero_id: String) -> Dictionary:
+	var data := {
+		"kael":{"name":"Kael","role":"Koruyucu","basic":13,"skill":"Muhafız Duruşu","skill_desc":"Takımı bir sonraki düşman saldırısından korur."},
+		"lyra":{"name":"Lyra","role":"Destek","basic":9,"skill":"Yıldız Onarımı","skill_desc":"Tüm ekibi 24 can iyileştirir."},
+		"soren":{"name":"Soren","role":"Çevik saldırı","basic":15,"skill":"Açık Yakalama","skill_desc":"Bir düşmana 27 hasar verir."},
+		"eira":{"name":"Eira","role":"Kontrol","basic":11,"skill":"Kırağı Mührü","skill_desc":"Bir düşmana 20 hasar verir; sonraki saldırısını zayıflatır."},
+		"dain":{"name":"Dain","role":"Ağır saldırı","basic":16,"skill":"Demir Darbe","skill_desc":"Bir düşmana 29 hasar verir."},
+		"nym":{"name":"Nym","role":"Taktik","basic":10,"skill":"Peçe İşareti","skill_desc":"Bir düşmana 23 hasar verir; sonraki müttefik saldırısını güçlendirir."}
+	}
+	return (data.get(hero_id, data["kael"]) as Dictionary).duplicate(true)
+
+func _build_ui() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color(0.018, 0.025, 0.041, 1.0)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_top", 18)
+	margin.add_theme_constant_override("margin_bottom", 18)
+	add_child(margin)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	margin.add_child(layout)
+
+	title_label = _label("ETERNAL DUSK  •  İLK SAVAŞ", 25, Color(0.88, 0.83, 0.70))
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layout.add_child(title_label)
+
+	round_label = _label("", 17, Color(0.53, 0.72, 0.72))
+	round_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	layout.add_child(round_label)
+
+	var enemy_title := _label("DÜŞMANLAR", 17, Color(0.82, 0.72, 0.61))
+	layout.add_child(enemy_title)
+	enemy_label = _label("", 18, Color(0.91, 0.89, 0.83))
+	enemy_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(enemy_label)
+	intent_label = _label("", 16, Color(0.88, 0.65, 0.48))
+	intent_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(intent_label)
+
+	var separator := HSeparator.new()
+	layout.add_child(separator)
+
+	party_label = _label("", 17, Color(0.82, 0.86, 0.84))
+	party_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	layout.add_child(party_label)
+	turn_label = _label("", 19, Color(0.88, 0.83, 0.70))
+	layout.add_child(turn_label)
+
+	var actions_title := _label("AKSİYON", 16, Color(0.53, 0.72, 0.72))
+	layout.add_child(actions_title)
+	basic_button = _make_button("TEMEL SALDIRI")
+	skill_button = _make_button("YETENEK")
+	defend_button = _make_button("SAVUN")
+	next_button = _make_button("YENİDEN DENE")
+	layout.add_child(basic_button)
+	layout.add_child(skill_button)
+	layout.add_child(defend_button)
+	layout.add_child(next_button)
+	basic_button.pressed.connect(_on_basic_pressed)
+	skill_button.pressed.connect(_on_skill_pressed)
+	defend_button.pressed.connect(_on_defend_pressed)
+	next_button.pressed.connect(_on_retry_pressed)
+
+	var log_title := _label("SAVAŞ GÜNLÜĞÜ", 15, Color(0.53, 0.72, 0.72))
+	layout.add_child(log_title)
+	log_label = RichTextLabel.new()
+	log_label.bbcode_enabled = false
+	log_label.fit_content = true
+	log_label.scroll_following = true
+	log_label.custom_minimum_size = Vector2(0, 100)
+	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	log_label.add_theme_color_override("default_color", Color(0.74, 0.78, 0.78))
+	layout.add_child(log_label)
+
+func _label(value: String, size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", color)
+	return label
+
+func _make_button(value: String) -> Button:
+	var button := Button.new()
+	button.text = value
+	button.custom_minimum_size = Vector2(0, 48)
+	button.add_theme_font_size_override("font_size", 17)
+	return button
+
+func _refresh_ui() -> void:
+	round_label.text = "TUR %d" % round_number
+	var enemy_lines: Array[String] = []
+	var alive_count := 0
+	for enemy in enemies:
+		if enemy["alive"]:
+			alive_count += 1
+			enemy_lines.append("%s  •  %d / %d CAN" % [enemy["name"], enemy["hp"], enemy["max_hp"]])
+		else:
+			enemy_lines.append("%s  •  Etkisiz" % enemy["name"])
+	enemy_label.text = "\n".join(enemy_lines)
+	intent_label.text = "DÜŞMAN NİYETİ: Hayatta kalan düşmanlar sıranın sonunda bir kahramana saldıracak."
+	var party_lines: Array[String] = []
+	for i in range(heroes.size()):
+		var hero: Dictionary = heroes[i]
+		var marker := "▶ " if i == active_hero_index and not battle_finished else "  "
+		party_lines.append("%s%s (%s)  %d/%d CAN  •  Enerji %d" % [marker, hero["name"], hero["role"], hero["hp"], hero["max_hp"], hero["energy"]])
+	party_label.text = "\n".join(party_lines)
+
+	if not battle_finished and heroes.size() > 0:
+		var active: Dictionary = heroes[active_hero_index]
+		turn_label.text = "SIRA: %s  |  %s\n%s" % [active["name"], active["skill"], active["skill_desc"]]
+	else:
+		turn_label.text = "SAVAŞ TAMAMLANDI" if battle_finished else ""
+
+	var can_act := not battle_finished and heroes.size() > 0 and heroes[active_hero_index]["hp"] > 0
+	basic_button.disabled = not can_act or alive_count == 0
+	skill_button.disabled = not can_act or alive_count == 0 or heroes[active_hero_index]["energy"] < SKILL_COST
+	defend_button.disabled = not can_act
+	basic_button.visible = not battle_finished
+	skill_button.visible = not battle_finished
+	defend_button.visible = not battle_finished
+	next_button.visible = battle_finished
+
+func _on_basic_pressed() -> void:
+	if not _can_player_act():
+		return
+	var target := _first_living_enemy()
+	if target == -1:
+		return
+	var hero: Dictionary = heroes[active_hero_index]
+	var damage: int = hero["basic"] + (5 if GameSession.has_meta("nym_mark") else 0)
+	_damage_enemy(target, damage)
+	_log("%s temel saldırı yaptı: %d hasar." % [hero["name"], damage])
+	_advance_hero()
+
+func _on_skill_pressed() -> void:
+	if not _can_player_act():
+		return
+	var hero: Dictionary = heroes[active_hero_index]
+	if hero["energy"] < SKILL_COST:
+		return
+	hero["energy"] -= SKILL_COST
+	var hero_id := String(GameSession.selected_heroes[active_hero_index])
+	match hero_id:
+		"kael":
+			team_guard = true
+			_log("Kael Muhafız Duruşu kullandı. Takım bu tur daha az hasar alacak.")
+		"lyra":
+			for ally in heroes:
+				ally["hp"] = mini(int(ally["max_hp"]), int(ally["hp"]) + 24)
+			_log("Lyra Yıldız Onarımı kullandı. Ekip iyileştirildi.")
+		"eira":
+			var target := _first_living_enemy()
+			_damage_enemy(target, 20)
+			_log("Eira Kırağı Mührü kullandı. Hedefin saldırı gücü bu tur azaldı.")
+			enemies[target]["weakened"] = true
+		"nym":
+			var target := _first_living_enemy()
+			_damage_enemy(target, 23)
+			_log("Nym Peçe İşareti koydu. Bir sonraki müttefik saldırısı güçlenecek.")
+			heroes[active_hero_index]["marked_followup"] = true
+		"dain":
+			var target := _first_living_enemy()
+			_damage_enemy(target, 29)
+			_log("Dain Demir Darbe kullandı: 29 hasar.")
+		_:
+			var target := _first_living_enemy()
+			_damage_enemy(target, 27)
+			_log("Soren Açık Yakalama kullandı: 27 hasar.")
+	_advance_hero()
+
+func _on_defend_pressed() -> void:
+	if not _can_player_act():
+		return
+	var hero: Dictionary = heroes[active_hero_index]
+	hero["guarding"] = true
+	hero["energy"] = mini(2, int(hero["energy"]) + 1)
+	_log("%s savunmaya geçti ve 1 enerji kazandı." % hero["name"])
+	_advance_hero()
+
+func _advance_hero() -> void:
+	if _check_battle_end():
+		return
+	var next_index := active_hero_index + 1
+	while next_index < heroes.size() and heroes[next_index]["hp"] <= 0:
+		next_index += 1
+	if next_index < heroes.size():
+		active_hero_index = next_index
+	else:
+		_enemy_phase()
+		if not _check_battle_end():
+			round_number += 1
+			active_hero_index = _first_living_hero()
+			if active_hero_index == -1:
+				_finish_battle(false)
+				return
+			for hero in heroes:
+				hero["energy"] = mini(2, int(hero["energy"]) + 1)
+	_refresh_ui()
+
+func _enemy_phase() -> void:
+	_log("Düşman turu başladı.")
+	for i in range(enemies.size()):
+		var enemy: Dictionary = enemies[i]
+		if not enemy["alive"]:
+			continue
+		var target := _first_living_hero()
+		if target == -1:
+			break
+		var damage := ENEMY_DAMAGE
+		if enemy.get("weakened", false):
+			damage = 4
+			enemy["weakened"] = false
+		if team_guard:
+			damage = int(ceil(float(damage) * 0.5))
+		if heroes[target].get("guarding", false):
+			damage = int(ceil(float(damage) * 0.5))
+			heroes[target]["guarding"] = false
+		heroes[target]["hp"] = maxi(0, int(heroes[target]["hp"]) - damage)
+		_log("%s, %s kahramanına %d hasar verdi." % [enemy["name"], heroes[target]["name"], damage])
+	team_guard = false
+	for hero in heroes:
+		hero["guarding"] = false
+
+func _damage_enemy(index: int, amount: int) -> void:
+	if index < 0 or index >= enemies.size() or not enemies[index]["alive"]:
+		return
+	enemies[index]["hp"] = maxi(0, int(enemies[index]["hp"]) - amount)
+	if enemies[index]["hp"] == 0:
+		enemies[index]["alive"] = false
+		_log("%s etkisiz hâle geldi." % enemies[index]["name"])
+
+func _first_living_enemy() -> int:
+	for i in range(enemies.size()):
+		if enemies[i]["alive"]:
+			return i
+	return -1
+
+func _first_living_hero() -> int:
+	for i in range(heroes.size()):
+		if heroes[i]["hp"] > 0:
+			return i
+	return -1
+
+func _can_player_act() -> bool:
+	return not battle_finished and active_hero_index >= 0 and active_hero_index < heroes.size() and heroes[active_hero_index]["hp"] > 0
+
+func _check_battle_end() -> bool:
+	if _first_living_enemy() == -1:
+		_finish_battle(true)
+		return true
+	if _first_living_hero() == -1:
+		_finish_battle(false)
+		return true
+	return false
+
+func _finish_battle(victory: bool) -> void:
+	battle_finished = true
+	if victory:
+		_log("Zafer! İlk savaş prototipi tamamlandı.")
+		turn_label.text = "ZAFER — İlk savaş tamamlandı."
+	else:
+		_log("Ekip yenildi. Yeniden deneyebilirsin.")
+		turn_label.text = "YENİLGİ — Ekibini yeniden dene."
+	_refresh_ui()
+
+func _on_retry_pressed() -> void:
+	get_tree().reload_current_scene()
+
+func _log(message: String) -> void:
+	if is_instance_valid(log_label):
+		log_label.append_text(message + "\n")
