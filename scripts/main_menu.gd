@@ -3,12 +3,13 @@ extends Control
 @onready var main_panel: PanelContainer = $CenterContainer/MainPanel
 @onready var settings_panel: PanelContainer = $CenterContainer/SettingsPanel
 @onready var continue_button: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/ContinueButton
+@onready var skill_tree_button: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/SkillTreeButton
 @onready var volume_slider: HSlider = $CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/VolumeSlider
 
 func _ready() -> void:
 	_apply_ui_style()
 	settings_panel.hide()
-	continue_button.disabled = true
+	continue_button.disabled = not FileAccess.file_exists("user://eternal_dusk_save.json")
 	volume_slider.value = AudioServer.get_bus_volume_linear(0) * 100.0
 
 func _apply_ui_style() -> void:
@@ -24,7 +25,7 @@ func _apply_ui_style() -> void:
 	$CenterContainer/MainPanel.add_theme_stylebox_override("panel", panel_style)
 	$CenterContainer/SettingsPanel.add_theme_stylebox_override("panel", panel_style)
 
-	for button in [new_game_button, continue_button, settings_button, quit_button, back_button]:
+	for button in [new_game_button, continue_button, skill_tree_button, settings_button, quit_button, back_button]:
 		_style_button(button)
 
 func _style_button(button: Button) -> void:
@@ -56,8 +57,10 @@ func _on_new_game_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/party_select.tscn")
 
 func _on_continue_button_pressed() -> void:
-	# Save loading is intentionally disabled until the save system is implemented.
-	pass
+	get_tree().change_scene_to_file("res://scenes/party_select.tscn")
+
+func _on_skill_tree_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/skill_tree.tscn")
 
 func _on_settings_button_pressed() -> void:
 	main_panel.hide()
