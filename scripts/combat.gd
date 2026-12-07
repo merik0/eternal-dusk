@@ -393,7 +393,12 @@ func _enemy_phase() -> void:
 			enemy["intent"] = "GÜÇ TOPLUYOR — sıradaki tur takım saldırısı"
 			_log("%s güçlü bir büyü hazırlıyor! Denge kırılmasıyla durdurulabilir." % enemy["name"])
 			continue
-		var target := _lowest_hp_hero() if enemy.get("role", "") == "hunter" else _first_living_hero()
+		var target := _first_living_hero()
+		if enemy.get("role", "") == "hunter":
+			target = _lowest_hp_hero()
+		elif enemy.get("role", "") == "boss":
+			var marked_target := int(enemy.get("mark_target", -1))
+			target = marked_target if marked_target >= 0 and marked_target < heroes.size() and heroes[marked_target]["hp"] > 0 else _first_living_hero()
 		if target == -1:
 			break
 		var damage := int(enemy.get("damage", ENEMY_DAMAGE))
@@ -410,6 +415,11 @@ func _enemy_phase() -> void:
 		heroes[target]["hp"] = maxi(0, int(heroes[target]["hp"]) - damage)
 		heroes[target]["ultimate"] = mini(100, int(heroes[target]["ultimate"]) + 12)
 		_log("%s, %s kahramanına %d hasar verdi." % [enemy["name"], heroes[target]["name"], damage])
+		if enemy.get("role", "") == "boss" and int(enemy.get("phase", 1)) == 1:
+			enemy["mark_target"] = (target + 1) % heroes.size()
+			while heroes[int(enemy["mark_target"])]["hp"] <= 0:
+				enemy["mark_target"] = (int(enemy["mark_target"]) + 1) % heroes.size()
+			enemy["intent"] = "Yemin Damgası → %s" % heroes[int(enemy["mark_target"])]["name"]
 		if enemy.get("role", "") == "boss" and int(enemy.get("phase", 1)) == 2:
 			for ally in heroes:
 				if ally["hp"] > 0:
@@ -436,7 +446,7 @@ func _spawn_oath_eater() -> void:
 	if boss_spawned:
 		return
 	boss_spawned = true
-	enemies.append({"name":"Oath-Eater","role":"boss","hp":240,"max_hp":240,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":90,"broken":false,"phase":1,"intent":"Yemin Damgası","damage":17})
+	enemies.append({"name":"Oath-Eater","role":"boss","hp":240,"max_hp":240,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":90,"broken":false,"phase":1,"intent":"Yemin Damgası","damage":17,"mark_target":_first_living_hero()})
 	selected_enemy_index = enemies.size() - 1
 	_log("BOSS: OATH-EATER ortaya çıktı! Yemin Damgası hedefi sıradaki saldırıda ağır baskı altında kalacak.")
 	_refresh_ui()
@@ -495,6 +505,9 @@ func _can_player_act() -> bool:
 
 func _check_battle_end() -> bool:
 	if _first_living_enemy() == -1:
+		if not boss_spawned:
+			_spawn_oath_eater()
+			return false
 		_finish_battle(true)
 		return true
 	if _first_living_hero() == -1:
