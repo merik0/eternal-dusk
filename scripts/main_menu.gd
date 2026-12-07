@@ -4,6 +4,7 @@ extends Control
 @onready var settings_panel: PanelContainer = $CenterContainer/SettingsPanel
 @onready var continue_button: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/ContinueButton
 @onready var skill_tree_button: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/SkillTreeButton
+@onready var equipment_button: Button = $CenterContainer/MainPanel/MarginContainer/VBoxContainer/EquipmentButton
 @onready var volume_slider: HSlider = $CenterContainer/SettingsPanel/MarginContainer/VBoxContainer/VolumeSlider
 
 func _ready() -> void:
@@ -25,7 +26,7 @@ func _apply_ui_style() -> void:
 	$CenterContainer/MainPanel.add_theme_stylebox_override("panel", panel_style)
 	$CenterContainer/SettingsPanel.add_theme_stylebox_override("panel", panel_style)
 
-	for button in [new_game_button, continue_button, skill_tree_button, settings_button, quit_button, back_button]:
+	for button in [new_game_button, continue_button, skill_tree_button, equipment_button, settings_button, quit_button, back_button]:
 		_style_button(button)
 
 func _style_button(button: Button) -> void:
@@ -61,6 +62,9 @@ func _on_continue_button_pressed() -> void:
 
 func _on_skill_tree_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/skill_tree.tscn")
+
+func _on_equipment_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/equipment.tscn")
 
 func _on_settings_button_pressed() -> void:
 	main_panel.hide()
