@@ -45,8 +45,11 @@ func _setup_battle_data() -> void:
 	heroes.clear()
 	for hero_id in GameSession.selected_heroes:
 		var hero := _hero_data(hero_id)
-		hero["hp"] = HERO_MAX_HP
-		hero["max_hp"] = HERO_MAX_HP
+		var bonuses: Dictionary = GameSession.get_hero_bonuses(hero_id)
+		hero["skill_bonuses"] = bonuses
+		hero["basic"] = int(hero["basic"]) + int(bonuses["attack_bonus"])
+		hero["max_hp"] = HERO_MAX_HP + int(bonuses["max_hp_bonus"])
+		hero["hp"] = hero["max_hp"]
 		hero["energy"] = 2
 		hero["ultimate"] = 0
 		hero["level"] = int(GameSession.get_hero_progress(hero_id)["level"])
@@ -239,9 +242,10 @@ func _on_skill_pressed() -> void:
 			team_guard = true
 			_log("Kael Muhafız Duruşu kullandı. Takım bu tur daha az hasar alacak.")
 		"lyra":
+			var heal_amount := 24 + int(hero["skill_bonuses"]["healing_bonus"])
 			for ally in heroes:
-				ally["hp"] = mini(int(ally["max_hp"]), int(ally["hp"]) + 24)
-			_log("Lyra Yıldız Onarımı kullandı. Ekip iyileştirildi.")
+				ally["hp"] = mini(int(ally["max_hp"]), int(ally["hp"]) + heal_amount)
+			_log("Lyra Yıldız Onarımı kullandı. Ekip %d can iyileştirildi." % heal_amount)
 		"eira":
 			var target := _valid_selected_enemy()
 			if target >= 0:
@@ -467,6 +471,9 @@ func _damage_enemy(index: int, amount: int) -> void:
 		_log("%s hedefine %d hasar." % [enemies[index]["name"], final_damage])
 	if not using_ultimate and active_hero_index >= 0 and active_hero_index < heroes.size():
 		heroes[active_hero_index]["ultimate"] = mini(100, int(heroes[active_hero_index]["ultimate"]) + 18)
+		var break_bonus := int(heroes[active_hero_index].get("skill_bonuses", {}).get("break_bonus", 0))
+		if break_bonus > 0:
+			final_damage = int(round(float(final_damage) * (1.0 + float(break_bonus) / 100.0)))
 	var shield_points := int(enemies[index].get("shield", 0))
 	if shield_points > 0:
 		var absorbed := mini(shield_points, final_damage)
