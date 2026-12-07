@@ -64,7 +64,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 **Encounter identity:** Corrupted wildlife, scavengers, and oathless sentries.
 
-**Main boss:** The Oath-Eater.
+**Main boss:** Oath-Eater.
 
 **Optional discoveries:** Hidden supply cellars, a collapsed watchtower passage, and the concealed descent to the Unwritten Knight's trial chamber.
 
@@ -83,7 +83,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 **Encounter identity:** Rootbound creatures, spore channelers, and stalking hunters.
 
-**Main boss:** The Verdant Matriarch.
+**Main boss:** Verdant Matriarch.
 
 **Optional discoveries:** Hollow trees, buried shrines, small clearings, and entrances to the old underground passages.
 
@@ -102,7 +102,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 **Encounter identity:** Armored wardens, echo shades, and curse channelers.
 
-**Main boss:** The Hollow Castellan.
+**Main boss:** Hollow Castellan.
 
 **Optional discoveries:** Sealed side rooms, a collapsed chapel crypt, hidden passages behind damaged walls, and old records about the kingdom.
 
@@ -121,7 +121,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 **Encounter identity:** Frost beasts, avalanche guardians, and icebound hunters.
 
-**Main boss:** The Pale Avalanche.
+**Main boss:** Pale Avalanche.
 
 **Optional discoveries:** Ice caves, abandoned expedition camps, frozen caches, and a dangerous cliff route toward the Forgotten Coast.
 
@@ -140,7 +140,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 **Encounter identity:** Crystal husks, burrowing disruptors, and ancient sentinels.
 
-**Main boss:** The Buried Choir.
+**Main boss:** Buried Choir.
 
 **Optional discoveries:** Side caverns, mining records, hidden chambers, and an old stairwell that hints at the forgotten archive associated with the Starless Archivist.
 
@@ -159,7 +159,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 **Encounter identity:** Drowned remnants, tide channelers, and veil-touched elites.
 
-**Main boss:** The Veil-Tide Sovereign.
+**Main boss:** Veil-Tide Sovereign.
 
 **Optional discoveries:** Sea caves, wreck interiors, hidden tide chambers, and routes back to the Underdeep and Palecrag.
 
@@ -167,7 +167,7 @@ The route network should allow backtracking and exploration. Main-story events m
 
 ## 5. Secret super-boss placement
 
-### The Unwritten Knight
+### Unwritten Knight
 - **Region:** Oathlands, beneath the Old Battlefield.
 - The entrance is a concealed descent near the Erased Names monument.
 - Clues appear in the Broken Watchpost, battlefield records, and a weathered journal.
@@ -175,7 +175,7 @@ The route network should allow backtracking and exploration. Main-story events m
 - The boss can be challenged whenever the region and entrance are found; there is no main-story completion requirement.
 - After discovering the entrance, show it on the map as a known location.
 
-### The Starless Archivist
+### Starless Archivist
 - **Region:** The Underdeep, beneath an abandoned scholarly ruin connected to the old archive stairwell.
 - Clues appear in damaged books, archive notes, and optional NPC dialogue.
 - The clues are optional. The player can discover the passage by exploring the relevant underground chambers.
