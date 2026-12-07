@@ -114,4 +114,4 @@ func _on_confirm_pressed() -> void:
 	if not GameSession.set_party(selected_ids):
 		status_label.text = "Üç farklı kahraman seçmelisin."
 		return
-	get_tree().change_scene_to_file("res://scenes/combat.tscn")
+	get_tree().change_scene_to_file("res://scenes/campaign_world.tscn")
