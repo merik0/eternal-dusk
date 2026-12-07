@@ -33,7 +33,7 @@ func _is_valid_hero(hero_id: String) -> bool:
 # Shared progression data: each recruited hero keeps their own level and skill points.
 const MAX_HERO_LEVEL := 50
 var hero_progress: Dictionary = {}
-var currencies: Dictionary = {"embers": 0, "dusk_shards": 0}
+var currencies: Dictionary = {"soluk_akce": 0, "yanki_kristali": 0, "kadim_muhur": 0}
 
 func _ready() -> void:
 	for hero in HEROES:
@@ -46,8 +46,8 @@ func xp_required_for_next_level(level: int) -> int:
 
 func award_battle_rewards(xp_amount: int, ember_amount: int, shard_amount: int = 0) -> Dictionary:
 	var result := {"xp_each": xp_amount, "embers": ember_amount, "dusk_shards": shard_amount, "level_ups": []}
-	currencies["embers"] = int(currencies.get("embers", 0)) + ember_amount
-	currencies["dusk_shards"] = int(currencies.get("dusk_shards", 0)) + shard_amount
+	currencies["soluk_akce"] = int(currencies.get("soluk_akce", 0)) + ember_amount
+	currencies["yanki_kristali"] = int(currencies.get("yanki_kristali", 0)) + shard_amount
 	for hero_id in selected_heroes:
 		if not hero_progress.has(hero_id):
 			hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
@@ -162,7 +162,7 @@ func get_hero_bonuses(hero_id: String) -> Dictionary:
 	return bonuses
 
 func save_game() -> void:
-	var data := {"selected_heroes": selected_heroes, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills}
+	var data := {"selected_heroes": selected_heroes, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Eternal Dusk save could not be written.")
@@ -198,8 +198,9 @@ func load_game() -> void:
 				hero_progress[String(hero_id)] = {"level": clampi(int(entry.get("level", 1)), 1, MAX_HERO_LEVEL), "xp": maxi(0, int(entry.get("xp", 0))), "skill_points": maxi(0, int(entry.get("skill_points", 0)))}
 	var saved_currencies: Variant = data.get("currencies", {})
 	if saved_currencies is Dictionary:
-		currencies["embers"] = maxi(0, int(saved_currencies.get("embers", 0)))
-		currencies["dusk_shards"] = maxi(0, int(saved_currencies.get("dusk_shards", 0)))
+		currencies["soluk_akce"] = maxi(0, int(saved_currencies.get("soluk_akce", saved_currencies.get("embers", 0))))
+		currencies["yanki_kristali"] = maxi(0, int(saved_currencies.get("yanki_kristali", saved_currencies.get("dusk_shards", 0))))
+		currencies["kadim_muhur"] = maxi(0, int(saved_currencies.get("kadim_muhur", 0)))
 	var saved_skills: Variant = data.get("unlocked_skills", {})
 	if saved_skills is Dictionary:
 		for hero_id in saved_skills:
@@ -210,6 +211,32 @@ func load_game() -> void:
 						if node["id"] == skill_id and not valid_ids.has(String(skill_id)):
 							valid_ids.append(String(skill_id))
 				unlocked_skills[String(hero_id)] = valid_ids
+	var saved_inventory: Variant = data.get("inventory", inventory)
+	if saved_inventory is Array:
+		var valid_inventory: Array[String] = []
+		for item_id in saved_inventory:
+			if EQUIPMENT.has(String(item_id)) and not valid_inventory.has(String(item_id)):
+				valid_inventory.append(String(item_id))
+		inventory = valid_inventory
+	var saved_equipped: Variant = data.get("equipped_items", {})
+	if saved_equipped is Dictionary:
+		for hero_id in saved_equipped:
+			if not _is_valid_hero(String(hero_id)) or not saved_equipped[hero_id] is Dictionary:
+				continue
+			var clean_slots := {"weapon":"","armor":"","accessory_1":"","accessory_2":""}
+			for slot in clean_slots:
+				var item_id := String(saved_equipped[hero_id].get(slot, ""))
+				if item_id.is_empty() or not inventory.has(item_id) or not EQUIPMENT.has(item_id):
+					continue
+				var expected_type := "accessory" if slot.begins_with("accessory") else slot
+				if EQUIPMENT[item_id]["type"] == expected_type:
+					clean_slots[slot] = item_id
+			equipped_items[String(hero_id)] = clean_slots
+	var saved_ranks: Variant = data.get("equipment_ranks", {})
+	if saved_ranks is Dictionary:
+		for item_id in saved_ranks:
+			if EQUIPMENT.has(String(item_id)) and inventory.has(String(item_id)):
+				equipment_ranks[String(item_id)] = clampi(int(saved_ranks[item_id]), 0, 5)
 
 # Equipment inventory prototype. Items are data-driven and never consumed when equipped.
 const EQUIPMENT := {
