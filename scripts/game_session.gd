@@ -287,7 +287,7 @@ func load_game() -> void:
 	var saved_claims: Variant = data.get("claimed_reward_sources", [])
 	if saved_claims is Array:
 		for source_id in saved_claims:
-			if FIXED_BATTLE_LOOT.has(String(source_id)) and not claimed_reward_sources.has(String(source_id)):
+			if (FIXED_BATTLE_LOOT.has(String(source_id)) or String(source_id).begins_with("battle:")) and not claimed_reward_sources.has(String(source_id)):
 				claimed_reward_sources.append(String(source_id))
 	var saved_ranks: Variant = data.get("equipment_ranks", {})
 	if saved_ranks is Dictionary:
