@@ -9,7 +9,7 @@
 - The challenge comes from the bosses' very high difficulty, not from an access restriction.
 - Give each boss a guaranteed unique Legendary reward on the first victory only.
 
-## The Unwritten Knight
+## Unwritten Knight
 **Location concept:** A concealed trial chamber beneath an abandoned battlefield.
 
 **Discovery trail:**
@@ -21,7 +21,7 @@
 
 **Encounter and reward:** The Knight is available whenever found. It is tuned as an extreme optional challenge. First victory guarantees its unique Legendary weapon.
 
-## The Starless Archivist
+## Starless Archivist
 **Location concept:** A sealed-looking but physically accessible archive deep beneath an abandoned scholarly ruin.
 
 **Discovery trail:**
