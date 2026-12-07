@@ -10,14 +10,14 @@
 - Level cap and XP curve are initial design targets and must be tuned after playable combat tests.
 
 ## Level milestone rewards
-- Every level: modest core-stat growth.
-- Levels **2, 4, 6 ... 60**: one Skill Point (30 total by level 60).
+- Every level: modest core-stat growth (exact stat curve remains to be implemented).
+- Levels **2, 4, 6 ... 60**: one shared Skill Point (30 total by level 60).
 - Levels **10, 20, 30, 40, 50, 60**: a small mastery milestone reward or new build modifier choice.
 - Major character quests can grant one additional Skill Point, with a limited number of such rewards so skill trees remain balanced.
 - No stat points are bought with real money or ordinary currency.
 
 ## Skill tree structure
-Each hero has three themed branches. The player can specialize rather than unlock everything immediately.
+Each hero has three themed branches. The current code prototype has six nodes per hero and a shared Skill Point pool, but its node themes/effects still need redesign to match these intended identities:
 
 - **Core branch:** improves the hero's signature role and unlocks reliable foundational abilities.
 - **Technique branch:** adds tactical options, status effects, timing bonuses, and alternate skill effects.
@@ -105,5 +105,10 @@ Rarity must not be a substitute for interesting design. A lower-rarity item with
 - Reserve heroes receive catch-up XP and can be trained through camp activities.
 - No paid XP boosts, paid skill points, or premium-only gear.
 
-## Status
-Design baseline only. XP thresholds, exact skill-node costs, stat curves, item values, and drop rates will be defined in data resources and playtested once the combat loop is implemented.
+## Implementation alignment — 7 Dec 2026
+- Prototype code now uses one shared roster level capped at 60 and one shared Skill Point pool.
+- Prototype awards one Skill Point at even levels, matching the 2–60 milestone schedule.
+- The prototype skill trees currently have six nodes per hero; their themes/effects are a first pass and do not yet implement all Core/Technique/Synergy mechanics described above.
+- Prototype equipment UI currently supports 12 test items, four slots, equip/unequip, purchase and rank 0–5 upgrades. The full planned catalogue remains unimplemented.
+- Prototype save data includes shared progression, currency, skill unlocks, inventory, equipped items, upgrade ranks and claimed fixed rewards.
+- These systems have not yet been validated in the Godot runtime. The design values remain subject to playtesting.
