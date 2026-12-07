@@ -23,7 +23,8 @@ These files exist in the repository as starter implementation:
 - `scenes/mobile_controls.tscn` and `scripts/mobile_controls.gd` — mobile control foundation
 - `scenes/main_menu.tscn` and `scripts/main_menu.gd` — main menu, settings, and skill-tree navigation foundation
 - `scenes/skill_tree.tscn` and `scripts/skill_tree.gd` — interactive six-hero skill-tree screen with three branches per hero
-- `scripts/game_session.gd` — local JSON save/load for party, hero levels, skill points, currencies and unlocked skill nodes
+- `scenes/equipment.tscn` and `scripts/equipment.gd` — starter inventory, four gear slots, equip/unequip and upgrade UI
+- `scripts/game_session.gd` — local JSON save/load for party, hero progression, skill nodes, currencies, inventory, equipped gear and upgrade ranks
 - `scenes/combat.tscn` and `scripts/combat.gd` — first turn-based combat prototype with six hero kits, three active party slots, enemy turns, skills, guard and win/loss/retry flow; expanded with six hero elements, enemy elemental weaknesses, a break/stagger gauge, ultimate charge and six distinct ultimate abilities; now includes Hunter/Channeler/Warden enemy roles, a charging interruptible area spell, ally shields, dynamic target selection and the two-phase Oath-Eater boss encounter
 - `assets/ui/eternal_dusk_emblem.svg` and `assets/ui/main_menu_backdrop.svg` — initial UI graphics
 - `.github/workflows/godot-check.yml` — automated project-check workflow configuration
@@ -46,6 +47,7 @@ The combat prototype is an early playable-system implementation using placeholde
 - `ECONOMY_DESIGN.md` — currencies and economy
 - `PROGRESSION_AND_EQUIPMENT.md` — levels, skills and equipment systems
 - `EQUIPMENT_REWARDS.md` — planned equipment and reward distribution
+- `EQUIPMENT_AND_LOOT.md` — implemented starter equipment/loot prototype and remaining work
 - `ASSET_SOURCES.md`, `CHARACTER_ASSET_PLAN.md`, `ENVIRONMENT_ASSET_PLAN.md`, `UI_ASSET_PLAN.md` — asset sourcing and production plans
 
 Design documents describe intended content. They are not equivalent to implemented game systems, finished 3D assets, recorded cinematics, or tested gameplay.
@@ -56,7 +58,7 @@ Design documents describe intended content. They are not equivalent to implement
 2. Build the playable 3D world, six regions, hub, traversal, interactions and save/load.
 3. Create or integrate original/licensed character, enemy, environment, animation, VFX and audio assets.
 4. Expand and validate the first turn-based combat prototype: target selection, full enemy intent, status effects, animations, bosses, rewards and balance.
-5. Implement the six-hero roster, recruitment, shared progression, equipment, relics, currencies and merchants. The first skill-tree and local progression-save slice exists, but needs Godot validation and broader campaign save data.
+5. Implement the six-hero roster, recruitment, shared progression, equipment, relics, currencies and merchants. The first skill-tree, local progression-save and starter equipment slices exist, but need Godot validation, broader campaign save data and full loot/reward integration.
 6. Implement main quests, side quests, NPCs, dungeons, companion scenes and boss encounters.
 7. Turn the opening and ending scripts into real-time in-engine cinematics with camera work, animation, subtitles and sound.
 8. Add mobile UI, accessibility options, performance optimization and device testing.
