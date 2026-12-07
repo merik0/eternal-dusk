@@ -73,5 +73,81 @@ Legendary equipment is prestigious and should never be ordinary random loot.
 - Optional bosses: guaranteed unique reward on first clear, often Epic or Legendary depending on challenge.
 - Endgame trials: highest-difficulty Legendary acquisition paths and cosmetic prestige rewards.
 
+
+## Six regional main bosses — story design draft
+
+These are original Eternal Dusk concepts. Each is a major story encounter tied to its region. Names, silhouettes, arena ideas, and mechanics are design targets, not finished 3D assets.
+
+### 1. The Oath-Eater — Main settlement outskirts
+- **Visual identity:** A towering, weathered sentinel in broken ceremonial armor, with dim light leaking through cracks in its chest crest.
+- **Story role:** The first visible sign that the old protective oaths around the settlement have failed.
+- **Arena:** A ruined stone causeway overlooking the settlement's abandoned outer gate.
+- **Signature mechanic:** The boss marks one hero with an Oathbrand. The party can protect that hero or redirect the mark through a team skill.
+- **Phases:** First tests guarding and turn reading; second adds a protective barrier that must be weakened through coordinated actions.
+- **Reward direction:** A guaranteed early-game weapon or armor choice and a story key item; not Legendary.
+
+### 2. The Verdant Matriarch — Ancient forest
+- **Visual identity:** An immense antlered forest spirit entwined with roots, leaves, and pale luminous spores.
+- **Story role:** Guardian of the forest's memory, corrupted while trying to contain a spreading blight.
+- **Arena:** A circular clearing where roots reshape safe and hazardous spaces between turns.
+- **Signature mechanic:** Root patterns signal which party position or action will be pressured next; players can interrupt growth or reposition their strategy.
+- **Phases:** Begins with root and spore control; later calls forest echoes that alter turn order.
+- **Reward direction:** A unique forest relic component and a rare accessory.
+
+### 3. The Hollow Castellan — Dark castle
+- **Visual identity:** A tall, faceless commander wearing layered black plate and a fractured crown-like helm; spectral banners drift behind.
+- **Story role:** Last keeper of the castle's sealed archive, bound to defend a secret no living ruler remembers.
+- **Arena:** A throne hall with shifting banners that signal changes to the boss's defensive stance.
+- **Signature mechanic:** The banners grant different protections. The party must read the banner cue and adapt target priority or use control effects.
+- **Phases:** Alternates between guarded command and exposed counterattack windows; the final phase combines banner effects.
+- **Reward direction:** A guaranteed Epic armor or weapon, plus a major archive clue.
+
+### 4. The Pale Avalanche — Snowy mountains
+- **Visual identity:** A colossal icebound beast with translucent frost plates and a storm moving inside its silhouette.
+- **Story role:** The living seal beneath the mountain pass; its awakening threatens the only safe route through the peaks.
+- **Arena:** A high mountain platform where wind and snowfall change visibility, with clear visual warnings before environmental effects.
+- **Signature mechanic:** Builds a visible Frost Pressure gauge. Defensive timing and frost-control skills reduce pressure before a large arena-wide action.
+- **Phases:** Alternates between mobile pursuit and a slower armored state; players exploit the transition windows.
+- **Reward direction:** A guaranteed frost-themed Epic accessory and a crafting material.
+
+### 5. The Buried Choir — Underground world
+- **Visual identity:** A many-faced crystal colossus whose floating fragments form a shifting halo; its voices echo from the cavern walls.
+- **Story role:** The collective memory of an ancient civilization, fractured when the underground seal was disturbed.
+- **Arena:** A vast crystal chamber with three resonant pillars that visibly change the boss's current effect.
+- **Signature mechanic:** The pillars create a resonance pattern. The team chooses which effect to suppress or turn to its advantage.
+- **Phases:** Starts with predictable resonance cycles; later changes the pattern and tests adaptation rather than memorization.
+- **Reward direction:** A guaranteed high-tier crafting recipe and a rare relic.
+
+### 6. The Veil-Tide Sovereign — Forgotten coast
+- **Visual identity:** A regal, spectral sea guardian formed from dark water, weathered shell-like armor, and a flowing veil of mist.
+- **Story role:** Keeper of the coast's drowned memories and the final barrier to the truth behind the Dusk.
+- **Arena:** A flooded observatory where tide levels shift between clearly signaled states.
+- **Signature mechanic:** Tide states alter turn timing and available arena effects. Team synergies can stabilize or exploit the changing tide.
+- **Phases:** Moves from measured tide cycles to overlapping effects in the final phase.
+- **Reward direction:** A guaranteed endgame Epic reward and the final main-story relic component. The boss itself does not randomly drop Legendary gear.
+
+## Optional legendary challenges
+
+### The Unwritten Knight
+- **Discovery:** A hidden trial unlocked by collecting clues in several regions.
+- **Encounter identity:** A disciplined guardian that mirrors the party's most-used tactical pattern.
+- **Challenge:** Tests flexible builds and switching between defense, control, and synergy.
+- **Reward:** One guaranteed Legendary weapon on first victory.
+
+### The Starless Archivist
+- **Discovery:** A post-story secret beneath the forgotten archive, reached through a multi-step exploration quest.
+- **Encounter identity:** A mysterious keeper who rearranges the arena's rune patterns and tests adaptation.
+- **Challenge:** A high-difficulty optional encounter designed for a prepared level-60 party.
+- **Reward:** One guaranteed Legendary accessory on first victory.
+
+Both optional challenges can be attempted again for ordinary materials, but their unique first-clear reward is never random and never requires repeated farming.
+
+## Boss accessibility and fairness
+- Show a clear warning before optional high-difficulty encounters.
+- Allow players to leave and return without losing quest progress.
+- Provide readable tells for major actions and phase transitions.
+- Ensure every boss can be defeated with multiple party compositions and non-Legendary equipment.
+- Tune difficulty for touch controls and short mobile play sessions; include a pause between turns and clear status explanations.
+
 ## Status
 Design baseline only. Enemy rosters, boss names, stats, turn scripts, arenas, reward IDs, and encounter data will be authored and tested after the three-hero combat prototype is playable.
