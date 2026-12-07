@@ -111,6 +111,8 @@ func _refresh_buttons() -> void:
 		card.disabled = not GameSession.is_hero_unlocked(String(hero_id))
 
 func _on_confirm_pressed() -> void:
+	GameSession.clear_campaign_checkpoint()
+	GameSession.story_flags.clear()
 	if not GameSession.set_party(selected_ids):
 		status_label.text = "Üç farklı kahraman seçmelisin."
 		return
