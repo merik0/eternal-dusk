@@ -30,7 +30,7 @@ func _is_valid_hero(hero_id: String) -> bool:
 			return true
 	return false
 
-# Shared progression data: each recruited hero keeps their own level and skill points.
+# One shared level and one shared Skill Point pool apply to the full roster.
 const MAX_HERO_LEVEL := 60
 var shared_progress: Dictionary = {"level": 1, "xp": 0, "skill_points": 0}
 var hero_progress: Dictionary = {}
@@ -255,7 +255,7 @@ func load_game() -> void:
 				equipment_ranks[String(item_id)] = clampi(int(saved_ranks[item_id]), 0, 5)
 
 const FIXED_BATTLE_LOOT := {
-	"oath_eater_trial": {"items":["keen_ring"],"soluk_akce":90,"yanki_kristali":5}
+	"oath_eater_trial": {"items":["keen_ring"],"soluk_akce":0,"yanki_kristali":0}
 }
 var claimed_reward_sources: Array[String] = []
 
