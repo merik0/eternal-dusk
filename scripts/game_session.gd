@@ -300,6 +300,15 @@ const FIXED_BATTLE_LOOT := {
 }
 var claimed_reward_sources: Array[String] = []
 
+func claim_battle_completion_rewards(source_id: String, xp_amount: int, akce_amount: int, crystal_amount: int) -> Dictionary:
+	var claim_id := "battle:" + source_id
+	if source_id.strip_edges().is_empty() or claimed_reward_sources.has(claim_id):
+		return {"xp_each":0,"embers":0,"dusk_shards":0,"level_ups":[],"shared_level":int(shared_progress["level"]),"skill_points":int(shared_progress["skill_points"])}
+	var rewards := award_battle_rewards(xp_amount, akce_amount, crystal_amount)
+	claimed_reward_sources.append(claim_id)
+	save_game()
+	return rewards
+
 func claim_fixed_battle_loot(source_id: String) -> Dictionary:
 	if not FIXED_BATTLE_LOOT.has(source_id) or claimed_reward_sources.has(source_id):
 		return {"items":[],"soluk_akce":0,"yanki_kristali":0}
