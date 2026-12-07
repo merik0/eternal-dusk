@@ -32,6 +32,7 @@ The existence of these starter files does not by itself prove that the project c
 - `MAIN_STORY_AND_LORE.md` — connected world lore and main-story foundation
 - `STORYBOOK_NARRATIVE.md` — beginning-to-ending story told in book form
 - `MAIN_QUEST_SCRIPT.md` — 12 main missions with objectives, dialogue, boss progression, rewards and implementation requirements
+- `SIDE_QUESTS_AND_NPCS.md` — 18 regional side-quest chains, hub and regional NPCs, six companion quest arcs, fixed rewards and quest-system requirements
 - `OPENING_CINEMATIC.md` — opening cinematic script, dialogue, shot plan and gameplay handoff
 - `CHARACTER_ROSTER.md` — six playable hero concepts and party rules
 - `WORLD_MAP_AND_REGIONS.md` — six-region world and route design
