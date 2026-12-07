@@ -140,7 +140,7 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 - **Challenge:** A high-difficulty optional encounter designed for a prepared level-60 party.
 - **Reward:** One guaranteed Legendary accessory on first victory.
 
-Both optional challenges can be attempted again for ordinary materials, but their unique first-clear reward is never random and never requires repeated farming.
+Both optional challenges are discoverable without completing the main story. Their locations are not marked on the map at first: players can follow clues or discover the entrances by exploration. Early attempts are allowed, but these encounters are designed to be overwhelmingly difficult for an unprepared party. Each boss grants its unique guaranteed Legendary reward on the first victory; repeat victories do not grant the unique reward again.
 
 ## Boss accessibility and fairness
 - Show a clear warning before optional high-difficulty encounters.
