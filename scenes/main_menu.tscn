@@ -89,11 +89,18 @@ text = "YENİ OYUN"
 theme_override_font_sizes/font_size = 19
 [connection signal="pressed" from="CenterContainer/MainPanel/MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 
+[node name="SkillTreeButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "YETENEK AĞACI"
+theme_override_font_sizes/font_size = 18
+[connection signal="pressed" from="CenterContainer/MainPanel/MarginContainer/VBoxContainer/SkillTreeButton" to="." method="_on_skill_tree_button_pressed"]
+
 [node name="ContinueButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
-disabled = true
-text = "DEVAM ET — YAKINDA"
+disabled = false
+text = "DEVAM ET"
 theme_override_font_sizes/font_size = 18
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
