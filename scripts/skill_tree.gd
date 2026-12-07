@@ -90,9 +90,9 @@ func _refresh() -> void:
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(description)
 		var skill_button := Button.new()
-		var owned := GameSession.unlocked_skills.get(selected_hero_id, []).has(node["id"])
+		var owned: bool = GameSession.unlocked_skills.get(selected_hero_id, []).has(String(node["id"]))
 		var requirement := String(node["requires"])
-		var prerequisite_met := requirement.is_empty() or GameSession.unlocked_skills.get(selected_hero_id, []).has(requirement)
+		var prerequisite_met: bool = requirement.is_empty() or GameSession.unlocked_skills.get(selected_hero_id, []).has(requirement)
 		skill_button.text = "AÇILDI" if owned else ("YETENEK PUANI YETERSİZ" if int(progress["skill_points"]) < int(node["cost"]) else ("ÖNCEKİ YETENEK GEREKLİ" if not prerequisite_met else "YETENEĞİ AÇ"))
 		skill_button.disabled = owned or not prerequisite_met or int(progress["skill_points"]) < int(node["cost"])
 		var skill_id := String(node["id"])
