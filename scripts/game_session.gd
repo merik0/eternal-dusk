@@ -163,7 +163,7 @@ func get_hero_bonuses(hero_id: String) -> Dictionary:
 	return bonuses
 
 func save_game() -> void:
-	var data := {"selected_heroes": selected_heroes, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks}
+	var data := {"selected_heroes": selected_heroes, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks, "claimed_reward_sources": claimed_reward_sources}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Eternal Dusk save could not be written.")
@@ -243,12 +243,36 @@ func load_game() -> void:
 				if EQUIPMENT[item_id]["type"] == expected_type:
 					clean_slots[slot] = item_id
 			equipped_items[String(hero_id)] = clean_slots
+	var saved_claims: Variant = data.get("claimed_reward_sources", [])
+	if saved_claims is Array:
+		for source_id in saved_claims:
+			if FIXED_BATTLE_LOOT.has(String(source_id)) and not claimed_reward_sources.has(String(source_id)):
+				claimed_reward_sources.append(String(source_id))
 	var saved_ranks: Variant = data.get("equipment_ranks", {})
 	if saved_ranks is Dictionary:
 		for item_id in saved_ranks:
 			if EQUIPMENT.has(String(item_id)) and inventory.has(String(item_id)):
 				equipment_ranks[String(item_id)] = clampi(int(saved_ranks[item_id]), 0, 5)
 
+const FIXED_BATTLE_LOOT := {
+	"oath_eater_trial": {"items":["keen_ring"],"soluk_akce":90,"yanki_kristali":5}
+}
+var claimed_reward_sources: Array[String] = []
+
+func claim_fixed_battle_loot(source_id: String) -> Dictionary:
+	if not FIXED_BATTLE_LOOT.has(source_id) or claimed_reward_sources.has(source_id):
+		return {"items":[],"soluk_akce":0,"yanki_kristali":0}
+	var reward: Dictionary = FIXED_BATTLE_LOOT[source_id]
+	var granted_items: Array[String] = []
+	for item_id in reward["items"]:
+		if EQUIPMENT.has(item_id) and not inventory.has(item_id):
+			inventory.append(item_id)
+			granted_items.append(item_id)
+	currencies["soluk_akce"] = int(currencies.get("soluk_akce",0)) + int(reward["soluk_akce"])
+	currencies["yanki_kristali"] = int(currencies.get("yanki_kristali",0)) + int(reward["yanki_kristali"])
+	claimed_reward_sources.append(source_id)
+	save_game()
+	return {"items":granted_items,"soluk_akce":int(reward["soluk_akce"]),"yanki_kristali":int(reward["yanki_kristali"])}
 # Equipment inventory prototype. Items are data-driven and never consumed when equipped.
 const EQUIPMENT := {
 	"kael_oathblade": {"name":"Yemin Kılıcı","type":"weapon","rarity":"common","heroes":["kael"],"attack":4,"defense":0,"cost":0,"material_cost":0},
