@@ -99,9 +99,11 @@ theme_override_font_sizes/font_size = 18
 [node name="ContinueButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
-disabled = false
-text = "DEVAM ET"
+disabled = true
+text = "DEVAM ET — HİKÂYE KAYDI YAKINDA"
 theme_override_font_sizes/font_size = 18
+
+[connection signal="pressed" from="CenterContainer/MainPanel/MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 
 [node name="SettingsButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 54)
