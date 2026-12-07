@@ -1,28 +1,60 @@
 # Eternal Dusk
 
-A dark-fantasy 3D RPG built with Godot 4.
+An original dark-fantasy 3D RPG project built with Godot 4, designed mobile-first.
 
-## Project status
+## Current project status
 
-Early development — project foundation only.
+**Early prototype and pre-production.** The repository contains a small Godot project foundation, a basic main menu, a basic 3D player/controller and mobile-control scene, plus extensive design documents. The full RPG is not yet playable as a complete game.
 
-## Engine
+## Engine and target
 
 - Godot 4
-- 3D project
-- Mobile-first performance testing
+- 3D
+- Android / mobile-first target
 - GL Compatibility renderer as the initial baseline
+- Turn-based combat design with three active heroes selected from a roster of six
 
-## Current structure
+## Implemented project foundation
 
-- `project.godot` — project configuration
-- `scenes/main.tscn` — minimal startup scene
-- `.gitignore` — excludes generated and local files
+These files exist in the repository as starter implementation:
+- `project.godot` — Godot project configuration
+- `scenes/main.tscn` — startup scene
+- `scenes/player.tscn` and `scripts/player_controller.gd` — basic 3D player/controller foundation
+- `scenes/mobile_controls.tscn` and `scripts/mobile_controls.gd` — mobile control foundation
+- `scenes/main_menu.tscn` and `scripts/main_menu.gd` — main menu and settings UI foundation
+- `assets/ui/eternal_dusk_emblem.svg` and `assets/ui/main_menu_backdrop.svg` — initial UI graphics
+- `.github/workflows/godot-check.yml` — automated project-check workflow configuration
+
+The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
+
+## Design and pre-production documents
+
+- `MAIN_STORY_AND_LORE.md` — connected world lore and main-story foundation
+- `STORYBOOK_NARRATIVE.md` — beginning-to-ending story told in book form
+- `OPENING_CINEMATIC.md` — opening cinematic script, dialogue, shot plan and gameplay handoff
+- `CHARACTER_ROSTER.md` — six playable hero concepts and party rules
+- `WORLD_MAP_AND_REGIONS.md` — six-region world and route design
+- `ENEMIES_AND_BOSSES.md` — enemy, elite and boss design targets
+- `SECRET_BOSS_DISCOVERY.md` — optional super-boss discovery and reward rules
+- `ECONOMY_DESIGN.md` — currencies and economy
+- `PROGRESSION_AND_EQUIPMENT.md` — levels, skills and equipment systems
+- `EQUIPMENT_REWARDS.md` — planned equipment and reward distribution
+- `ASSET_SOURCES.md`, `CHARACTER_ASSET_PLAN.md`, `ENVIRONMENT_ASSET_PLAN.md`, `UI_ASSET_PLAN.md` — asset sourcing and production plans
+
+Design documents describe intended content. They are not equivalent to implemented game systems, finished 3D assets, recorded cinematics, or tested gameplay.
+
+## Major work still required
+
+1. Complete and verify the Godot startup project on an actual compatible runtime.
+2. Build the playable 3D world, six regions, hub, traversal, interactions and save/load.
+3. Create or integrate original/licensed character, enemy, environment, animation, VFX and audio assets.
+4. Implement turn-based combat for three active heroes, enemy intent, skills, status effects, bosses and rewards.
+5. Implement the six-hero roster, recruitment, shared progression, equipment, relics, currencies and merchants.
+6. Implement main quests, side quests, NPCs, dungeons, companion scenes and boss encounters.
+7. Turn the opening and ending scripts into real-time in-engine cinematics with camera work, animation, subtitles and sound.
+8. Add mobile UI, accessibility options, performance optimization and device testing.
+9. Test the full game, fix bugs, prepare Android builds, store assets, privacy disclosures and Play Store release materials.
 
 ## Development approach
 
-The game is being built in small, verifiable stages. Art assets and gameplay systems will be added after the project foundation is checked.
-
-## Design direction
-
-An original dark-fantasy RPG featuring a roster of six playable heroes, with three selected for each battle, turn-based battles, exploration, quests, character progression, equipment and a camp hub.
+Work in small, verifiable stages. Keep design plans clearly separated from implemented features. Do not call a feature complete until it exists in the project and has been tested.
