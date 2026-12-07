@@ -3,8 +3,9 @@
 ## Progression baseline
 - Initial level cap: **60** for the first complete release.
 - XP is earned from combat, quests, exploration milestones, and boss victories; it is never spent.
-- All six heroes have individual levels.
-- The active trio receives full XP. The three reserve heroes receive **70%** of earned XP, preventing roster swaps from becoming a grind.
+- The account has **one shared Hero Level** for the entire roster. All six heroes always use this same level; individual hero levels do not exist.
+- XP earned by the active trio advances the shared Hero Level. Every unlocked and future-recruited hero automatically matches it.
+- There is no reserve-hero XP penalty and no need to grind newly recruited heroes separately.
 - Story chapters and region difficulty are tuned around expected level ranges, but side quests are not mandatory level gates.
 - Level cap and XP curve are initial design targets and must be tuned after playable combat tests.
 
@@ -32,11 +33,43 @@ Skill nodes use Skill Points, have visible prerequisites, and show exact effects
 - No separate build currency exists.
 
 ## Equipment slots
-Each hero has:
+Each hero has four equipment slots:
 1. **Weapon** — primary combat identity and weapon-specific effects.
 2. **Armor** — defensive stats and protective effects.
 3. **Accessory I** — a passive bonus or utility effect.
 4. **Accessory II** — a second accessory slot for build variety.
+
+### Planned equipment content volume
+These are content targets for the full game, not claims that the items already exist:
+- **36 unique weapons** across the roster, including signature weapons and alternative builds.
+- **24 armor pieces** with different defensive and tactical effects.
+- **48 accessories** so two accessory slots can support many combinations.
+- **18 relics** in the separate relic system.
+
+### Equipment families
+Weapon families will be character-compatible rather than forcing every hero to use every weapon:
+- One-handed blades and paired blades.
+- Heavy weapons.
+- Polearms and spears.
+- Arcane focuses and spell tools.
+- Ranged / precision weapons.
+- Special or hybrid weapons unique to certain heroes.
+
+Armor families:
+- Light armor.
+- Medium / travel armor.
+- Heavy armor.
+- Arcane robes and reinforced robes.
+
+Accessory families:
+- Rings.
+- Amulets and pendants.
+- Charms and talismans.
+- Belts and utility trinkets.
+- Defensive seals.
+- Tactical / skill-enhancing ornaments.
+
+The planned totals count unique item designs, not color variants. Some items may be usable by several heroes; signature items remain hero-specific.
 
 Relics are a separate shared progression system, not a fifth ordinary equipment slot. The player earns relic capacity through story milestones and spends Kadim Mühür on selected camp/relic progression unlocks.
 
