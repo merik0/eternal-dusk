@@ -49,6 +49,7 @@ func _setup_battle_data() -> void:
 		hero["max_hp"] = HERO_MAX_HP
 		hero["energy"] = 2
 		hero["ultimate"] = 0
+		hero["level"] = int(GameSession.get_hero_progress(hero_id)["level"])
 		heroes.append(hero)
 
 	enemies = [
@@ -191,7 +192,7 @@ func _refresh_ui() -> void:
 	for i in range(heroes.size()):
 		var hero: Dictionary = heroes[i]
 		var marker := "▶ " if i == active_hero_index and not battle_finished else "  "
-		party_lines.append("%s%s (%s / %s)  %d/%d CAN  •  Enerji %d  •  Özel %%%d" % [marker, hero["name"], hero["role"], hero["element"], hero["hp"], hero["max_hp"], hero["energy"], hero["ultimate"]])
+		party_lines.append("%s%s  SV.%d (%s / %s)  %d/%d CAN  •  Enerji %d  •  Özel %%%d" % [marker, hero["name"], hero["level"], hero["role"], hero["element"], hero["hp"], hero["max_hp"], hero["energy"], hero["ultimate"]])
 	party_label.text = "\n".join(party_lines)
 
 	if not battle_finished and heroes.size() > 0:
@@ -219,7 +220,7 @@ func _on_basic_pressed() -> void:
 	if target == -1:
 		return
 	var hero: Dictionary = heroes[active_hero_index]
-	var damage: int = int(hero["basic"]) + next_attack_bonus
+	var damage: int = int(hero["basic"]) + maxi(0, int(hero["level"]) - 1) + next_attack_bonus
 	next_attack_bonus = 0
 	_damage_enemy(target, damage)
 	_log("%s temel saldırı yaptı: %d hasar." % [hero["name"], damage])
