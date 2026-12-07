@@ -28,3 +28,41 @@ func _is_valid_hero(hero_id: String) -> bool:
 		if hero["id"] == hero_id:
 			return true
 	return false
+
+# Shared progression data: each recruited hero keeps their own level and skill points.
+const MAX_HERO_LEVEL := 50
+var hero_progress: Dictionary = {}
+var currencies: Dictionary = {"embers": 0, "dusk_shards": 0}
+
+func _ready() -> void:
+	for hero in HEROES:
+		var hero_id := String(hero["id"])
+		hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
+
+func xp_required_for_next_level(level: int) -> int:
+	return 100 + maxi(0, level - 1) * 35
+
+func award_battle_rewards(xp_amount: int, ember_amount: int, shard_amount: int = 0) -> Dictionary:
+	var result := {"xp_each": xp_amount, "embers": ember_amount, "dusk_shards": shard_amount, "level_ups": []}
+	currencies["embers"] = int(currencies.get("embers", 0)) + ember_amount
+	currencies["dusk_shards"] = int(currencies.get("dusk_shards", 0)) + shard_amount
+	for hero_id in selected_heroes:
+		if not hero_progress.has(hero_id):
+			hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
+		var progress: Dictionary = hero_progress[hero_id]
+		if int(progress["level"]) >= MAX_HERO_LEVEL:
+			continue
+		progress["xp"] = int(progress["xp"]) + xp_amount
+		var gained_levels := 0
+		while int(progress["level"]) < MAX_HERO_LEVEL and int(progress["xp"]) >= xp_required_for_next_level(int(progress["level"])):
+			progress["xp"] = int(progress["xp"]) - xp_required_for_next_level(int(progress["level"]))
+			progress["level"] = int(progress["level"]) + 1
+			progress["skill_points"] = int(progress["skill_points"]) + 1
+			gained_levels += 1
+		if gained_levels > 0:
+			result["level_ups"].append({"hero_id": hero_id, "level": int(progress["level"]), "gained": gained_levels})
+		hero_progress[hero_id] = progress
+	return result
+
+func get_hero_progress(hero_id: String) -> Dictionary:
+	return (hero_progress.get(hero_id, {"level": 1, "xp": 0, "skill_points": 0}) as Dictionary).duplicate(true)
