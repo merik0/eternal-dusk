@@ -21,6 +21,7 @@ func set_party(hero_ids: Array[String]) -> bool:
 			return false
 		unique_ids.append(hero_id)
 	selected_heroes = unique_ids
+	save_game()
 	return true
 
 func _is_valid_hero(hero_id: String) -> bool:
@@ -38,6 +39,7 @@ func _ready() -> void:
 	for hero in HEROES:
 		var hero_id := String(hero["id"])
 		hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
+	load_game()
 
 func xp_required_for_next_level(level: int) -> int:
 	return 100 + maxi(0, level - 1) * 35
@@ -62,6 +64,7 @@ func award_battle_rewards(xp_amount: int, ember_amount: int, shard_amount: int =
 		if gained_levels > 0:
 			result["level_ups"].append({"hero_id": hero_id, "level": int(progress["level"]), "gained": gained_levels})
 		hero_progress[hero_id] = progress
+	save_game()
 	return result
 
 func get_hero_progress(hero_id: String) -> Dictionary:
@@ -119,6 +122,7 @@ const SKILL_TREES := {
 	]
 }
 var unlocked_skills: Dictionary = {}
+const SAVE_PATH := "user://eternal_dusk_save.json"
 
 func get_skill_tree(hero_id: String) -> Array:
 	return (SKILL_TREES.get(hero_id, []) as Array).duplicate(true)
@@ -146,6 +150,7 @@ func unlock_skill(hero_id: String, skill_id: String) -> bool:
 	progress["skill_points"] = int(progress["skill_points"]) - int(node["cost"])
 	hero_progress[hero_id] = progress
 	unlocked_skills[hero_id].append(skill_id)
+	save_game()
 	return true
 
 func get_hero_bonuses(hero_id: String) -> Dictionary:
@@ -155,3 +160,53 @@ func get_hero_bonuses(hero_id: String) -> Dictionary:
 			var stat := String(node["stat"])
 			bonuses[stat] = int(bonuses.get(stat, 0)) + int(node["value"])
 	return bonuses
+
+func save_game() -> void:
+	var data := {"selected_heroes": selected_heroes, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("Eternal Dusk save could not be written.")
+		return
+	file.store_string(JSON.stringify(data))
+	file.close()
+
+func load_game() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		push_warning("Eternal Dusk save could not be read.")
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary:
+		push_warning("Save file is invalid; starting with default progress.")
+		return
+	var data: Dictionary = parsed
+	var saved_party: Array = data.get("selected_heroes", [])
+	if saved_party.size() == 3:
+		var party_ids: Array[String] = []
+		for hero_id in saved_party:
+			party_ids.append(String(hero_id))
+		if _is_valid_hero(party_ids[0]) and _is_valid_hero(party_ids[1]) and _is_valid_hero(party_ids[2]) and party_ids[0] != party_ids[1] and party_ids[0] != party_ids[2] and party_ids[1] != party_ids[2]:
+			selected_heroes = party_ids
+	var saved_progress: Variant = data.get("hero_progress", {})
+	if saved_progress is Dictionary:
+		for hero_id in saved_progress:
+			if _is_valid_hero(String(hero_id)) and saved_progress[hero_id] is Dictionary:
+				var entry: Dictionary = saved_progress[hero_id]
+				hero_progress[String(hero_id)] = {"level": clampi(int(entry.get("level", 1)), 1, MAX_HERO_LEVEL), "xp": maxi(0, int(entry.get("xp", 0))), "skill_points": maxi(0, int(entry.get("skill_points", 0)))}
+	var saved_currencies: Variant = data.get("currencies", {})
+	if saved_currencies is Dictionary:
+		currencies["embers"] = maxi(0, int(saved_currencies.get("embers", 0)))
+		currencies["dusk_shards"] = maxi(0, int(saved_currencies.get("dusk_shards", 0)))
+	var saved_skills: Variant = data.get("unlocked_skills", {})
+	if saved_skills is Dictionary:
+		for hero_id in saved_skills:
+			if _is_valid_hero(String(hero_id)) and saved_skills[hero_id] is Array:
+				var valid_ids: Array[String] = []
+				for skill_id in saved_skills[hero_id]:
+					for node in SKILL_TREES[String(hero_id)]:
+						if node["id"] == skill_id and not valid_ids.has(String(skill_id)):
+							valid_ids.append(String(skill_id))
+				unlocked_skills[String(hero_id)] = valid_ids
