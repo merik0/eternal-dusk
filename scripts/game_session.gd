@@ -318,6 +318,11 @@ func equip_item(hero_id: String, item_id: String, slot: String) -> bool:
 	var compatible: Array = item["heroes"]
 	if not compatible.is_empty() and not compatible.has(hero_id):
 		return false
+	# An owned physical item can occupy only one slot across the entire roster.
+	for owner_id in equipped_items:
+		for existing_slot in equipped_items[owner_id]:
+			if String(equipped_items[owner_id][existing_slot]) == item_id:
+				equipped_items[owner_id][existing_slot] = ""
 	_ensure_equipment_slots(hero_id)
 	equipped_items[hero_id][slot] = item_id
 	save_game()
