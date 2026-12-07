@@ -243,12 +243,6 @@ func _on_skill_pressed() -> void:
 		"kael":
 			team_guard = true
 			_log("Kael Muhafız Duruşu kullandı. Takım bu tur daha az hasar alacak.")
-		"kael":
-			var target := _valid_selected_enemy()
-			if target >= 0:
-				var damage := 20 + int(hero["skill_bonuses"]["attack_bonus"])
-				_damage_enemy(target, damage)
-				_log("Kael Yemin Darbesi kullandı: %d hasar." % damage)
 		"lyra":
 			var heal_amount := 24 + int(hero["skill_bonuses"]["healing_bonus"])
 			for ally in heroes:
