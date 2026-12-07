@@ -210,3 +210,95 @@ func load_game() -> void:
 						if node["id"] == skill_id and not valid_ids.has(String(skill_id)):
 							valid_ids.append(String(skill_id))
 				unlocked_skills[String(hero_id)] = valid_ids
+
+# Equipment inventory prototype. Items are data-driven and never consumed when equipped.
+const EQUIPMENT := {
+	"kael_oathblade": {"name":"Yemin Kılıcı","type":"weapon","rarity":"common","heroes":["kael"],"attack":4,"defense":0,"cost":0,"material_cost":0},
+	"lyra_archive_focus": {"name":"Arşiv Odağı","type":"weapon","rarity":"common","heroes":["lyra"],"attack":3,"defense":0,"cost":0,"material_cost":0},
+	"soren_twin_blades": {"name":"Alacakaranlık İkizleri","type":"weapon","rarity":"common","heroes":["soren"],"attack":5,"defense":0,"cost":0,"material_cost":0},
+	"eira_frost_lance": {"name":"Kırağı Mızrağı","type":"weapon","rarity":"common","heroes":["eira"],"attack":4,"defense":0,"cost":0,"material_cost":0},
+	"dain_iron_maul": {"name":"Demir Ezici","type":"weapon","rarity":"common","heroes":["dain"],"attack":6,"defense":0,"cost":0,"material_cost":0},
+	"nym_veil_blade": {"name":"Peçe Bıçağı","type":"weapon","rarity":"common","heroes":["nym"],"attack":4,"defense":0,"cost":0,"material_cost":0},
+	"traveler_armor": {"name":"Gezgin Zırhı","type":"armor","rarity":"common","heroes":[],"attack":0,"defense":5,"cost":0,"material_cost":0},
+	"oath_ring": {"name":"Yemin Yüzüğü","type":"accessory","rarity":"common","heroes":[],"attack":2,"defense":0,"cost":0,"material_cost":0},
+	"ward_charm": {"name":"Siper Tılsımı","type":"accessory","rarity":"common","heroes":[],"attack":0,"defense":3,"cost":0,"material_cost":0},
+	"keen_ring": {"name":"Keskinlik Yüzüğü","type":"accessory","rarity":"uncommon","heroes":[],"attack":4,"defense":0,"cost":650,"material_cost":0},
+	"deep_guard": {"name":"Derin Muhafız","type":"accessory","rarity":"uncommon","heroes":[],"attack":0,"defense":6,"cost":700,"material_cost":0},
+	"echo_pendant": {"name":"Yankı Kolyesi","type":"accessory","rarity":"rare","heroes":[],"attack":5,"defense":5,"cost":0,"material_cost":2}
+}
+var inventory: Array[String] = ["kael_oathblade","lyra_archive_focus","soren_twin_blades","eira_frost_lance","dain_iron_maul","nym_veil_blade","traveler_armor","oath_ring","ward_charm"]
+var equipped_items: Dictionary = {}
+var equipment_ranks: Dictionary = {}
+
+func _ensure_equipment_slots(hero_id: String) -> void:
+	if not equipped_items.has(hero_id):
+		equipped_items[hero_id] = {"weapon":"","armor":"","accessory_1":"","accessory_2":""}
+
+func get_equipment_catalog() -> Dictionary:
+	return EQUIPMENT.duplicate(true)
+
+func get_inventory() -> Array[String]:
+	return inventory.duplicate()
+
+func get_equipped_items(hero_id: String) -> Dictionary:
+	_ensure_equipment_slots(hero_id)
+	return (equipped_items[hero_id] as Dictionary).duplicate(true)
+
+func equip_item(hero_id: String, item_id: String, slot: String) -> bool:
+	if not _is_valid_hero(hero_id) or not EQUIPMENT.has(item_id) or not inventory.has(item_id):
+		return false
+	if not ["weapon","armor","accessory_1","accessory_2"].has(slot):
+		return false
+	var item: Dictionary = EQUIPMENT[item_id]
+	var expected_type := "accessory" if slot.begins_with("accessory") else slot
+	if String(item["type"]) != expected_type:
+		return false
+	var compatible: Array = item["heroes"]
+	if not compatible.is_empty() and not compatible.has(hero_id):
+		return false
+	_ensure_equipment_slots(hero_id)
+	equipped_items[hero_id][slot] = item_id
+	save_game()
+	return true
+
+func buy_equipment(item_id: String) -> bool:
+	if not EQUIPMENT.has(item_id) or inventory.has(item_id):
+		return false
+	var item: Dictionary = EQUIPMENT[item_id]
+	var price := int(item.get("cost", 0))
+	var shards := int(item.get("material_cost", 0))
+	if int(currencies.get("soluk_akce", 0)) < price or int(currencies.get("yanki_kristali", 0)) < shards:
+		return false
+	currencies["soluk_akce"] = int(currencies["soluk_akce"]) - price
+	currencies["yanki_kristali"] = int(currencies["yanki_kristali"]) - shards
+	inventory.append(item_id)
+	save_game()
+	return true
+
+func upgrade_equipment(item_id: String) -> bool:
+	if not inventory.has(item_id) or not EQUIPMENT.has(item_id):
+		return false
+	var rank := int(equipment_ranks.get(item_id, 0))
+	if rank >= 5:
+		return false
+	var akce_cost := 250 + rank * 250
+	var shard_cost := 0 if rank < 2 else 1
+	if int(currencies.get("soluk_akce", 0)) < akce_cost or int(currencies.get("yanki_kristali", 0)) < shard_cost:
+		return false
+	currencies["soluk_akce"] = int(currencies["soluk_akce"]) - akce_cost
+	currencies["yanki_kristali"] = int(currencies["yanki_kristali"]) - shard_cost
+	equipment_ranks[item_id] = rank + 1
+	save_game()
+	return true
+
+func get_equipment_stats(hero_id: String) -> Dictionary:
+	var result := {"attack":0,"defense":0}
+	var slots := get_equipped_items(hero_id)
+	for item_id in slots.values():
+		if String(item_id).is_empty() or not EQUIPMENT.has(item_id):
+			continue
+		var item: Dictionary = EQUIPMENT[item_id]
+		var rank := int(equipment_ranks.get(item_id, 0))
+		result["attack"] = int(result["attack"]) + int(item["attack"]) + rank * (1 if int(item["attack"]) > 0 else 0)
+		result["defense"] = int(result["defense"]) + int(item["defense"]) + rank * (1 if int(item["defense"]) > 0 else 0)
+	return result
