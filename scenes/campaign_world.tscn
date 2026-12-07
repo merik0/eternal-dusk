@@ -1,0 +1,73 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="2_controls"]
+[ext_resource type="Script" path="res://scripts/campaign_world.gd" id="3_world"]
+[ext_resource type="Script" path="res://scripts/campaign_checkpoint.gd" id="4_checkpoint"]
+
+[sub_resource type="Environment" id="Environment_dusk"]
+background_mode = 1
+background_color = Color(0.025, 0.035, 0.065, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.38, 0.43, 0.56, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="PlaneMesh" id="Ground_mesh"]
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="Ground_material"]
+albedo_color = Color(0.12, 0.15, 0.17, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="Checkpoint_shape"]
+size = Vector3(3, 2, 3)
+
+[node name="CampaignWorld" type="Node3D"]
+script = ExtResource("3_world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dusk")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_energy = 0.85
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("Ground_mesh")
+surface_material_override/0 = SubResource("Ground_material")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0, 7)
+
+[node name="Checkpoint" type="Area3D" parent="."]
+position = Vector3(0, 0, 0)
+script = ExtResource("4_checkpoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoint"]
+shape = SubResource("Checkpoint_shape")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="RegionTitle" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 500.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.88, 0.82, 0.68, 1)
+text = "KÜL GEÇİDİ"
+
+[node name="Hint" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 68.0
+offset_right = 600.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.76, 0.79, 0.82, 1)
+text = "Keşfe başla. Kontrol noktasından geçerek ilerlemeni kaydet."
+
+[node name="MobileUI" type="CanvasLayer" parent="."]
+
+[node name="MobileControls" parent="MobileUI" instance=ExtResource("2_controls")]
