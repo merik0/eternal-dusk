@@ -12,12 +12,41 @@ const HEROES := [
 	{"id":"nym","name":"Nym Aurel","title":"Peçe Bekçisi","role":"Taktik","style":"İşaretleme, yanıltma ve takım komboları"}
 ]
 
+var unlocked_heroes: Array[String] = ["kael", "lyra", "soren"]
+var story_flags: Dictionary = {}
+
+func is_hero_unlocked(hero_id: String) -> bool:
+	return _is_valid_hero(hero_id) and unlocked_heroes.has(hero_id)
+
+func unlock_story_hero(hero_id: String) -> bool:
+	if not _is_valid_hero(hero_id) or unlocked_heroes.has(hero_id) or hero_id == "dain":
+		return false
+	unlocked_heroes.append(hero_id)
+	save_game()
+	return true
+
+func set_story_flag(flag_id: String, value: bool = true) -> void:
+	if flag_id.strip_edges().is_empty():
+		return
+	story_flags[flag_id] = value
+	save_game()
+
+func recruit_dain() -> bool:
+	if not bool(story_flags.get("dain_intro_complete", false)) or unlocked_heroes.has("dain"):
+		return false
+	if int(currencies.get("soluk_akce", 0)) < 8000:
+		return false
+	currencies["soluk_akce"] = int(currencies["soluk_akce"]) - 8000
+	unlocked_heroes.append("dain")
+	save_game()
+	return true
+
 func set_party(hero_ids: Array[String]) -> bool:
 	if hero_ids.size() != 3:
 		return false
 	var unique_ids: Array[String] = []
 	for hero_id in hero_ids:
-		if not _is_valid_hero(hero_id) or unique_ids.has(hero_id):
+		if not is_hero_unlocked(hero_id) or unique_ids.has(hero_id):
 			return false
 		unique_ids.append(hero_id)
 	selected_heroes = unique_ids
@@ -163,7 +192,7 @@ func get_hero_bonuses(hero_id: String) -> Dictionary:
 	return bonuses
 
 func save_game() -> void:
-	var data := {"selected_heroes": selected_heroes, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks, "claimed_reward_sources": claimed_reward_sources}
+	var data := {"selected_heroes": selected_heroes, "unlocked_heroes": unlocked_heroes, "story_flags": story_flags, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks, "claimed_reward_sources": claimed_reward_sources}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Eternal Dusk save could not be written.")
@@ -184,12 +213,24 @@ func load_game() -> void:
 		push_warning("Save file is invalid; starting with default progress.")
 		return
 	var data: Dictionary = parsed
+	var saved_unlocked: Variant = data.get("unlocked_heroes", ["kael", "lyra", "soren"])
+	if saved_unlocked is Array:
+		for hero_id in saved_unlocked:
+			var valid_id := String(hero_id)
+			if _is_valid_hero(valid_id) and not unlocked_heroes.has(valid_id):
+				unlocked_heroes.append(valid_id)
+	for starter_id in ["kael", "lyra", "soren"]:
+		if not unlocked_heroes.has(starter_id):
+			unlocked_heroes.append(starter_id)
+	var saved_flags: Variant = data.get("story_flags", {})
+	if saved_flags is Dictionary:
+		story_flags = saved_flags.duplicate(true)
 	var saved_party: Array = data.get("selected_heroes", [])
 	if saved_party.size() == 3:
 		var party_ids: Array[String] = []
 		for hero_id in saved_party:
 			party_ids.append(String(hero_id))
-		if _is_valid_hero(party_ids[0]) and _is_valid_hero(party_ids[1]) and _is_valid_hero(party_ids[2]) and party_ids[0] != party_ids[1] and party_ids[0] != party_ids[2] and party_ids[1] != party_ids[2]:
+		if is_hero_unlocked(party_ids[0]) and is_hero_unlocked(party_ids[1]) and is_hero_unlocked(party_ids[2]) and party_ids[0] != party_ids[1] and party_ids[0] != party_ids[2] and party_ids[1] != party_ids[2]:
 			selected_heroes = party_ids
 	var saved_shared: Variant = data.get("shared_progress", {})
 	if saved_shared is Dictionary and not saved_shared.is_empty():
