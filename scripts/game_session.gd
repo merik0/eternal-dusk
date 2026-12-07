@@ -288,6 +288,14 @@ func equip_item(hero_id: String, item_id: String, slot: String) -> bool:
 	save_game()
 	return true
 
+func unequip_item(hero_id: String, slot: String) -> bool:
+	if not _is_valid_hero(hero_id) or not ["weapon","armor","accessory_1","accessory_2"].has(slot):
+		return false
+	_ensure_equipment_slots(hero_id)
+	equipped_items[hero_id][slot] = ""
+	save_game()
+	return true
+
 func buy_equipment(item_id: String) -> bool:
 	if not EQUIPMENT.has(item_id) or inventory.has(item_id):
 		return false
