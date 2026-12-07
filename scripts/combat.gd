@@ -17,6 +17,7 @@ var battle_finished := false
 var selected_enemy_index := 0
 var next_attack_bonus := 0
 var using_ultimate := false
+var boss_spawned := false
 var target_buttons: Array[Button] = []
 
 var title_label: Label
@@ -49,8 +50,8 @@ func _setup_battle_data() -> void:
 		heroes.append(hero)
 
 	enemies = [
-		{"name":"Oathless Sentry A","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":45,"broken":false},
-		{"name":"Oathless Sentry B","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Taş","weakness":"Buz","break":0,"break_max":45,"broken":false}
+		{"name":"Oathless Sentry","role":"hunter","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":45,"broken":false,"intent":"Hızlı Saldırı"},
+		{"name":"Oathless Channeler","role":"channeler","hp":ENEMY_MAX_HP,"max_hp":ENEMY_MAX_HP,"alive":true,"element":"Taş","weakness":"Buz","break":0,"break_max":45,"broken":false,"intent":"Mühürlü Işın"}
 	]
 
 func _hero_data(hero_id: String) -> Dictionary:
@@ -177,7 +178,11 @@ func _refresh_ui() -> void:
 	enemy_label.text = "\n".join(enemy_lines)
 	var intent_target := _first_living_hero()
 	var intent_name := heroes[intent_target]["name"] if intent_target >= 0 else "—"
-	intent_label.text = "DÜŞMAN NİYETİ: Hayatta kalan düşmanlar tur sonunda %s hedefine saldıracak." % intent_name
+	var intents: Array[String] = []
+	for enemy in enemies:
+		if enemy["alive"]:
+			intents.append("%s: %s" % [enemy["name"], enemy.get("intent", "Saldırı")])
+	intent_label.text = "DÜŞMAN NİYETİ: " + (" | ".join(intents) if not intents.is_empty() else "Tehdit yok.")
 	_refresh_target_buttons()
 	var party_lines: Array[String] = []
 	for i in range(heroes.size()):
@@ -354,16 +359,39 @@ func _enemy_phase() -> void:
 		var enemy: Dictionary = enemies[i]
 		if not enemy["alive"]:
 			continue
-		var target := _first_living_hero()
-		if target == -1:
-			break
 		if enemy.get("broken", false):
 			enemy["broken"] = false
+			enemy["intent"] = "Sarsıntıdan toparlanıyor"
 			_log("%s DENGE KIRILMASI nedeniyle bu tur saldırmadı." % enemy["name"])
 			continue
-		var damage := ENEMY_DAMAGE
+		if enemy.get("role", "") == "warden":
+			for ally in enemies:
+				if ally["alive"] and ally != enemy:
+					ally["shield"] = int(ally.get("shield", 0)) + 12
+			_log("%s hayatta kalan düşmanlara 12 kalkan verdi." % enemy["name"])
+			enemy["intent"] = "Koruyucu Mühür"
+			continue
+		if enemy.get("role", "") == "channeler" and enemy.get("charging", false):
+			for ally_index in range(heroes.size()):
+				if heroes[ally_index]["hp"] > 0:
+					heroes[ally_index]["hp"] = maxi(0, int(heroes[ally_index]["hp"]) - 16)
+					_log("%s büyüsünü serbest bıraktı: tüm ekibe 16 hasar." % enemy["name"])
+			enemy["charging"] = false
+			enemy["intent"] = "Mühürlü Işın"
+			continue
+		if enemy.get("role", "") == "channeler":
+			enemy["charging"] = true
+			enemy["intent"] = "GÜÇ TOPLUYOR — sıradaki tur takım saldırısı"
+			_log("%s güçlü bir büyü hazırlıyor! Denge kırılmasıyla durdurulabilir." % enemy["name"])
+			continue
+		var target := _lowest_hp_hero() if enemy.get("role", "") == "hunter" else _first_living_hero()
+		if target == -1:
+			break
+		var damage := int(enemy.get("damage", ENEMY_DAMAGE))
+		if enemy.get("role", "") == "boss":
+			damage = 17 if int(enemy.get("phase", 1)) == 1 else 22
 		if enemy.get("weakened", false):
-			damage = 4
+			damage = int(damage * 0.6)
 			enemy["weakened"] = false
 		if team_guard:
 			damage = int(ceil(float(damage) * 0.5))
@@ -373,9 +401,36 @@ func _enemy_phase() -> void:
 		heroes[target]["hp"] = maxi(0, int(heroes[target]["hp"]) - damage)
 		heroes[target]["ultimate"] = mini(100, int(heroes[target]["ultimate"]) + 12)
 		_log("%s, %s kahramanına %d hasar verdi." % [enemy["name"], heroes[target]["name"], damage])
+		if enemy.get("role", "") == "boss" and int(enemy.get("phase", 1)) == 2:
+			for ally in heroes:
+				if ally["hp"] > 0:
+					ally["hp"] = maxi(0, int(ally["hp"]) - 5)
+			_log("Oath-Eater'ın ikinci fazı alana yankı hasarı yayıyor.")
+		if enemy.get("role", "") == "hunter":
+			enemy["intent"] = "En zayıf kahramanı avlıyor"
 	team_guard = false
 	for hero in heroes:
 		hero["guarding"] = false
+
+func _lowest_hp_hero() -> int:
+	var chosen := -1
+	var lowest_ratio := 2.0
+	for i in range(heroes.size()):
+		if heroes[i]["hp"] > 0:
+			var ratio := float(heroes[i]["hp"]) / float(heroes[i]["max_hp"])
+			if ratio < lowest_ratio:
+				lowest_ratio = ratio
+				chosen = i
+	return chosen
+
+func _spawn_oath_eater() -> void:
+	if boss_spawned:
+		return
+	boss_spawned = true
+	enemies.append({"name":"Oath-Eater","role":"boss","hp":240,"max_hp":240,"alive":true,"element":"Gölge","weakness":"Işık","break":0,"break_max":90,"broken":false,"phase":1,"intent":"Yemin Damgası","damage":17})
+	selected_enemy_index = enemies.size() - 1
+	_log("BOSS: OATH-EATER ortaya çıktı! Yemin Damgası hedefi sıradaki saldırıda ağır baskı altında kalacak.")
+	_refresh_ui()
 
 func _damage_enemy(index: int, amount: int) -> void:
 	if index < 0 or index >= enemies.size() or not enemies[index]["alive"]:
@@ -395,11 +450,18 @@ func _damage_enemy(index: int, amount: int) -> void:
 		enemies[index]["broken"] = true
 		enemies[index]["break"] = 0
 		_log("%s DENGESİ KIRILDI! Bir sonraki turunu kaybedecek." % enemies[index]["name"])
+	if enemies[index].get("role", "") == "boss" and int(enemies[index]["phase"]) == 1 and int(enemies[index]["hp"]) <= int(enemies[index]["max_hp"]) / 2:
+		enemies[index]["phase"] = 2
+		enemies[index]["break_max"] = 110
+		enemies[index]["intent"] = "Yankı Dalgası"
+		_log("OATH-EATER İKİNCİ FAZA GEÇTİ! Denge ölçeri güçlendi; alan yankısı başladı.")
 	if enemies[index]["hp"] == 0:
 		enemies[index]["alive"] = false
 		_log("%s etkisiz hâle geldi." % enemies[index]["name"])
 		if selected_enemy_index == index:
 			selected_enemy_index = _first_living_enemy()
+	if _first_living_enemy() == -1 and not boss_spawned:
+		_spawn_oath_eater()
 
 func _first_living_enemy() -> int:
 	for i in range(enemies.size()):
