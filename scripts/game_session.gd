@@ -14,6 +14,34 @@ const HEROES := [
 
 var unlocked_heroes: Array[String] = ["kael", "lyra", "soren"]
 var story_flags: Dictionary = {}
+# Campaign checkpoint data is persisted separately from combat progression.
+var campaign_checkpoint: Dictionary = {"checkpoint_id":"","region_id":"","scene_path":"","world_position":[0.0,0.0,0.0],"quest_flags":{}}
+
+func has_campaign_checkpoint() -> bool:
+	var scene_path := String(campaign_checkpoint.get("scene_path", ""))
+	return not String(campaign_checkpoint.get("checkpoint_id", "")).is_empty() and not scene_path.is_empty() and ResourceLoader.exists(scene_path)
+
+func get_campaign_checkpoint() -> Dictionary:
+	return campaign_checkpoint.duplicate(true)
+
+func set_campaign_checkpoint(checkpoint_id: String, region_id: String, scene_path: String, world_position: Vector3, quest_flags: Dictionary = {}) -> bool:
+	if checkpoint_id.strip_edges().is_empty() or region_id.strip_edges().is_empty():
+		return false
+	if not scene_path.begins_with("res://") or not ResourceLoader.exists(scene_path):
+		return false
+	campaign_checkpoint = {"checkpoint_id":checkpoint_id,"region_id":region_id,"scene_path":scene_path,"world_position":[world_position.x,world_position.y,world_position.z],"quest_flags":quest_flags.duplicate(true)}
+	save_game()
+	return true
+
+func clear_campaign_checkpoint() -> void:
+	campaign_checkpoint = {"checkpoint_id":"","region_id":"","scene_path":"","world_position":[0.0,0.0,0.0],"quest_flags":{}}
+	save_game()
+
+func continue_campaign() -> bool:
+	if not has_campaign_checkpoint():
+		return false
+	return get_tree().change_scene_to_file(String(campaign_checkpoint["scene_path"])) == OK
+
 
 func is_hero_unlocked(hero_id: String) -> bool:
 	return _is_valid_hero(hero_id) and unlocked_heroes.has(hero_id)
@@ -192,7 +220,7 @@ func get_hero_bonuses(hero_id: String) -> Dictionary:
 	return bonuses
 
 func save_game() -> void:
-	var data := {"selected_heroes": selected_heroes, "unlocked_heroes": unlocked_heroes, "story_flags": story_flags, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks, "claimed_reward_sources": claimed_reward_sources}
+	var data := {"selected_heroes": selected_heroes, "unlocked_heroes": unlocked_heroes, "story_flags": story_flags, "campaign_checkpoint": campaign_checkpoint, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks, "claimed_reward_sources": claimed_reward_sources}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Eternal Dusk save could not be written.")
@@ -225,6 +253,13 @@ func load_game() -> void:
 	var saved_flags: Variant = data.get("story_flags", {})
 	if saved_flags is Dictionary:
 		story_flags = saved_flags.duplicate(true)
+	var saved_checkpoint: Variant = data.get("campaign_checkpoint", {})
+	if saved_checkpoint is Dictionary:
+		var saved_scene := String(saved_checkpoint.get("scene_path", ""))
+		var saved_position: Variant = saved_checkpoint.get("world_position", [0.0, 0.0, 0.0])
+		var saved_quests: Variant = saved_checkpoint.get("quest_flags", {})
+		if saved_scene.begins_with("res://") and ResourceLoader.exists(saved_scene) and saved_position is Array and saved_position.size() == 3 and saved_quests is Dictionary:
+			campaign_checkpoint = {"checkpoint_id":String(saved_checkpoint.get("checkpoint_id", "")),"region_id":String(saved_checkpoint.get("region_id", "")),"scene_path":saved_scene,"world_position":[float(saved_position[0]),float(saved_position[1]),float(saved_position[2])],"quest_flags":saved_quests.duplicate(true)}
 	var saved_party: Array = data.get("selected_heroes", [])
 	if saved_party.size() == 3:
 		var party_ids: Array[String] = []
