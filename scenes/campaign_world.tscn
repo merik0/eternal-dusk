@@ -19,8 +19,8 @@ size = Vector2(80, 80)
 albedo_color = Color(0.12, 0.15, 0.17, 1)
 roughness = 0.95
 
-[sub_resource type="PlaneShape3D" id="Ground_collision"]
-size = Vector2(80, 80)
+[sub_resource type="BoxShape3D" id="Ground_collision"]
+size = Vector3(80, 0.3, 80)
 
 [sub_resource type="BoxShape3D" id="Checkpoint_shape"]
 size = Vector3(3, 2, 3)
