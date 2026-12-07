@@ -16,6 +16,7 @@ var team_guard := false
 var battle_finished := false
 var selected_enemy_index := 0
 var next_attack_bonus := 0
+var using_ultimate := false
 var target_buttons: Array[Button] = []
 
 var title_label: Label
@@ -264,6 +265,7 @@ func _on_ultimate_pressed() -> void:
 	if int(hero["ultimate"]) < 100:
 		return
 	hero["ultimate"] = 0
+	using_ultimate = true
 	var hero_id := String(GameSession.selected_heroes[active_hero_index])
 	match hero_id:
 		"kael":
@@ -385,7 +387,7 @@ func _damage_enemy(index: int, amount: int) -> void:
 		_log("ELEMENT AVANTAJI! %s zayıflığına vuruldu: %d hasar." % [enemies[index]["name"], final_damage])
 	else:
 		_log("%s hedefine %d hasar." % [enemies[index]["name"], final_damage])
-	if active_hero_index >= 0 and active_hero_index < heroes.size():
+	if not using_ultimate and active_hero_index >= 0 and active_hero_index < heroes.size():
 		heroes[active_hero_index]["ultimate"] = mini(100, int(heroes[active_hero_index]["ultimate"]) + 18)
 	enemies[index]["hp"] = maxi(0, int(enemies[index]["hp"]) - final_damage)
 	enemies[index]["break"] = mini(int(enemies[index]["break_max"]), int(enemies[index]["break"]) + maxi(5, int(final_damage * 0.45)))
