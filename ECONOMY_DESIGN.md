@@ -55,11 +55,11 @@
 | Kael Veyr | Starting hero | Available from the opening |
 | Lyra Venn | Starting hero | Available from the opening |
 | Soren Ashfall | Starting hero | Available from the opening |
-| Eira Solenne | Story recruit | Join after the second major region's main quest |
-| Dain Orvek | Character quest | Complete his optional rescue/recruitment quest in the third region |
+| Eira Solenne | Main-story recruit | Joins after the second major region's main quest |
+| Dain Orvek | In-game currency + story encounter | Meet him and complete his introduction mission; then recruit him for **8,000 Soluk Akçe** at camp |
 | Nym Aurel | Story + exploration recruit | Find the hidden archive and complete Nym's companion quest in a later region |
 
-All six heroes can be recruited in one normal playthrough. Missing an optional recruit does not permanently lock the player out; their quest remains available after the main story. No hero is paid-only.
+All six heroes can be recruited in one normal playthrough. Optional recruit quests remain available after the main story, so no hero is permanently missable. Soluk Akçe is earned through normal gameplay; no hero is locked behind real-money payment. The 8,000 price is an initial balancing target and will be tuned after playtesting.
 
 ## Rewards and economy pacing
 - Common battles: modest Soluk Akçe and XP.
