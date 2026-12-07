@@ -133,8 +133,6 @@ func get_skill_tree(hero_id: String) -> Array:
 func unlock_skill(hero_id: String, skill_id: String) -> bool:
 	if not SKILL_TREES.has(hero_id):
 		return false
-	if not hero_progress.has(hero_id):
-		hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
 	if not unlocked_skills.has(hero_id):
 		unlocked_skills[hero_id] = []
 	var node: Dictionary = {}
@@ -147,11 +145,11 @@ func unlock_skill(hero_id: String, skill_id: String) -> bool:
 	var prerequisite := String(node["requires"])
 	if not prerequisite.is_empty() and not unlocked_skills[hero_id].has(prerequisite):
 		return false
-	var progress: Dictionary = hero_progress[hero_id]
-	if int(progress["skill_points"]) < int(node["cost"]):
+	if int(shared_progress["skill_points"]) < int(node["cost"]):
 		return false
-	progress["skill_points"] = int(progress["skill_points"]) - int(node["cost"])
-	hero_progress[hero_id] = progress
+	shared_progress["skill_points"] = int(shared_progress["skill_points"]) - int(node["cost"])
+	for hero in HEROES:
+		hero_progress[String(hero["id"])] = {"level": shared_progress["level"], "xp": shared_progress["xp"], "skill_points": shared_progress["skill_points"]}
 	unlocked_skills[hero_id].append(skill_id)
 	save_game()
 	return true
