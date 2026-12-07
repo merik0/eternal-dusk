@@ -546,7 +546,7 @@ func _finish_battle(victory: bool) -> void:
 		if not battle_rewards_granted:
 			battle_rewards_granted = true
 			var rewards: Dictionary = GameSession.award_battle_rewards(180, 90, 5)
-			_log("GANİMET: %d XP / kahraman • %d Kor • %d Alacakaranlık Parçası" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
+			_log("GANİMET: %d XP / kahraman • %d Soluk Akçe • %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			for level_up in rewards["level_ups"]:
 				var hero_name := String(level_up["hero_id"]).capitalize()
 				_log("SEVİYE ATLADI: %s artık seviye %d! +%d yetenek puanı." % [hero_name, level_up["level"], level_up["gained"]])
