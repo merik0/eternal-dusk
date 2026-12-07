@@ -28,6 +28,7 @@ var log_label: RichTextLabel
 var basic_button: Button
 var skill_button: Button
 var defend_button: Button
+var ultimate_button: Button
 var next_button: Button
 
 func _ready() -> void:
@@ -124,14 +125,17 @@ func _build_ui() -> void:
 	basic_button = _make_button("TEMEL SALDIRI")
 	skill_button = _make_button("YETENEK")
 	defend_button = _make_button("SAVUN")
+	ultimate_button = _make_button("NİHAİ YETENEK")
 	next_button = _make_button("YENİDEN DENE")
 	layout.add_child(basic_button)
 	layout.add_child(skill_button)
 	layout.add_child(defend_button)
+	layout.add_child(ultimate_button)
 	layout.add_child(next_button)
 	basic_button.pressed.connect(_on_basic_pressed)
 	skill_button.pressed.connect(_on_skill_pressed)
 	defend_button.pressed.connect(_on_defend_pressed)
+	ultimate_button.pressed.connect(_on_ultimate_pressed)
 	next_button.pressed.connect(_on_retry_pressed)
 
 	var log_title := _label("SAVAŞ GÜNLÜĞÜ", 15, Color(0.53, 0.72, 0.72))
@@ -191,6 +195,9 @@ func _refresh_ui() -> void:
 	basic_button.disabled = not can_act or alive_count == 0
 	skill_button.disabled = not can_act or alive_count == 0 or heroes[active_hero_index]["energy"] < SKILL_COST
 	defend_button.disabled = not can_act
+	ultimate_button.disabled = not can_act or int(heroes[active_hero_index]["ultimate"]) < 100
+	ultimate_button.visible = not battle_finished
+	ultimate_button.text = "NİHAİ YETENEK (%d%%)" % int(heroes[active_hero_index]["ultimate"]) if heroes.size() > 0 else "NİHAİ YETENEK"
 	basic_button.visible = not battle_finished
 	skill_button.visible = not battle_finished
 	defend_button.visible = not battle_finished
@@ -250,6 +257,49 @@ func _on_skill_pressed() -> void:
 				_log("Soren Açık Yakalama kullandı: 27 hasar.")
 	_advance_hero()
 
+func _on_ultimate_pressed() -> void:
+	if not _can_player_act():
+		return
+	var hero: Dictionary = heroes[active_hero_index]
+	if int(hero["ultimate"]) < 100:
+		return
+	hero["ultimate"] = 0
+	var hero_id := String(GameSession.selected_heroes[active_hero_index])
+	match hero_id:
+		"kael":
+			team_guard = true
+			for ally in heroes:
+				ally["hp"] = mini(int(ally["max_hp"]), int(ally["hp"]) + 18)
+			_log("Kael — SON KALE: Takım iyileşti ve bu tur güçlü koruma kazandı.")
+		"lyra":
+			for ally in heroes:
+				ally["hp"] = mini(int(ally["max_hp"]), int(ally["hp"]) + 42)
+			_log("Lyra — YILDIZ YAĞMURU: Tüm ekip büyük ölçüde iyileşti.")
+		"soren":
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 48)
+			_log("Soren — SONSUZ HAMLE: Hedefe ağır hasar verildi.")
+		"eira":
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 34)
+				if enemies[target]["alive"]:
+					enemies[target]["weakened"] = true
+					enemies[target]["break"] = mini(int(enemies[target]["break_max"]), int(enemies[target]["break"]) + 30)
+			_log("Eira — KIŞIN HÜKMÜ: Hedef hasar aldı ve dengesi sarsıldı.")
+		"dain":
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 55)
+			_log("Dain — KIRILMA NOKTASI: Çok yüksek tek hedef hasarı.")
+		_:
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 36)
+			next_attack_bonus = 18
+			_log("Nym — PEÇENİN ÇÖZÜLÜŞÜ: Hedef vuruldu; sonraki saldırı güçlendi.")
+	_advance_hero()
 func _on_target_selected(index: int) -> void:
 	if index >= 0 and index < enemies.size() and enemies[index]["alive"] and not battle_finished:
 		selected_enemy_index = index
@@ -335,6 +385,8 @@ func _damage_enemy(index: int, amount: int) -> void:
 		_log("ELEMENT AVANTAJI! %s zayıflığına vuruldu: %d hasar." % [enemies[index]["name"], final_damage])
 	else:
 		_log("%s hedefine %d hasar." % [enemies[index]["name"], final_damage])
+	if active_hero_index >= 0 and active_hero_index < heroes.size():
+		heroes[active_hero_index]["ultimate"] = mini(100, int(heroes[active_hero_index]["ultimate"]) + 18)
 	enemies[index]["hp"] = maxi(0, int(enemies[index]["hp"]) - final_damage)
 	enemies[index]["break"] = mini(int(enemies[index]["break_max"]), int(enemies[index]["break"]) + maxi(5, int(final_damage * 0.45)))
 	if enemies[index]["break"] >= enemies[index]["break_max"] and enemies[index]["alive"]:
