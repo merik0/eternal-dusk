@@ -78,7 +78,7 @@ Legendary equipment is prestigious and should never be ordinary random loot.
 
 These are original Eternal Dusk concepts. Each is a major story encounter tied to its region. Names, silhouettes, arena ideas, and mechanics are design targets, not finished 3D assets.
 
-### 1. The Oath-Eater — Main settlement outskirts
+### 1. Oath-Eater — Main settlement outskirts
 - **Visual identity:** A towering, weathered sentinel in broken ceremonial armor, with dim light leaking through cracks in its chest crest.
 - **Story role:** The first visible sign that the old protective oaths around the settlement have failed.
 - **Arena:** A ruined stone causeway overlooking the settlement's abandoned outer gate.
@@ -86,7 +86,7 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 - **Phases:** First tests guarding and turn reading; second adds a protective barrier that must be weakened through coordinated actions.
 - **Reward direction:** A guaranteed early-game weapon or armor choice and a story key item; not Legendary.
 
-### 2. The Verdant Matriarch — Ancient forest
+### 2. Verdant Matriarch — Ancient forest
 - **Visual identity:** An immense antlered forest spirit entwined with roots, leaves, and pale luminous spores.
 - **Story role:** Guardian of the forest's memory, corrupted while trying to contain a spreading blight.
 - **Arena:** A circular clearing where roots reshape safe and hazardous spaces between turns.
@@ -94,7 +94,7 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 - **Phases:** Begins with root and spore control; later calls forest echoes that alter turn order.
 - **Reward direction:** A unique forest relic component and a rare accessory.
 
-### 3. The Hollow Castellan — Dark castle
+### 3. Hollow Castellan — Dark castle
 - **Visual identity:** A tall, faceless commander wearing layered black plate and a fractured crown-like helm; spectral banners drift behind.
 - **Story role:** Last keeper of the castle's sealed archive, bound to defend a secret no living ruler remembers.
 - **Arena:** A throne hall with shifting banners that signal changes to the boss's defensive stance.
@@ -102,7 +102,7 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 - **Phases:** Alternates between guarded command and exposed counterattack windows; the final phase combines banner effects.
 - **Reward direction:** A guaranteed Epic armor or weapon, plus a major archive clue.
 
-### 4. The Pale Avalanche — Snowy mountains
+### 4. Pale Avalanche — Snowy mountains
 - **Visual identity:** A colossal icebound beast with translucent frost plates and a storm moving inside its silhouette.
 - **Story role:** The living seal beneath the mountain pass; its awakening threatens the only safe route through the peaks.
 - **Arena:** A high mountain platform where wind and snowfall change visibility, with clear visual warnings before environmental effects.
@@ -110,7 +110,7 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 - **Phases:** Alternates between mobile pursuit and a slower armored state; players exploit the transition windows.
 - **Reward direction:** A guaranteed frost-themed Epic accessory and a crafting material.
 
-### 5. The Buried Choir — Underground world
+### 5. Buried Choir — Underground world
 - **Visual identity:** A many-faced crystal colossus whose floating fragments form a shifting halo; its voices echo from the cavern walls.
 - **Story role:** The collective memory of an ancient civilization, fractured when the underground seal was disturbed.
 - **Arena:** A vast crystal chamber with three resonant pillars that visibly change the boss's current effect.
@@ -118,7 +118,7 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 - **Phases:** Starts with predictable resonance cycles; later changes the pattern and tests adaptation rather than memorization.
 - **Reward direction:** A guaranteed high-tier crafting recipe and a rare relic.
 
-### 6. The Veil-Tide Sovereign — Forgotten coast
+### 6. Veil-Tide Sovereign — Forgotten coast
 - **Visual identity:** A regal, spectral sea guardian formed from dark water, weathered shell-like armor, and a flowing veil of mist.
 - **Story role:** Keeper of the coast's drowned memories and the final barrier to the truth behind the Dusk.
 - **Arena:** A flooded observatory where tide levels shift between clearly signaled states.
@@ -128,14 +128,14 @@ These are original Eternal Dusk concepts. Each is a major story encounter tied t
 
 ## Optional legendary challenges
 
-### The Unwritten Knight
+### Unwritten Knight
 - **Discovery:** A concealed trial chamber beneath an abandoned battlefield. Inscriptions and old records in nearby regions hint at its location, but clues are optional; players may find the entrance through exploration alone.
 - **Access:** Never locked behind main-story completion. Players may challenge the Knight as soon as they find it; its extreme difficulty, not a story requirement, is the barrier.
 - **Encounter identity:** A disciplined guardian that mirrors the party's most-used tactical pattern.
 - **Challenge:** Tests flexible builds and switching between defense, control, and synergy.
 - **Reward:** One guaranteed Legendary weapon on first victory.
 
-### The Starless Archivist
+### Starless Archivist
 - **Discovery:** A forgotten archive beneath an abandoned scholarly ruin. Damaged books, environmental details, and NPC conversations hint at its location, but clues are optional; players may find the entrance through exploration alone.
 - **Access:** Never locked behind main-story completion. Players may challenge the Archivist as soon as they find it; its extreme difficulty, not a story requirement, is the barrier.
 - **Encounter identity:** A mysterious keeper who rearranges the arena's rune patterns and tests adaptation.
@@ -216,7 +216,7 @@ Design baseline only. Enemy rosters, boss names, stats, turn scripts, arenas, re
 - The 30 standard types and 12 elite variants are full-game content targets, not a claim that the current prototype already contains them.
 
 
-## Main-story final boss — The Duskbound Sovereign
+## Main-story final boss — Duskbound Sovereign
 
 **Status:** New final-boss design target. This is the true final confrontation of the main story and is separate from the six regional bosses and the two optional super-bosses.
 
@@ -234,5 +234,5 @@ Design baseline only. Enemy rosters, boss names, stats, turn scripts, arenas, re
 
 ## Final boss separation
 - Six regional bosses are major story milestones, not the final boss.
-- The Duskbound Sovereign is the seventh main-story boss and the true story finale.
-- The Unwritten Knight and The Starless Archivist are separate optional super-bosses; neither is required for the ending and neither is locked behind story completion.
+- Duskbound Sovereign is the seventh main-story boss and the true story finale.
+- Unwritten Knight and Starless Archivist are separate optional super-bosses; neither is required for the ending and neither is locked behind story completion.
