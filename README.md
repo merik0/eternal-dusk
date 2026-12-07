@@ -22,10 +22,11 @@ These files exist in the repository as starter implementation:
 - `scenes/player.tscn` and `scripts/player_controller.gd` — basic 3D player/controller foundation
 - `scenes/mobile_controls.tscn` and `scripts/mobile_controls.gd` — mobile control foundation
 - `scenes/main_menu.tscn` and `scripts/main_menu.gd` — main menu and settings UI foundation
+- `scenes/combat.tscn` and `scripts/combat.gd` — first turn-based combat prototype with six hero kits, three active party slots, enemy turns, skills, guard and win/loss/retry flow
 - `assets/ui/eternal_dusk_emblem.svg` and `assets/ui/main_menu_backdrop.svg` — initial UI graphics
 - `.github/workflows/godot-check.yml` — automated project-check workflow configuration
 
-The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
+The combat prototype is an early playable-system implementation using placeholder UI and values; it is not yet visually finished or runtime-verified. The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
 
 ## Design and pre-production documents
 
@@ -52,7 +53,7 @@ Design documents describe intended content. They are not equivalent to implement
 1. Complete and verify the Godot startup project on an actual compatible runtime.
 2. Build the playable 3D world, six regions, hub, traversal, interactions and save/load.
 3. Create or integrate original/licensed character, enemy, environment, animation, VFX and audio assets.
-4. Implement turn-based combat for three active heroes, enemy intent, skills, status effects, bosses and rewards.
+4. Expand and validate the first turn-based combat prototype: target selection, full enemy intent, status effects, animations, bosses, rewards and balance.
 5. Implement the six-hero roster, recruitment, shared progression, equipment, relics, currencies and merchants.
 6. Implement main quests, side quests, NPCs, dungeons, companion scenes and boss encounters.
 7. Turn the opening and ending scripts into real-time in-engine cinematics with camera work, animation, subtitles and sound.
