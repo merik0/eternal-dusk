@@ -174,7 +174,7 @@ func _refresh_ui() -> void:
 	for enemy in enemies:
 		if enemy["alive"]:
 			alive_count += 1
-			enemy_lines.append("%s  •  %d/%d CAN  •  %s  •  Denge %d/%d%s" % [enemy["name"], enemy["hp"], enemy["max_hp"], enemy["element"], enemy["break"], enemy["break_max"], "  •  SERSEM" if enemy["broken"] else ""])
+			enemy_lines.append("%s  •  %d/%d CAN  •  Kalkan %d  •  %s  •  Denge %d/%d%s" % [enemy["name"], enemy["hp"], enemy["max_hp"], int(enemy.get("shield", 0)), enemy["element"], enemy["break"], enemy["break_max"], "  •  SERSEM" if enemy["broken"] else ""])
 		else:
 			enemy_lines.append("%s  •  Etkisiz" % enemy["name"])
 	enemy_label.text = "\n".join(enemy_lines)
@@ -370,6 +370,8 @@ func _enemy_phase() -> void:
 			continue
 		if enemy.get("broken", false):
 			enemy["broken"] = false
+			if enemy.get("role", "") == "channeler":
+				enemy["charging"] = false
 			enemy["intent"] = "Sarsıntıdan toparlanıyor"
 			_log("%s DENGE KIRILMASI nedeniyle bu tur saldırmadı." % enemy["name"])
 			continue
