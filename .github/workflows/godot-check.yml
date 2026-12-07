@@ -13,7 +13,23 @@ jobs:
     steps:
       - name: Check out project
         uses: actions/checkout@v4
+
       - name: Import project resources
         run: godot --headless --editor --path . --quit
-      - name: Run main scene briefly
-        run: godot --headless --path . --quit-after 10
+
+      - name: Run main menu
+        run: godot --headless --path . res://scenes/main_menu.tscn --quit-after 10
+
+      - name: Smoke-test prototype screens
+        shell: bash
+        run: |
+          set -euo pipefail
+          for scene in \
+            res://scenes/party_select.tscn \
+            res://scenes/skill_tree.tscn \
+            res://scenes/equipment.tscn \
+            res://scenes/combat.tscn
+          do
+            echo "Smoke-testing $scene"
+            godot --headless --path . "$scene" --quit-after 10
+          done
