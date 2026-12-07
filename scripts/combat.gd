@@ -241,6 +241,12 @@ func _on_skill_pressed() -> void:
 		"kael":
 			team_guard = true
 			_log("Kael Muhafız Duruşu kullandı. Takım bu tur daha az hasar alacak.")
+		"kael":
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				var damage := 20 + int(hero["skill_bonuses"]["attack_bonus"])
+				_damage_enemy(target, damage)
+				_log("Kael Yemin Darbesi kullandı: %d hasar." % damage)
 		"lyra":
 			var heal_amount := 24 + int(hero["skill_bonuses"]["healing_bonus"])
 			for ally in heroes:
@@ -249,26 +255,30 @@ func _on_skill_pressed() -> void:
 		"eira":
 			var target := _valid_selected_enemy()
 			if target >= 0:
-				_damage_enemy(target, 20)
+				var damage := 20 + int(hero["skill_bonuses"]["attack_bonus"])
+				_damage_enemy(target, damage)
 				if enemies[target]["alive"]:
 					enemies[target]["weakened"] = true
 				_log("Eira Kırağı Mührü kullandı. Seçilen düşman zayıflatıldı.")
 		"nym":
 			var target := _valid_selected_enemy()
 			if target >= 0:
-				_damage_enemy(target, 23)
+				var damage := 23 + int(hero["skill_bonuses"]["attack_bonus"])
+				_damage_enemy(target, damage)
 				next_attack_bonus = 8
 				_log("Nym Peçe İşareti koydu. Sonraki saldırı 8 ek hasar verecek.")
 		"dain":
 			var target := _valid_selected_enemy()
 			if target >= 0:
-				_damage_enemy(target, 29)
-				_log("Dain Demir Darbe kullandı: 29 hasar.")
+				var damage := 29 + int(hero["skill_bonuses"]["attack_bonus"])
+				_damage_enemy(target, damage)
+				_log("Dain Demir Darbe kullandı: %d hasar." % damage)
 		_:
 			var target := _valid_selected_enemy()
 			if target >= 0:
-				_damage_enemy(target, 27)
-				_log("Soren Açık Yakalama kullandı: 27 hasar.")
+				var damage := 27 + int(hero["skill_bonuses"]["attack_bonus"])
+				_damage_enemy(target, damage)
+				_log("Soren Açık Yakalama kullandı: %d hasar." % damage)
 	_advance_hero()
 
 func _on_ultimate_pressed() -> void:
