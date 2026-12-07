@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/mobile_controls.tscn" id="2_controls"]
@@ -19,6 +19,8 @@ size = Vector2(80, 80)
 albedo_color = Color(0.12, 0.15, 0.17, 1)
 roughness = 0.95
 
+[sub_resource type="PlaneShape3D" id="Ground_collision"]
+
 [sub_resource type="BoxShape3D" id="Checkpoint_shape"]
 size = Vector3(3, 2, 3)
 
@@ -37,6 +39,12 @@ shadow_enabled = true
 position = Vector3(0, -0.15, 0)
 mesh = SubResource("Ground_mesh")
 surface_material_override/0 = SubResource("Ground_material")
+
+[node name="GroundBody" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, 0)
+
+[node name="GroundCollision" type="CollisionShape3D" parent="GroundBody"]
+shape = SubResource("Ground_collision")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector3(0, 0, 7)
