@@ -186,7 +186,7 @@ func _refresh_ui() -> void:
 			enemy_lines.append("%s  •  Etkisiz" % enemy["name"])
 	enemy_label.text = "\n".join(enemy_lines)
 	var intent_target := _first_living_hero()
-	var intent_name := heroes[intent_target]["name"] if intent_target >= 0 else "—"
+	var intent_name: String = String(heroes[intent_target]["name"]) if intent_target >= 0 else "—"
 	var intents: Array[String] = []
 	for enemy in enemies:
 		if enemy["alive"]:
@@ -206,7 +206,7 @@ func _refresh_ui() -> void:
 	else:
 		turn_label.text = "SAVAŞ TAMAMLANDI" if battle_finished else ""
 
-	var can_act := not battle_finished and heroes.size() > 0 and heroes[active_hero_index]["hp"] > 0
+	var can_act: bool = not battle_finished and heroes.size() > 0 and int(heroes[active_hero_index]["hp"]) > 0
 	basic_button.disabled = not can_act or alive_count == 0
 	skill_button.disabled = not can_act or alive_count == 0 or heroes[active_hero_index]["energy"] < SKILL_COST
 	defend_button.disabled = not can_act
