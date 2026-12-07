@@ -10,7 +10,7 @@ extends Control
 func _ready() -> void:
 	_apply_ui_style()
 	settings_panel.hide()
-	continue_button.disabled = true
+	continue_button.disabled = not GameSession.has_campaign_checkpoint()
 	volume_slider.value = AudioServer.get_bus_volume_linear(0) * 100.0
 
 func _apply_ui_style() -> void:
@@ -58,7 +58,8 @@ func _on_new_game_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/party_select.tscn")
 
 func _on_continue_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/party_select.tscn")
+	if not GameSession.continue_campaign():
+		continue_button.disabled = true
 
 func _on_skill_tree_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/skill_tree.tscn")
