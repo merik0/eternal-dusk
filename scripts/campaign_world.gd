@@ -39,9 +39,9 @@ func _build_environment_details() -> void:
 		[Vector3(5, 0.7, -19), Vector3(1.2, 1.4, 1.0)]
 	]:
 		var stone := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = stone_data[1]
-		stone.mesh = mesh
+		var box_mesh := BoxMesh.new()
+		box_mesh.size = stone_data[1]
+		stone.mesh = box_mesh
 		stone.position = stone_data[0]
 		stone.rotation.y = randf_range(-0.35, 0.35)
 		stone.material_override = stone_material
@@ -55,10 +55,10 @@ func _build_environment_details() -> void:
 		[Vector3(17, 0.45, 16), Vector3(3.5, 0.9, 2.8)]
 	]:
 		var rock := MeshInstance3D.new()
-		var mesh := SphereMesh.new()
-		mesh.radius = 1.0
-		mesh.height = 1.8
-		rock.mesh = mesh
+		var sphere_mesh := SphereMesh.new()
+		sphere_mesh.radius = 1.0
+		sphere_mesh.height = 1.8
+		rock.mesh = sphere_mesh
 		rock.scale = rock_data[1] * 0.5
 		rock.position = rock_data[0]
 		rock.material_override = dark_stone
