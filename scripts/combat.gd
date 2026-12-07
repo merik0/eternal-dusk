@@ -18,6 +18,7 @@ var selected_enemy_index := 0
 var next_attack_bonus := 0
 var using_ultimate := false
 var boss_spawned := false
+var battle_rewards_granted := false
 var target_buttons: Array[Button] = []
 var target_row: HBoxContainer
 
@@ -521,7 +522,14 @@ func _finish_battle(victory: bool) -> void:
 	battle_finished = true
 	if victory:
 		_log("Zafer! İlk savaş prototipi tamamlandı.")
-		turn_label.text = "ZAFER — İlk savaş tamamlandı."
+		if not battle_rewards_granted:
+			battle_rewards_granted = true
+			var rewards: Dictionary = GameSession.award_battle_rewards(180, 90, 5)
+			_log("GANİMET: %d XP / kahraman • %d Kor • %d Alacakaranlık Parçası" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
+			for level_up in rewards["level_ups"]:
+				var hero_name := String(level_up["hero_id"]).capitalize()
+				_log("SEVİYE ATLADI: %s artık seviye %d! +%d yetenek puanı." % [hero_name, level_up["level"], level_up["gained"]])
+		turn_label.text = "ZAFER — Ödüller kazanıldı."
 	else:
 		_log("Ekip yenildi. Yeniden deneyebilirsin.")
 		turn_label.text = "YENİLGİ — Ekibini yeniden dene."
