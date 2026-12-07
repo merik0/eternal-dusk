@@ -96,6 +96,13 @@ text = "YETENEK AĞACI"
 theme_override_font_sizes/font_size = 18
 [connection signal="pressed" from="CenterContainer/MainPanel/MarginContainer/VBoxContainer/SkillTreeButton" to="." method="_on_skill_tree_button_pressed"]
 
+[node name="EquipmentButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "EKİPMANLAR"
+theme_override_font_sizes/font_size = 18
+[connection signal="pressed" from="CenterContainer/MainPanel/MarginContainer/VBoxContainer/EquipmentButton" to="." method="_on_equipment_button_pressed"]
+
 [node name="ContinueButton" type="Button" parent="CenterContainer/MainPanel/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
