@@ -26,7 +26,7 @@ These files exist in the repository as starter implementation:
 - `assets/ui/eternal_dusk_emblem.svg` and `assets/ui/main_menu_backdrop.svg` — initial UI graphics
 - `.github/workflows/godot-check.yml` — automated project-check workflow configuration
 
-The combat prototype is an early playable-system implementation using placeholder UI and values; it is not yet visually finished or runtime-verified. The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
+The combat prototype is an early playable-system implementation using placeholder UI and values; it is not yet visually finished or runtime-verified. The current slice also awards shared-party XP, Kor and Dusk Shards after the Oath-Eater encounter, tracks hero levels up to 50, grants one skill point per level and applies a small basic-attack level bonus. The existence of these starter files does not by itself prove that the project currently runs correctly on a device. Runtime and Android export testing are still required.
 
 ## Design and pre-production documents
 
