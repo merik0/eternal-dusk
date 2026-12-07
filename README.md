@@ -22,7 +22,7 @@ These files exist in the repository as starter implementation:
 - `scenes/player.tscn` and `scripts/player_controller.gd` — basic 3D player/controller foundation
 - `scenes/mobile_controls.tscn` and `scripts/mobile_controls.gd` — mobile control foundation
 - `scenes/main_menu.tscn` and `scripts/main_menu.gd` — main menu and settings UI foundation
-- `scenes/combat.tscn` and `scripts/combat.gd` — first turn-based combat prototype with six hero kits, three active party slots, enemy turns, skills, guard and win/loss/retry flow
+- `scenes/combat.tscn` and `scripts/combat.gd` — first turn-based combat prototype with six hero kits, three active party slots, enemy turns, skills, guard and win/loss/retry flow; expanded with six hero elements, enemy elemental weaknesses, a break/stagger gauge, ultimate charge and six distinct ultimate abilities
 - `assets/ui/eternal_dusk_emblem.svg` and `assets/ui/main_menu_backdrop.svg` — initial UI graphics
 - `.github/workflows/godot-check.yml` — automated project-check workflow configuration
 
