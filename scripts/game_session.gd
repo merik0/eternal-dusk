@@ -315,7 +315,7 @@ func load_game() -> void:
 				var item_id := String(saved_equipped[hero_id].get(slot, ""))
 				if item_id.is_empty() or not inventory.has(item_id) or not EQUIPMENT.has(item_id):
 					continue
-				var expected_type := "accessory" if slot.begins_with("accessory") else slot
+				var expected_type: String = "accessory" if String(slot).begins_with("accessory") else String(slot)
 				if EQUIPMENT[item_id]["type"] == expected_type:
 					clean_slots[slot] = item_id
 			equipped_items[String(hero_id)] = clean_slots
