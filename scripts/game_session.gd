@@ -66,3 +66,92 @@ func award_battle_rewards(xp_amount: int, ember_amount: int, shard_amount: int =
 
 func get_hero_progress(hero_id: String) -> Dictionary:
 	return (hero_progress.get(hero_id, {"level": 1, "xp": 0, "skill_points": 0}) as Dictionary).duplicate(true)
+
+# Skill trees are split into three distinct branches per hero.
+const SKILL_TREES := {
+	"kael": [
+		{"id":"kael_guard_1","branch":"Muhafız","name":"Sarsılmaz Zırh","description":"Maksimum can +12.","cost":1,"requires":"","stat":"max_hp_bonus","value":12},
+		{"id":"kael_guard_2","branch":"Muhafız","name":"Son Hat","description":"Maksimum can +18.","cost":1,"requires":"kael_guard_1","stat":"max_hp_bonus","value":18},
+		{"id":"kael_oath_1","branch":"Yemin","name":"Keskin Yemin","description":"Temel saldırı +3.","cost":1,"requires":"","stat":"attack_bonus","value":3},
+		{"id":"kael_oath_2","branch":"Yemin","name":"Karşı Darbe","description":"Temel saldırı +4.","cost":1,"requires":"kael_oath_1","stat":"attack_bonus","value":4},
+		{"id":"kael_light_1","branch":"Işık","name":"Arındıran Işık","description":"İyileştirme gücü +6.","cost":1,"requires":"","stat":"healing_bonus","value":6},
+		{"id":"kael_light_2","branch":"Işık","name":"Sığınak","description":"İyileştirme gücü +8.","cost":1,"requires":"kael_light_1","stat":"healing_bonus","value":8}
+	],
+	"lyra": [
+		{"id":"lyra_star_1","branch":"Yıldız","name":"Parlak Akış","description":"İyileştirme gücü +8.","cost":1,"requires":"","stat":"healing_bonus","value":8},
+		{"id":"lyra_star_2","branch":"Yıldız","name":"Kozmik Şifa","description":"İyileştirme gücü +12.","cost":1,"requires":"lyra_star_1","stat":"healing_bonus","value":12},
+		{"id":"lyra_arcane_1","branch":"Arşiv","name":"Keskin Bilgi","description":"Temel saldırı +3.","cost":1,"requires":"","stat":"attack_bonus","value":3},
+		{"id":"lyra_arcane_2","branch":"Arşiv","name":"Yıldız Mührü","description":"Temel saldırı +4.","cost":1,"requires":"lyra_arcane_1","stat":"attack_bonus","value":4},
+		{"id":"lyra_guard_1","branch":"Koruma","name":"Sakin Zihin","description":"Maksimum can +10.","cost":1,"requires":"","stat":"max_hp_bonus","value":10},
+		{"id":"lyra_guard_2","branch":"Koruma","name":"Işık Kalkanı","description":"Maksimum can +16.","cost":1,"requires":"lyra_guard_1","stat":"max_hp_bonus","value":16}
+	],
+	"soren": [
+		{"id":"soren_edge_1","branch":"Keskinlik","name":"Hassas Darbe","description":"Temel saldırı +4.","cost":1,"requires":"","stat":"attack_bonus","value":4},
+		{"id":"soren_edge_2","branch":"Keskinlik","name":"Açık Yarık","description":"Temel saldırı +5.","cost":1,"requires":"soren_edge_1","stat":"attack_bonus","value":5},
+		{"id":"soren_wind_1","branch":"Rüzgâr","name":"Hafif Adım","description":"Maksimum can +10.","cost":1,"requires":"","stat":"max_hp_bonus","value":10},
+		{"id":"soren_wind_2","branch":"Rüzgâr","name":"Fırtına Ritmi","description":"Temel saldırı +3.","cost":1,"requires":"soren_wind_1","stat":"attack_bonus","value":3},
+		{"id":"soren_break_1","branch":"Bozma","name":"Denge Avcısı","description":"Denge hasarı +8%.","cost":1,"requires":"","stat":"break_bonus","value":8},
+		{"id":"soren_break_2","branch":"Bozma","name":"Kırık Hat","description":"Denge hasarı +12%.","cost":1,"requires":"soren_break_1","stat":"break_bonus","value":12}
+	],
+	"eira": [
+		{"id":"eira_frost_1","branch":"Kırağı","name":"Keskin Kırağı","description":"Temel saldırı +3.","cost":1,"requires":"","stat":"attack_bonus","value":3},
+		{"id":"eira_frost_2","branch":"Kırağı","name":"Buz Kristali","description":"Temel saldırı +4.","cost":1,"requires":"eira_frost_1","stat":"attack_bonus","value":4},
+		{"id":"eira_control_1","branch":"Kontrol","name":"Denge Mührü","description":"Denge hasarı +10%.","cost":1,"requires":"","stat":"break_bonus","value":10},
+		{"id":"eira_control_2","branch":"Kontrol","name":"Sonsuz Kış","description":"Denge hasarı +15%.","cost":1,"requires":"eira_control_1","stat":"break_bonus","value":15},
+		{"id":"eira_ward_1","branch":"Koruma","name":"Buz Zırhı","description":"Maksimum can +12.","cost":1,"requires":"","stat":"max_hp_bonus","value":12},
+		{"id":"eira_ward_2","branch":"Koruma","name":"Donmuş Siper","description":"Maksimum can +18.","cost":1,"requires":"eira_ward_1","stat":"max_hp_bonus","value":18}
+	],
+	"dain": [
+		{"id":"dain_forge_1","branch":"Demir","name":"Ağır Kol","description":"Temel saldırı +5.","cost":1,"requires":"","stat":"attack_bonus","value":5},
+		{"id":"dain_forge_2","branch":"Demir","name":"Kırıcı Güç","description":"Temel saldırı +6.","cost":1,"requires":"dain_forge_1","stat":"attack_bonus","value":6},
+		{"id":"dain_heart_1","branch":"Yürek","name":"Savaşçı Nefesi","description":"Maksimum can +14.","cost":1,"requires":"","stat":"max_hp_bonus","value":14},
+		{"id":"dain_heart_2","branch":"Yürek","name":"Demir İrade","description":"Maksimum can +20.","cost":1,"requires":"dain_heart_1","stat":"max_hp_bonus","value":20},
+		{"id":"dain_break_1","branch":"Sarsıntı","name":"Çatlatan Darbe","description":"Denge hasarı +8%.","cost":1,"requires":"","stat":"break_bonus","value":8},
+		{"id":"dain_break_2","branch":"Sarsıntı","name":"Yıkım Çekici","description":"Denge hasarı +12%.","cost":1,"requires":"dain_break_1","stat":"break_bonus","value":12}
+	],
+	"nym": [
+		{"id":"nym_veil_1","branch":"Peçe","name":"Gölge Kesiti","description":"Temel saldırı +3.","cost":1,"requires":"","stat":"attack_bonus","value":3},
+		{"id":"nym_veil_2","branch":"Peçe","name":"Sessiz Sonuç","description":"Temel saldırı +4.","cost":1,"requires":"nym_veil_1","stat":"attack_bonus","value":4},
+		{"id":"nym_tactic_1","branch":"Taktik","name":"Açık İşaret","description":"Denge hasarı +8%.","cost":1,"requires":"","stat":"break_bonus","value":8},
+		{"id":"nym_tactic_2","branch":"Taktik","name":"Çözülme","description":"Denge hasarı +12%.","cost":1,"requires":"nym_tactic_1","stat":"break_bonus","value":12},
+		{"id":"nym_survive_1","branch":"Hayatta Kalma","name":"Peçe Zırhı","description":"Maksimum can +10.","cost":1,"requires":"","stat":"max_hp_bonus","value":10},
+		{"id":"nym_survive_2","branch":"Hayatta Kalma","name":"Son Gölge","description":"Maksimum can +16.","cost":1,"requires":"nym_survive_1","stat":"max_hp_bonus","value":16}
+	]
+}
+var unlocked_skills: Dictionary = {}
+
+func get_skill_tree(hero_id: String) -> Array:
+	return (SKILL_TREES.get(hero_id, []) as Array).duplicate(true)
+
+func unlock_skill(hero_id: String, skill_id: String) -> bool:
+	if not SKILL_TREES.has(hero_id):
+		return false
+	if not hero_progress.has(hero_id):
+		hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
+	if not unlocked_skills.has(hero_id):
+		unlocked_skills[hero_id] = []
+	var node: Dictionary = {}
+	for candidate in SKILL_TREES[hero_id]:
+		if candidate["id"] == skill_id:
+			node = candidate
+			break
+	if node.is_empty() or unlocked_skills[hero_id].has(skill_id):
+		return false
+	var prerequisite := String(node["requires"])
+	if not prerequisite.is_empty() and not unlocked_skills[hero_id].has(prerequisite):
+		return false
+	var progress: Dictionary = hero_progress[hero_id]
+	if int(progress["skill_points"]) < int(node["cost"]):
+		return false
+	progress["skill_points"] = int(progress["skill_points"]) - int(node["cost"])
+	hero_progress[hero_id] = progress
+	unlocked_skills[hero_id].append(skill_id)
+	return true
+
+func get_hero_bonuses(hero_id: String) -> Dictionary:
+	var bonuses := {"attack_bonus": 0, "max_hp_bonus": 0, "healing_bonus": 0, "break_bonus": 0}
+	for node in SKILL_TREES.get(hero_id, []):
+		if unlocked_skills.get(hero_id, []).has(node["id"]):
+			var stat := String(node["stat"])
+			bonuses[stat] = int(bonuses.get(stat, 0)) + int(node["value"])
+	return bonuses
