@@ -14,6 +14,9 @@ var active_hero_index := 0
 var round_number := 1
 var team_guard := false
 var battle_finished := false
+var selected_enemy_index := 0
+var next_attack_bonus := 0
+var target_buttons: Array[Button] = []
 
 var title_label: Label
 var round_label: Label
@@ -94,6 +97,18 @@ func _build_ui() -> void:
 	intent_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layout.add_child(intent_label)
 
+	var target_title := _label("HEDEF SEÇ", 15, Color(0.53, 0.72, 0.72))
+	layout.add_child(target_title)
+	var target_row := HBoxContainer.new()
+	target_row.add_theme_constant_override("separation", 8)
+	layout.add_child(target_row)
+	for i in range(enemies.size()):
+		var target_button := _make_button("DÜŞMAN %d" % (i + 1))
+		target_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		target_button.pressed.connect(_on_target_selected.bind(i))
+		target_row.add_child(target_button)
+		target_buttons.append(target_button)
+
 	var separator := HSeparator.new()
 	layout.add_child(separator)
 
@@ -154,7 +169,10 @@ func _refresh_ui() -> void:
 		else:
 			enemy_lines.append("%s  •  Etkisiz" % enemy["name"])
 	enemy_label.text = "\n".join(enemy_lines)
-	intent_label.text = "DÜŞMAN NİYETİ: Hayatta kalan düşmanlar sıranın sonunda bir kahramana saldıracak."
+	var intent_target := _first_living_hero()
+	var intent_name := heroes[intent_target]["name"] if intent_target >= 0 else "—"
+	intent_label.text = "DÜŞMAN NİYETİ: Hayatta kalan düşmanlar tur sonunda %s hedefine saldıracak." % intent_name
+	_refresh_target_buttons()
 	var party_lines: Array[String] = []
 	for i in range(heroes.size()):
 		var hero: Dictionary = heroes[i]
@@ -180,11 +198,12 @@ func _refresh_ui() -> void:
 func _on_basic_pressed() -> void:
 	if not _can_player_act():
 		return
-	var target := _first_living_enemy()
+	var target := _valid_selected_enemy()
 	if target == -1:
 		return
 	var hero: Dictionary = heroes[active_hero_index]
-	var damage: int = hero["basic"] + (5 if GameSession.has_meta("nym_mark") else 0)
+	var damage: int = int(hero["basic"]) + next_attack_bonus
+	next_attack_bonus = 0
 	_damage_enemy(target, damage)
 	_log("%s temel saldırı yaptı: %d hasar." % [hero["name"], damage])
 	_advance_hero()
@@ -206,24 +225,46 @@ func _on_skill_pressed() -> void:
 				ally["hp"] = mini(int(ally["max_hp"]), int(ally["hp"]) + 24)
 			_log("Lyra Yıldız Onarımı kullandı. Ekip iyileştirildi.")
 		"eira":
-			var target := _first_living_enemy()
-			_damage_enemy(target, 20)
-			_log("Eira Kırağı Mührü kullandı. Hedefin saldırı gücü bu tur azaldı.")
-			enemies[target]["weakened"] = true
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 20)
+				if enemies[target]["alive"]:
+					enemies[target]["weakened"] = true
+				_log("Eira Kırağı Mührü kullandı. Seçilen düşman zayıflatıldı.")
 		"nym":
-			var target := _first_living_enemy()
-			_damage_enemy(target, 23)
-			_log("Nym Peçe İşareti koydu. Bir sonraki müttefik saldırısı güçlenecek.")
-			heroes[active_hero_index]["marked_followup"] = true
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 23)
+				next_attack_bonus = 8
+				_log("Nym Peçe İşareti koydu. Sonraki saldırı 8 ek hasar verecek.")
 		"dain":
-			var target := _first_living_enemy()
-			_damage_enemy(target, 29)
-			_log("Dain Demir Darbe kullandı: 29 hasar.")
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 29)
+				_log("Dain Demir Darbe kullandı: 29 hasar.")
 		_:
-			var target := _first_living_enemy()
-			_damage_enemy(target, 27)
-			_log("Soren Açık Yakalama kullandı: 27 hasar.")
+			var target := _valid_selected_enemy()
+			if target >= 0:
+				_damage_enemy(target, 27)
+				_log("Soren Açık Yakalama kullandı: 27 hasar.")
 	_advance_hero()
+
+func _on_target_selected(index: int) -> void:
+	if index >= 0 and index < enemies.size() and enemies[index]["alive"] and not battle_finished:
+		selected_enemy_index = index
+		_refresh_ui()
+
+func _valid_selected_enemy() -> int:
+	if selected_enemy_index >= 0 and selected_enemy_index < enemies.size() and enemies[selected_enemy_index]["alive"]:
+		return selected_enemy_index
+	selected_enemy_index = _first_living_enemy()
+	return selected_enemy_index
+
+func _refresh_target_buttons() -> void:
+	for i in range(target_buttons.size()):
+		var button := target_buttons[i]
+		button.disabled = battle_finished or not enemies[i]["alive"]
+		button.text = ("▶ " if i == selected_enemy_index else "") + String(enemies[i]["name"])
 
 func _on_defend_pressed() -> void:
 	if not _can_player_act():
@@ -285,6 +326,8 @@ func _damage_enemy(index: int, amount: int) -> void:
 	if enemies[index]["hp"] == 0:
 		enemies[index]["alive"] = false
 		_log("%s etkisiz hâle geldi." % enemies[index]["name"])
+		if selected_enemy_index == index:
+			selected_enemy_index = _first_living_enemy()
 
 func _first_living_enemy() -> int:
 	for i in range(enemies.size()):
