@@ -31,44 +31,47 @@ func _is_valid_hero(hero_id: String) -> bool:
 	return false
 
 # Shared progression data: each recruited hero keeps their own level and skill points.
-const MAX_HERO_LEVEL := 50
+const MAX_HERO_LEVEL := 60
+var shared_progress: Dictionary = {"level": 1, "xp": 0, "skill_points": 0}
 var hero_progress: Dictionary = {}
 var currencies: Dictionary = {"soluk_akce": 0, "yanki_kristali": 0, "kadim_muhur": 0}
 
 func _ready() -> void:
 	for hero in HEROES:
-		var hero_id := String(hero["id"])
-		hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
+		hero_progress[String(hero["id"])] = {"level": 1, "xp": 0, "skill_points": 0}
 	load_game()
 
 func xp_required_for_next_level(level: int) -> int:
 	return 100 + maxi(0, level - 1) * 35
 
 func award_battle_rewards(xp_amount: int, ember_amount: int, shard_amount: int = 0) -> Dictionary:
+	var old_level := int(shared_progress["level"])
 	var result := {"xp_each": xp_amount, "embers": ember_amount, "dusk_shards": shard_amount, "level_ups": []}
 	currencies["soluk_akce"] = int(currencies.get("soluk_akce", 0)) + ember_amount
 	currencies["yanki_kristali"] = int(currencies.get("yanki_kristali", 0)) + shard_amount
-	for hero_id in selected_heroes:
-		if not hero_progress.has(hero_id):
-			hero_progress[hero_id] = {"level": 1, "xp": 0, "skill_points": 0}
-		var progress: Dictionary = hero_progress[hero_id]
-		if int(progress["level"]) >= MAX_HERO_LEVEL:
-			continue
-		progress["xp"] = int(progress["xp"]) + xp_amount
-		var gained_levels := 0
-		while int(progress["level"]) < MAX_HERO_LEVEL and int(progress["xp"]) >= xp_required_for_next_level(int(progress["level"])):
-			progress["xp"] = int(progress["xp"]) - xp_required_for_next_level(int(progress["level"]))
-			progress["level"] = int(progress["level"]) + 1
-			progress["skill_points"] = int(progress["skill_points"]) + 1
-			gained_levels += 1
-		if gained_levels > 0:
-			result["level_ups"].append({"hero_id": hero_id, "level": int(progress["level"]), "gained": gained_levels})
-		hero_progress[hero_id] = progress
+	if old_level < MAX_HERO_LEVEL:
+		shared_progress["xp"] = int(shared_progress["xp"]) + maxi(0, xp_amount)
+		while int(shared_progress["level"]) < MAX_HERO_LEVEL and int(shared_progress["xp"]) >= xp_required_for_next_level(int(shared_progress["level"])):
+			shared_progress["xp"] = int(shared_progress["xp"]) - xp_required_for_next_level(int(shared_progress["level"]))
+			shared_progress["level"] = int(shared_progress["level"]) + 1
+			var reached_level := int(shared_progress["level"])
+			if reached_level % 2 == 0:
+				shared_progress["skill_points"] = int(shared_progress["skill_points"]) + 1
+			if reached_level % 10 == 0:
+				result["level_ups"].append({"level": reached_level, "milestone": true})
+			else:
+				result["level_ups"].append({"level": reached_level, "milestone": false})
+	for hero in HEROES:
+		hero_progress[String(hero["id"])] = {"level": shared_progress["level"], "xp": shared_progress["xp"], "skill_points": shared_progress["skill_points"]}
+	result["shared_level"] = int(shared_progress["level"])
+	result["skill_points"] = int(shared_progress["skill_points"])
 	save_game()
 	return result
 
 func get_hero_progress(hero_id: String) -> Dictionary:
-	return (hero_progress.get(hero_id, {"level": 1, "xp": 0, "skill_points": 0}) as Dictionary).duplicate(true)
+	if not _is_valid_hero(hero_id):
+		return {"level": int(shared_progress["level"]), "xp": int(shared_progress["xp"]), "skill_points": int(shared_progress["skill_points"])}
+	return {"level": int(shared_progress["level"]), "xp": int(shared_progress["xp"]), "skill_points": int(shared_progress["skill_points"])}
 
 # Skill trees are split into three distinct branches per hero.
 const SKILL_TREES := {
@@ -162,7 +165,7 @@ func get_hero_bonuses(hero_id: String) -> Dictionary:
 	return bonuses
 
 func save_game() -> void:
-	var data := {"selected_heroes": selected_heroes, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks}
+	var data := {"selected_heroes": selected_heroes, "shared_progress": shared_progress, "hero_progress": hero_progress, "currencies": currencies, "unlocked_skills": unlocked_skills, "inventory": inventory, "equipped_items": equipped_items, "equipment_ranks": equipment_ranks}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
 		push_warning("Eternal Dusk save could not be written.")
@@ -190,12 +193,22 @@ func load_game() -> void:
 			party_ids.append(String(hero_id))
 		if _is_valid_hero(party_ids[0]) and _is_valid_hero(party_ids[1]) and _is_valid_hero(party_ids[2]) and party_ids[0] != party_ids[1] and party_ids[0] != party_ids[2] and party_ids[1] != party_ids[2]:
 			selected_heroes = party_ids
-	var saved_progress: Variant = data.get("hero_progress", {})
-	if saved_progress is Dictionary:
-		for hero_id in saved_progress:
-			if _is_valid_hero(String(hero_id)) and saved_progress[hero_id] is Dictionary:
-				var entry: Dictionary = saved_progress[hero_id]
-				hero_progress[String(hero_id)] = {"level": clampi(int(entry.get("level", 1)), 1, MAX_HERO_LEVEL), "xp": maxi(0, int(entry.get("xp", 0))), "skill_points": maxi(0, int(entry.get("skill_points", 0)))}
+	var saved_shared: Variant = data.get("shared_progress", {})
+	if saved_shared is Dictionary and not saved_shared.is_empty():
+		shared_progress = {"level": clampi(int(saved_shared.get("level", 1)), 1, MAX_HERO_LEVEL), "xp": maxi(0, int(saved_shared.get("xp", 0))), "skill_points": maxi(0, int(saved_shared.get("skill_points", 0)))}
+	else:
+		# Migrate older per-hero saves by taking the highest valid progression record.
+		var saved_progress: Variant = data.get("hero_progress", {})
+		if saved_progress is Dictionary:
+			for hero_id in saved_progress:
+				if _is_valid_hero(String(hero_id)) and saved_progress[hero_id] is Dictionary:
+					var entry: Dictionary = saved_progress[hero_id]
+					if int(entry.get("level", 1)) > int(shared_progress["level"]):
+						shared_progress["level"] = clampi(int(entry.get("level", 1)), 1, MAX_HERO_LEVEL)
+						shared_progress["xp"] = maxi(0, int(entry.get("xp", 0)))
+						shared_progress["skill_points"] = maxi(0, int(entry.get("skill_points", 0)))
+	for hero in HEROES:
+		hero_progress[String(hero["id"])] = {"level": shared_progress["level"], "xp": shared_progress["xp"], "skill_points": shared_progress["skill_points"]}
 	var saved_currencies: Variant = data.get("currencies", {})
 	if saved_currencies is Dictionary:
 		currencies["soluk_akce"] = maxi(0, int(saved_currencies.get("soluk_akce", saved_currencies.get("embers", 0))))
