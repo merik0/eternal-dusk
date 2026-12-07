@@ -209,3 +209,62 @@ Both bosses are extremely difficult optional encounters. The game may warn the p
 ## 8. Implementation status
 
 This file is a world-design specification, not an implemented playable map. The six regions, route graph, landmarks, secrets, map/journal behavior, and mobile optimization rules must still be built and tested in Godot. Asset packs listed in ENVIRONMENT_ASSET_PLAN.md remain candidates until downloaded, license-checked, imported, and tested.
+
+
+## 9. Region sub-areas and exploration content
+
+These are level-layout targets. Each named sub-area should contain a mix of combat spaces, quiet exploration, optional rewards, and clear navigation landmarks. Not every room needs combat.
+
+### Oathlands sub-areas
+- **Broken Watchpost:** small ruined outpost with an optional journal clue, a supply cache, and a view toward the Old Battlefield.
+- **Old Battlefield:** broad, windswept exploration space with scattered cover, memorial stones, and the hidden Unwritten Knight descent.
+- **Abandoned Toll Gate:** compact encounter space and a route shortcut back toward the settlement.
+- **Erased Names Monument:** quiet lore location that connects environmental storytelling to the hidden trial.
+- **Side activity:** recover lost field records and return them to a settlement historian for a fixed reward.
+
+### Verdant Reach sub-areas
+- **Rootbound Gate:** forest entrance and first navigation landmark.
+- **Silent Grove:** optional puzzle-like environmental route using visible root patterns.
+- **Broken Druid Circle:** lore site with a fixed relic-material cache.
+- **Sunken Shrine:** short optional dungeon with an elite encounter and guaranteed chest.
+- **Side activity:** help a forest wanderer identify safe paths; rewards a crafting recipe and regional materials.
+
+### Gloamspire sub-areas
+- **Outer Bailey:** open approach with patrol encounters and a clear route to the main gate.
+- **Fallen Chapel:** optional interior with a lore sequence and elite encounter.
+- **Bell Tower:** vertical traversal landmark and a shortcut once the mechanism is restored.
+- **Throne Approach:** main route toward the Hollow Castellan.
+- **Side activity:** find three archive seals in the castle grounds; each is individually useful, and none is a missable requirement.
+
+### Palecrag sub-areas
+- **Windbreak Refuge:** safe rest shelter with an NPC expedition log.
+- **Frozen Span:** traversal challenge with visible safe platforms and an optional cache.
+- **Avalanche Basin:** broad boss approach with clear environmental warnings.
+- **White Bell Summit:** optional high-altitude route with an elite guardian and fixed reward.
+- **Side activity:** recover an expedition's scattered survey notes to reveal a shortcut, not a required story gate.
+
+### The Underdeep sub-areas
+- **Shattered Lift:** main vertical entrance and a return shortcut once repaired.
+- **Crystal Galleries:** branching cave paths with resonance landmarks and resource caches.
+- **Buried Processional:** ancient ruins with optional lore rooms and elite encounters.
+- **Silent Reservoir:** underground water route toward the coast.
+- **Forgotten Archive Stairwell:** hidden passage leading toward the Starless Archivist; clue trail is optional and the entrance can be found by exploration.
+- **Side activity:** reactivate ancient waypoints to open fast-travel links between discovered chambers.
+
+### Veil-Tide Coast sub-areas
+- **Drowned Landing:** coastal arrival area and first safe landmark.
+- **Saltglass Ruins:** optional ruin with tide-based environmental navigation.
+- **Tide Observatory:** main story route and lore about the Dusk.
+- **Broken Lighthouse:** optional vertical exploration area with a fixed accessory reward.
+- **Sea Caves:** branching route connecting to the Underdeep.
+- **Side activity:** restore lighthouse signals to reveal a safe cliffside shortcut.
+
+## 10. Side quests, NPCs, and rewards
+
+- Each major region should have 3–5 side quests at full release, mixing companion stories, local problems, exploration, and combat challenges.
+- Each region should include at least two named non-hostile NPCs with distinct dialogue and a useful role.
+- Side quests should have fixed, clearly described rewards: Soluk Akçe, XP, crafting materials, recipes, cosmetics, or equipment.
+- No essential hero recruitment should be permanently missable. If a recruitment quest is not completed immediately, it remains available.
+- Companion quests should deepen the six heroes' motivations and unlock optional build choices or cosmetics, not mandatory power.
+- Hidden caches and optional dungeons should reward exploration without making the main route depend on random drops.
+- All sub-area and side-quest counts are content targets, not implemented gameplay yet.
