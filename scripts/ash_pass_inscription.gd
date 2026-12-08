@@ -15,7 +15,7 @@ func _ready() -> void:
 		return
 	interact_button = Button.new()
 	interact_button.name = "InscriptionInteractButton"
-	interact_button.text = "İNCELE  •  E"
+	interact_button.text = "İNCELE"
 	interact_button.custom_minimum_size = Vector2(190, 58)
 	interact_button.anchor_left = 1.0
 	interact_button.anchor_top = 1.0
@@ -28,12 +28,6 @@ func _ready() -> void:
 	interact_button.visible = false
 	ui_layer.add_child(interact_button)
 	interact_button.pressed.connect(_interact)
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if player_nearby and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
-		_interact()
-		get_viewport().set_input_as_handled()
 
 
 func _on_body_entered(body: Node3D) -> void:
