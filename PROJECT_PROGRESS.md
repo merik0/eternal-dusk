@@ -154,3 +154,7 @@ The first test build is ready only when all are true:
 - Record APK artifact path/release URL and device model/Android version only after confirmed.
 - Keep planned/design tasks unchecked until implemented.
 - Never mark “done” based solely on an assistant saying it was done in chat.
+
+## Development activity log
+
+Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every work session. It records files inspected/changed, commit SHA, checks run, remaining issues and the next task. Never repeat a feature without checking this log and the current code first.
