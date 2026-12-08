@@ -10,10 +10,12 @@ var interact_button: Button
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	var layer := CanvasLayer.new()
-	layer.name = "WaystoneInteractionUI"
-	get_tree().root.add_child.call_deferred(layer)
+	var ui_layer := get_parent().get_node_or_null("CanvasLayer") as CanvasLayer
+	if ui_layer == null:
+		push_warning("Waystone Keeper could not find the world UI layer.")
+		return
 	interact_button = Button.new()
+	interact_button.name = "WaystoneInteractButton"
 	interact_button.text = "KONUŞ  •  E"
 	interact_button.custom_minimum_size = Vector2(190, 58)
 	interact_button.anchor_left = 1.0
@@ -25,28 +27,25 @@ func _ready() -> void:
 	interact_button.offset_right = -24
 	interact_button.offset_bottom = -30
 	interact_button.visible = false
-	layer.add_child(interact_button)
+	ui_layer.add_child(interact_button)
 	interact_button.pressed.connect(_interact)
 
-func _exit_tree() -> void:
-	var layer := get_tree().root.get_node_or_null("WaystoneInteractionUI")
-	if layer != null:
-		layer.queue_free()
-
-func _process(_delta: float) -> void:
-	if player_nearby and Input.is_key_pressed(KEY_E) and not Input.is_action_just_pressed("ui_accept"):
-		if Input.is_key_label_pressed(KEY_E):
-			_interact()
+func _unhandled_input(event: InputEvent) -> void:
+	if player_nearby and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
+		_interact()
+		get_viewport().set_input_as_handled()
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.name == "Player":
 		player_nearby = true
-		interact_button.visible = true
+		if is_instance_valid(interact_button):
+			interact_button.visible = true
 
 func _on_body_exited(body: Node3D) -> void:
 	if body.name == "Player":
 		player_nearby = false
-		interact_button.visible = false
+		if is_instance_valid(interact_button):
+			interact_button.visible = false
 
 func _interact() -> void:
 	if not player_nearby:
