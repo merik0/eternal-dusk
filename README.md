@@ -12,9 +12,9 @@ An original dark-fantasy 3D RPG project built with Godot 4, designed mobile-firs
 
 ## Latest verified automated checkpoint
 
-- Last checked commit: `302a51ab54bd772774b1b37c873182ad0ebc5225`.
-- GitHub Actions run `48051579721` (`Godot project check`) completed successfully. Resource import, main-menu run, and prototype-screen smoke tests passed in headless CI.
-- This does not verify Android export, real-phone controls/performance, or complete gameplay. No real Android device test is claimed here.
+- Last checked commit: `4507eaeeb627936d48dfdf05b636bf5802327c88`.
+- GitHub Actions run `48115466492` completed successfully on 2026-12-08. All 12 workflow steps passed: resource import, main-menu run, mobile touch-routing regression, Waystone Keeper quest progression, one-time battle rewards, new-campaign validation, checkpoint quest-flag restoration, campaign checkpoint validation/save roundtrip, and prototype-screen smoke tests.
+- This is headless automated CI only. It does not verify Android export, real-phone controls/performance, or the full gameplay flow on a device. No Android APK or full phone gameplay test is claimed.
 - Recheck the latest run after every new code commit; this checkpoint is not a permanent status guarantee.
 
 ## Engine and target
