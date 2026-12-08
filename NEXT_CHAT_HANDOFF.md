@@ -1,0 +1,82 @@
+# Eternal Dusk — Current Session Handoff
+
+> Read this file only after reading `MASTER_PROJECT_RULES.md` and `README.md`. The master rules and canonical design documents always take priority. This file is a practical checkpoint, not permission to redesign the game.
+
+## Repository and platform
+
+- Repository: https://github.com/merik0/eternal-dusk
+- Project: Eternal Dusk
+- Engine: Godot 4
+- Target: Android phone, mobile-first, GL Compatibility baseline.
+- Use touch controls and phone-sized UI. Do not introduce PC-only keyboard requirements (for example, an E-key interaction).
+- Never add or alter canon without the user's explicit approval.
+
+## Fixed decisions — do not change
+
+- Exactly six playable heroes: Kael Veyr, Lyra Venn, Soren Ashfall, Eira Solenne, Dain Orvek, Nym Aurel.
+- Exactly three active heroes in a battle, selected from the six.
+- Hub: The Last Hearth.
+- Six canonical regions: Oathlands, Verdant Reach, Gloamspire, Palecrag, The Underdeep, Veil-Tide Coast.
+- Twelve main missions, in the exact order in `MAIN_QUEST_SCRIPT.md`.
+- Six regional main bosses and the Duskbound Sovereign final boss; exactly two optional secret super-bosses as defined in the canonical documents.
+- Exactly three currencies: Soluk Akçe, Yankı Kristali, Kadim Mühür.
+- One shared roster level, level cap 60.
+- Do not invent extra heroes, regions, currencies, bosses, slots, progression systems, or story events.
+
+## Current implementation checkpoint
+
+The README is the status source of truth. At the last verified repository inspection:
+
+- A Godot 4 project foundation, main menu, player/controller and mobile-control foundation exist.
+- Party selection, six-hero skill-tree prototype, starter equipment UI, shared progression/save foundation and turn-based combat prototype exist.
+- The campaign-world prototype is currently a small Ash Pass / Kül Geçidi slice with a checkpoint, touch interaction with the Waystone Keeper, Ancient Inscription objective, quest journal, a gated encounter and a return route.
+- The Ash Pass encounter currently reuses the Oath-Eater combat prototype. Do not describe it as a bespoke Ash Pass boss fight.
+- The current Ash Pass slice is not a seventh canonical region and does not replace Oathlands. Consult `WORLD_MAP_AND_REGIONS.md` and `MAIN_QUEST_SCRIPT.md` before making claims about its exact placement in the full region/story structure.
+- Art and UI still contain placeholders. Do not claim final-quality graphics or complete content.
+- The full RPG is not complete and is not yet verified on a real Android phone.
+
+## Last verified automated check
+
+- Commit: `302a51ab54bd772774b1b37c873182ad0ebc5225`
+- Commit URL: https://github.com/merik0/eternal-dusk/commit/302a51ab54bd772774b1b37c873182ad0ebc5225
+- GitHub Actions run: `48051579721` — **completed / success**.
+- Successful steps: Godot resource import, main-menu run, smoke tests for prototype screens.
+- This is an automated headless CI check only. It does **not** prove Android export, phone performance, touch usability on a real device, complete quest progression, or full-game readiness.
+- No verified Android APK or real-device test is recorded by this checkpoint. Recheck the latest commit and workflow before reporting status in a future chat.
+
+## Example of the current prototype flow
+
+This is a description of the limited existing prototype, not a promise that the complete game is finished:
+
+1. Start from the main menu.
+2. Select the three available starting heroes — Kael, Lyra and Soren — for the active party.
+3. Enter the current Ash Pass campaign-world prototype.
+4. Move using the on-screen mobile controls.
+5. Approach the Waystone Keeper and tap the on-screen **KONUŞ** button.
+6. Follow the quest journal objective to find and inspect the Ancient Inscription.
+7. Return to the Keeper, continue the objective and reach the gated encounter.
+8. Play the turn-based combat prototype using the three selected heroes, target selection, basic attacks, skills and guard.
+9. On victory, inspect the prototype reward summary and return route.
+
+Some steps are prototype-level and may still need runtime verification. Do not present this as the finished Oathlands campaign.
+
+## Required workflow for the next assistant
+
+1. Read `MASTER_PROJECT_RULES.md` first, then `README.md`, this file, and the relevant canonical design documents.
+2. Inspect the current GitHub versions of the actual scenes and scripts before editing. Do not rely on old chat summaries or assume previous code is unchanged.
+3. Tell the user what is coded, what is only designed, and what is not tested.
+4. Continue the existing project; do not recreate it or replace existing systems.
+5. Keep all gameplay controls mobile-first and touch-accessible.
+6. Make small, focused changes. Do not silently change game design.
+7. Run or inspect the relevant Godot CI checks after code changes. Report the exact commit and actual result.
+8. Update `README.md` and this handoff only when verified status changes.
+9. Never claim background work, a finished APK, Android testing, or completed gameplay unless the corresponding artifact/test actually exists.
+10. If the user says “Devam et”, continue the next safe implementation step from the repository rather than asking them to repeat already documented decisions.
+
+## Suggested next safe development focus
+
+Continue hardening the existing first campaign slice and its mobile usability before expanding the world:
+- Inspect the party-entry, checkpoint, quest, inscription, encounter and victory-return scripts together.
+- Verify the actual scene transitions and save/load behavior from code and automated checks.
+- Fix only confirmed defects without changing canon.
+- Then prepare and verify an Android export path; actual phone testing must be reported separately from CI.
