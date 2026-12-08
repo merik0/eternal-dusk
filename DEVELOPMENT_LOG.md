@@ -58,3 +58,15 @@ This is an append-only handover log. It records what an assistant actually inspe
 **No code or scene files changed in this session.** No new feature implemented, no asset imported, no new CI run, no APK exported.
 
 **Next task:** Add a small automated regression/integration validation for the existing first-slice state transitions and save/reward idempotency, after inspecting the full save/return flow and matching the Ash Pass prototype placement to the canonical first mission. Do not alter story canon or create new content. Ensure the CI runner Godot version is compatible with the project's declared/tested engine version before relying on it.
+
+## 2026-12-08 — Main-menu Continue label consistency fix
+
+**Inspected:** Existing `scenes/main_menu.tscn` and `scripts/main_menu.gd`. The script already enables Continue when a valid campaign checkpoint exists and routes it through `GameSession.continue_campaign()`. The scene still displayed the stale placeholder text “DEVAM ET — HİKÂYE KAYDI YAKINDA”.
+
+**Changed:** `scenes/main_menu.tscn` only. Replaced the stale Continue button caption with “DEVAM ET”. No new feature or system was added; existing save/continue logic was left unchanged.
+
+**Commit:** `5275f46c2c0d89b73e4a944b718ad111a7574bdf`.
+
+**Verification:** Re-fetched the committed scene and confirmed the new caption is present and the stale phrase is absent. No workflow run was returned for this commit at the time of this log update, so automated CI verification is **pending/not confirmed**. User's Android main-menu test occurred before this tiny text-only change; the changed caption has not yet been retested on device.
+
+**Remaining:** Run/check CI for this code commit; later test Continue with a real saved checkpoint and verify the complete first-region touch flow, combat return, save/resume and mobile joystick on the user's phone. Final art and assets remain unintegrated.
