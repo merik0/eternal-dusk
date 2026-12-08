@@ -282,3 +282,20 @@ Latest workflow run for the correction: `48100510819`, queued at the time of thi
 - [ ] Preserve exact license files/attribution and update integration status after verification.
 
 All newly listed sources remain **RESEARCHED CANDIDATES / DISCOVERY REFERENCES — NOT DOWNLOADED OR IMPORTED**. No game code, scenes, assets or canon changed in this source review.
+
+
+## 2026-12-08 — Strict visual-quality asset cleanup
+
+- [x] Checked the live source list and character/environment/UI plans.
+- [x] Confirmed no third-party candidate assets were imported; no in-game junk assets needed deletion.
+- [x] Demoted Quaternius low-poly/stylized character, outfit and environment packs to technical/greybox/background use only unless an actual sample passes the visual bar.
+- [x] Marked Kenney Particle Pack and generic UI packs as not approved for final VFX/UI identity; jingles and interface sounds are audition-only placeholders.
+- [x] Excluded Cenji low-poly winter pack pending license and quality proof.
+- [x] Kept Poly Haven/ambientCG as supporting PBR/HDRI sources only; Amompharetus primary and AnnoMotion secondary UI candidates remain unapproved.
+- [ ] Find genuinely high-quality $0 character/hero art and animation.
+- [ ] Build and review a representative Kül Geçidi environment sample.
+- [ ] Review UI candidates at phone resolution.
+- [ ] Select complete background music and polished 3D VFX only after quality review.
+- [ ] Obtain explicit user approval before any download/import.
+
+Documentation only: no gameplay code, scenes, assets or canon changed. CI is not green on the recent documentation commits; see the latest Actions run and DEVELOPMENT_LOG.md. The existing Waystone Keeper regression-test failure remains a separate blocker.
