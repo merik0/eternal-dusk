@@ -32,6 +32,7 @@ func _run() -> void:
 	print("[WAYSTONE TEST] Stage 4/8: creating test world and Waystone Keeper.")
 	var world := Node3D.new()
 	var ui_layer := CanvasLayer.new()
+	ui_layer.name = "CanvasLayer"
 	world.add_child(ui_layer)
 	root.add_child(world)
 
@@ -43,6 +44,8 @@ func _run() -> void:
 	world.add_child(keeper)
 	print("[WAYSTONE TEST] Waiting for first process frame.")
 	await process_frame
+	assert(keeper.dialogue_panel != null, "Keeper must create its dialogue panel when the named world CanvasLayer exists.")
+	assert(keeper.dialogue_label != null, "Keeper must create its dialogue label.")
 	print("[WAYSTONE TEST] Stage 5/8: checking first interaction.")
 	keeper.player_nearby = true
 	keeper._interact()
