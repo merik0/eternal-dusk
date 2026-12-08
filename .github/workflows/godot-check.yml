@@ -23,6 +23,9 @@ jobs:
       - name: Test mobile controls do not block GUI touch buttons
         run: godot --headless --path . --script res://tests/mobile_controls_touch_routing.gd
 
+      - name: Test Waystone Keeper inscription quest progression
+        run: godot --headless --path . --script res://tests/waystone_keeper_quest_progression.gd
+
       - name: Test one-time battle reward claims
         run: godot --headless --path . --script res://tests/reward_claim_idempotency.gd
 
