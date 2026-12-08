@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var player: CharacterBody3D = $Player
 @onready var hint: Label = $CanvasLayer/Hint
+@onready var objective_label: Label = $CanvasLayer/QuestObjective
 
 const REGION_ID := "ash_pass"
 
@@ -12,6 +13,20 @@ func _ready() -> void:
 	if not GameSession.has_campaign_checkpoint():
 		_save_checkpoint()
 	hint.text = "Kül Geçidi • Harabeleri keşfet ve kontrol noktasından geçerek ilerlemeni kaydet."
+	refresh_quest_objective()
+
+func refresh_quest_objective() -> void:
+	var flags: Dictionary = GameSession.story_flags
+	if bool(flags.get("ash_pass_first_encounter_complete", false)):
+		objective_label.text = "GÖREV TAMAMLANDI • Kül Geçidi'ndeki ilk karşılaşma sona erdi."
+	elif bool(flags.get("ash_pass_waystone_task_complete", false)):
+		objective_label.text = "HEDEF: İlerideki karanlık alana ilerle."
+	elif bool(flags.get("ash_pass_ancient_inscription_found", false)):
+		objective_label.text = "HEDEF: Kadim Yazıt'ı Yol Bekçisi'ne göster."
+	elif bool(flags.get("ash_pass_waystone_task_started", false)):
+		objective_label.text = "HEDEF: Kül Geçidi'nin kuzeyindeki Kadim Yazıt'ı bul."
+	else:
+		objective_label.text = "HEDEF: Yol Bekçisi ile konuş."
 
 func _build_environment_details() -> void:
 	var stone_material := StandardMaterial3D.new()
@@ -111,3 +126,4 @@ func save_checkpoint_at(position: Vector3) -> void:
 	player.global_position = position
 	_save_checkpoint()
 	hint.text = "İlerlemen kaydedildi."
+	refresh_quest_objective()
