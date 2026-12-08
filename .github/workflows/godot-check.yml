@@ -32,6 +32,9 @@ jobs:
       - name: Test Ash Pass battle reward isolation
         run: godot --headless --path . --script res://tests/ash_pass_battle_reward_isolation.gd
 
+      - name: Test Ash Pass combat victory and return integration
+        run: godot --headless --path . --script res://tests/ash_pass_battle_return_integration.gd
+
       - name: Test new campaign validation preserves existing progress
         run: godot --headless --path . --script res://tests/new_campaign_validation.gd
 
