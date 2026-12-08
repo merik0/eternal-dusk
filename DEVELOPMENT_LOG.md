@@ -37,3 +37,24 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Next task:** Guide the user to run the existing project using the editor's Play/Run control, capture any error/output, and verify the current main menu. Do not create a new project or recreate the main menu. If run succeeds, inspect the existing main-menu → next-screen flow before changing anything.
 
 **Not done in this session:** No game scripts/scenes/assets changed; no game feature implemented; no new build or APK produced; no real-device runtime test confirmed.
+
+## 2026-12-08 — User-confirmed Android editor main-menu smoke test and flow audit
+
+**User-reported test:** The user pressed Run in Godot Android Editor 4.8.rc1 and reported that the test worked and the menu looked good. Record this narrowly as a **user-confirmed main-menu launch on their Android device/editor**. This does not verify party selection, campaign gameplay, touch joystick movement, combat, save/resume, Android export or a distributable APK.
+
+**Repository/code inspected:**
+- Latest repository tree and latest commit (`c38fa43d678f4ab7b2664ea8eda4d639be577195`; documentation-only).
+- `.github/workflows/godot-check.yml`, `project.godot`.
+- `scenes/main_menu.tscn`, `scripts/main_menu.gd`.
+- `scenes/party_select.tscn`, `scripts/party_select.gd`.
+- `scenes/player.tscn`, `scripts/player_controller.gd`, `scenes/mobile_controls.tscn`, `scripts/mobile_controls.gd`.
+- `scenes/campaign_world.tscn`, `scripts/campaign_world.gd`, `scripts/campaign_checkpoint.gd`, `scripts/waystone_keeper.gd`, `scripts/ash_pass_inscription.gd`, `scripts/ash_pass_encounter.gd`.
+- `scripts/game_session.gd`, `scenes/combat.tscn`, `scripts/combat.gd`.
+
+**Verified automated test evidence:** Existing GitHub Actions run `48051579721` passed on code commit `302a51ab54bd772774b1b37c873182ad0ebc5225`. Its steps passed: Godot resource import, main-menu run, and headless smoke tests for party selection, skill tree, equipment, combat and campaign world. This run predates current documentation-only commits and is not a fresh run on the current branch head.
+
+**Flow observations:** The project already contains main menu → party selection → campaign world, checkpoint save/restore, touch-based keeper/inscription interaction, journal/objective, gated encounter, combat and return-to-world hooks. Do not recreate these. The current player visual is still a capsule placeholder and campaign environment is procedural primitive geometry; no final art pack is integrated. The current Android screenshot/run validates only the main menu.
+
+**No code or scene files changed in this session.** No new feature implemented, no asset imported, no new CI run, no APK exported.
+
+**Next task:** Add a small automated regression/integration validation for the existing first-slice state transitions and save/reward idempotency, after inspecting the full save/return flow and matching the Ash Pass prototype placement to the canonical first mission. Do not alter story canon or create new content. Ensure the CI runner Godot version is compatible with the project's declared/tested engine version before relying on it.
