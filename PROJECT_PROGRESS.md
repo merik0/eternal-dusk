@@ -14,7 +14,7 @@
 - The Ash Pass encounter currently reuses the Oath-Eater combat prototype; it is not a bespoke Ash Pass boss.
 - Visual direction is approved, but final character/environment/UI art assets are not yet integrated.
 - No real Android device test or verified distributable APK is recorded.
-- The last documented successful automated check is run 48051579721 on code commit 302a51ab54bd772774b1b37c873182ad0ebc5225. It passed headless Godot resource import, main-menu run and prototype-screen smoke tests. This old checkpoint must be rechecked against the latest code before relying on it.
+- Latest verified automated check: run 48115466492 on commit 4507eaeeb627936d48dfdf05b636bf5802327c88 completed successfully. All 12 workflow steps passed, including Waystone Keeper quest progression, mobile touch routing, reward idempotency, campaign validation and checkpoint save/restore tests. This remains headless CI, not full end-to-end device verification; Android export/APK and real-phone gameplay are still unverified.
 
 ## 2. What is already documented (DESIGNED, not necessarily implemented)
 
