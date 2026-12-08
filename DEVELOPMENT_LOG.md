@@ -229,3 +229,10 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Not done:** No new quests/story/NPCs or assets added; no gameplay logic changed; no Android build or phone retest performed; no claim of full Ash Pass completion. Existing Ash Pass encounter still uses the Oath-Eater combat prototype and placeholder environment/UI art remains.
 
 **Next:** Check run `48100064497`. If successful, give the user a short phone test path: open updated project, verify journal shows all three first quest steps checked, enter dark area, finish encounter, and check victory return/checkpoint. If it fails, inspect the failing step and fix only the confirmed issue. Continue adding region content only after the quest/encounter loop is verified; follow canonical design documents and do not invent canon.
+
+
+## CI correction — Waystone Keeper test setup (2026-12-08)
+
+The first run of the new Keeper regression test exposed a test-harness issue, not a game-script defect: the standalone SceneTree test referenced the project autoload name `GameSession`, which is not available as a compile-time identifier in this script context. The test now explicitly instantiates `scripts/game_session.gd` and uses that session instance for its assertions and state changes. Correction commit: `d2f2483e2c8f372dcaac83b8daa86fc48ac064af`.
+
+Latest workflow run for the correction: `48100510819`, queued at the time of this note. Do not mark the regression or full CI as passing until this run completes. The earlier run `48100039180` passed on the initial test commit, but it did not include the workflow step; workflow run `48100151110` failed at the test compile step described above. No gameplay code was modified. Next action: inspect run `48100510819`; if it passes, continue with user verification of the Keeper journal and encounter/victory return. If it fails, inspect the exact new log before editing further.
