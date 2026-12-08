@@ -274,3 +274,27 @@ Every new assistant must follow the **Continuity lock** section in `NEXT_CHAT_HA
 ## Development activity log
 
 Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every work session. It records files inspected/changed, commit SHA, checks run, remaining issues and the next task. Never repeat a feature without checking this log and the current code first.
+
+
+## 15. Mandatory work-session logging and approval gate — user requirement (2026-12-08)
+
+These rules apply to every assistant and every continuation chat. They are mandatory, not optional suggestions.
+
+### Before any work
+1. **Check GitHub first.** Read the current default-branch versions of `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`, and the latest relevant entries in `DEVELOPMENT_LOG.md`. Check the latest commit and latest GitHub Actions run. Inspect the actual relevant scenes/scripts before proposing code changes.
+2. **Report the repository checkpoint to the user.** Briefly state the latest verified commit/CI result, what is implemented, what is only planned, what remains, and the exact next task.
+3. **Ask before changing anything.** The user must explicitly approve the proposed work before any repository edit, code change, asset import, or design implementation. A general “continue” is not approval for a consequential design change; explain the intended scope and ask. Do not make changes while waiting.
+4. If the user has already explicitly approved a narrowly defined task in the current conversation, stay strictly within that scope. Do not treat that approval as permission for unrelated changes.
+
+### At the end of every approved work session
+5. **Always record the work in GitHub.** Update `DEVELOPMENT_LOG.md` with date, purpose, files inspected, files changed, exact changes, commit SHA(s), tests/checks run and their actual outcomes, what was not tested, known issues, and the next exact task. If no code was changed, record that clearly.
+6. Update `PROJECT_PROGRESS.md` whenever implementation status, test status, blockers, or next steps change. Update `README.md` when the user-facing project status or major verified checkpoint changes. Update `NEXT_CHAT_HANDOFF.md` every session so the next chat starts at the exact last verified point.
+7. Update this master rules file only when a lasting project rule or user instruction changes. Do not create unnecessary duplicate entries.
+8. Verify each GitHub write by fetching the file again and checking the resulting commit. Never say a file was saved or updated if the tool result or follow-up fetch does not prove it.
+9. After documentation/code commits, check the latest Actions run for the new commit when a workflow is triggered. Report pending, failed, or successful accurately. CI success is not an Android device test.
+10. **Never leave the next chat guessing.** The handoff must explicitly list: last verified commit; latest CI run/status; exact last completed task; files inspected/changed; work completed; work not completed; unresolved issues; user approvals still required; next task; and the first action the next assistant must take.
+11. Keep statuses separate: proposed, user-approved, documented, coded, asset imported, automated test passed, Android-exported, and tested on a real device. Never promote one status into another without evidence.
+12. If GitHub access or a write fails, say so plainly and do not claim the checkpoint is saved. Provide the last verified commit and a concise unsaved note for the user.
+
+### New-chat opening requirement
+Every new chat must begin by checking the live repository, not by trusting a chat summary. The assistant must read this file and the latest handoff/progress/log, verify the current commit and CI, then tell the user where the project actually stands before continuing. The repository checkpoint is the continuity mechanism for this project.
