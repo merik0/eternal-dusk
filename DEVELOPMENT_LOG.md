@@ -1,0 +1,39 @@
+# Eternal Dusk — Development Activity Log
+
+This is an append-only handover log. It records what an assistant actually inspected, changed, tested, and left unfinished so a later chat does not repeat work or mistake plans for implementation.
+
+## Mandatory rules for every development session
+
+1. Read `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, and `PROJECT_PROGRESS.md` before implementation.
+2. Before editing, inspect the relevant existing scene/scripts and the latest commit. Do not recreate an existing feature.
+3. At the end of every session, append a dated entry here with:
+   - files inspected;
+   - files changed and commit SHA;
+   - exact feature/task changed;
+   - checks actually run and their results;
+   - known bugs or limitations;
+   - the single next task.
+4. Update `PROJECT_PROGRESS.md` only when evidence supports a status change. Keep DESIGNED, CODED PROTOTYPE, INTEGRATED, CI-VERIFIED and DEVICE-VERIFIED distinct.
+5. If no code/assets changed, say so plainly. Never write a design discussion as if it were implemented.
+6. Do not mark an item complete based only on an earlier chat or assumption. Verify the repository and rerun relevant tests.
+7. Do not start a second implementation of a feature already present. Fix or extend the existing implementation after identifying a reproducible defect.
+8. Preserve all canonical game decisions in `MASTER_PROJECT_RULES.md`; new ideas are proposals only until the user approves them.
+
+---
+
+## 2026-12-08 — Continuity and progress-tracking setup
+
+**Purpose:** Prevent repeated implementation and incorrect claims across new chats.
+
+**Repository documentation work:**
+- Added/maintained `PROJECT_PROGRESS.md` to separate designed content, coded prototypes, asset candidates, remaining work, Android readiness and the next-task order.
+- Added continuity requirements to `MASTER_PROJECT_RULES.md` and `NEXT_CHAT_HANDOFF.md`.
+- Asset shortlist and license caveats are recorded in `ASSET_SOURCES.md`.
+
+**Implementation status:** This log/documentation update does not itself implement game features, import assets, fix bugs, export an APK, or perform an Android-device test.
+
+**Current verified user-side editor state:** The user shared a screenshot showing the Eternal Dusk Godot project open in the Godot 4.8.rc1 Android editor. The `main_menu` scene tab is open, the Scene tree shows a `MainMenu` root and UI nodes, and the FileSystem panel shows project resources. This confirms the project has been imported and opened in the Android editor. It does **not** confirm that the game runs, that the current scene is error-free, or that Android export works.
+
+**Next task:** Guide the user to run the existing project using the editor's Play/Run control, capture any error/output, and verify the current main menu. Do not create a new project or recreate the main menu. If run succeeds, inspect the existing main-menu → next-screen flow before changing anything.
+
+**Not done in this session:** No game scripts/scenes/assets changed; no game feature implemented; no new build or APK produced; no real-device runtime test confirmed.
