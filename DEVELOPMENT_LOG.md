@@ -111,3 +111,4 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Design preserved:** exactly six canonical heroes and exactly three active party members; no new story content, region, currency or gameplay system.
 
 **Next task:** Confirm CI run `48070880341`. If it passes, continue auditing the existing first-slice checkpoint/quest restoration behavior; if it fails, fix only the reproducible regression/test issue.
+**Final CI verification:** Run `48070880341` completed successfully on workflow commit `ebbeee68949ddb59fca9aa617bf73911e5f85d70`. Both the battle-reward idempotency test and the new-campaign validation/progress-preservation test passed, along with resource import, main-menu run and all prototype-screen smoke tests. This is headless CI; no new Android device test or APK export was performed.
