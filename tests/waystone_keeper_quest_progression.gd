@@ -20,19 +20,19 @@ func _run() -> void:
 
 	keeper.player_nearby = true
 	keeper._interact()
-	assert(bool(session.story_flags.get("ash_pass_waystone_task_started", false)), "First Keeper interaction must start the inscription objective.")
-	assert(not bool(session.story_flags.get("ash_pass_waystone_task_complete", false)), "The objective must not complete before the inscription is found.")
+	assert(bool(GameSession.story_flags.get("ash_pass_waystone_task_started", false)), "First Keeper interaction must start the inscription objective.")
+	assert(not bool(GameSession.story_flags.get("ash_pass_waystone_task_complete", false)), "The objective must not complete before the inscription is found.")
 	assert(keeper.dialogue_label.text.contains("yazıtı bul"), "First dialogue must explain the inscription objective.")
 
 	keeper._close_dialogue()
 	GameSession.set_story_flag("ash_pass_ancient_inscription_found", true)
 	keeper._interact()
-	assert(bool(session.story_flags.get("ash_pass_waystone_task_complete", false)), "Returning after inspecting the inscription must complete the Keeper objective.")
+	assert(bool(GameSession.story_flags.get("ash_pass_waystone_task_complete", false)), "Returning after inspecting the inscription must complete the Keeper objective.")
 	assert(keeper.dialogue_label.text.contains("Yazıtı buldun"), "Turn-in dialogue must acknowledge the found inscription.")
 
 	keeper._close_dialogue()
 	keeper._interact()
-	assert(bool(session.story_flags.get("ash_pass_waystone_task_complete", false)), "Repeated Keeper interaction must preserve completed objective.")
+	assert(bool(GameSession.story_flags.get("ash_pass_waystone_task_complete", false)), "Repeated Keeper interaction must preserve completed objective.")
 	assert(keeper.dialogue_label.text.contains("dikkatli ol"), "Completed objective must show the post-turn-in dialogue.")
 
 	world.queue_free()
