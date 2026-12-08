@@ -200,3 +200,6 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Not yet verified:** No CI result has yet been checked for workflow commit 7df36e1b820e6e6a1591fb64aa54726f6a223927. The regression test is newly added but has not yet been observed passing. No Android editor/device retest or APK export has been performed. The user must download the updated project after CI is checked, run the same KONUŞ test, and report whether the dialogue opens.
 
 **Next task:** Check GitHub Actions for the workflow commit and inspect the new run/test result. If CI passes, provide the user the updated project ZIP/commit instructions and guide a real-phone KONUŞ/İNCELE retest. If CI fails, fix only the reported test/code issue.
+
+
+**Verification update (2026-12-08):** GitHub Actions run 48092455133 on workflow commit 7df36e1b820e6e6a1591fb64aa54726f6a223927 completed successfully. Its 'Test mobile controls do not block GUI touch buttons' step passed, as did all other CI steps (resource import, main menu, existing regressions and prototype scene smoke tests). This is headless CI only; no Android retest or APK export. Documentation-only commits followed; latest docs commit at this checkpoint is 1eeb18e6f659c68b13eff1e8857484ef96b6f3de, with Actions run 48093030797 still in progress. The touch-fix code and regression test are verified by run 48092455133.
