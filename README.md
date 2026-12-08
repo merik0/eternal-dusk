@@ -14,6 +14,23 @@ An original dark-fantasy 3D RPG project built with Godot 4, designed mobile-firs
 - GL Compatibility renderer as the initial baseline
 - Turn-based combat design with three active heroes selected from a roster of six
 
+## Canonical gameplay rules
+
+These are fixed project decisions and must be preserved across future chats and implementation work:
+
+- The playable roster contains **six heroes**.
+- The active battle party contains **exactly three heroes** at a time.
+- The player chooses three from the six available/recruited heroes; the other roster members are not active combatants in that encounter.
+- Some heroes begin locked and are recruited through the campaign or other planned unlock conditions; the full roster is not automatically available at the start.
+- Do not change the three-active-hero rule or the six-hero roster without explicit approval.
+
+## Source and asset continuity
+
+- Keep all researched asset sources, exact pack URLs, license notes, import status and attribution requirements in `ASSET_SOURCES.md`.
+- Keep story, systems and progression decisions in their corresponding design documents listed below.
+- When continuing work in a new chat, read this README and the relevant design/source documents before changing project decisions.
+- A source listed as a candidate is not an integrated asset. Only mark it integrated after its files and license are present in the repository and verified.
+
 ## Implemented project foundation
 
 These files exist in the repository as starter implementation:
