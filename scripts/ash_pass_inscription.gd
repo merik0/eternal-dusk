@@ -13,3 +13,5 @@ func _on_body_entered(body: Node3D) -> void:
 	var world := get_parent()
 	if world != null and world.has_node("CanvasLayer/Hint"):
 		world.get_node("CanvasLayer/Hint").text = "Kadim Yazıt keşfedildi • Kül Geçidi'nin geçmişine dair bir iz buldun."
+	if world != null and world.has_method("refresh_quest_objective"):
+		world.refresh_quest_objective()
