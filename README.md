@@ -4,11 +4,18 @@ An original dark-fantasy 3D RPG project built with Godot 4, designed mobile-firs
 
 ## New-chat mandatory instruction
 
-**Before doing any work, every AI assistant must read [MASTER_PROJECT_RULES.md](MASTER_PROJECT_RULES.md).** It contains the non-negotiable rules against changing the user's design, the mobile-first requirement, canonical gameplay decisions, new-chat workflow, and links to all design documents. If a chat summary conflicts with the repository, the repository is authoritative. Never invent features or claim unverified implementation/testing.
+**Before doing any work, every AI assistant must read [MASTER_PROJECT_RULES.md](MASTER_PROJECT_RULES.md), then this README, then [NEXT_CHAT_HANDOFF.md](NEXT_CHAT_HANDOFF.md), and the relevant canonical design documents.** It contains the non-negotiable rules against changing the user's design, the mobile-first requirement, canonical gameplay decisions, new-chat workflow, and links to all design documents. If a chat summary conflicts with the repository, the repository is authoritative. Never invent features or claim unverified implementation/testing. The handoff file records the latest verified checkpoint and next safe steps; it does not override the master rules or canonical design.
 
 ## Current project status
 
 **Early prototype and pre-production.** The repository contains a small Godot project foundation, a basic main menu, a basic 3D player/controller and mobile-control scene, plus extensive design documents. The full RPG is not yet playable as a complete game.
+
+## Latest verified automated checkpoint
+
+- Last checked commit: `302a51ab54bd772774b1b37c873182ad0ebc5225`.
+- GitHub Actions run `48051579721` (`Godot project check`) completed successfully. Resource import, main-menu run, and prototype-screen smoke tests passed in headless CI.
+- This does not verify Android export, real-phone controls/performance, or complete gameplay. No real Android device test is claimed here.
+- Recheck the latest run after every new code commit; this checkpoint is not a permanent status guarantee.
 
 ## Engine and target
 
