@@ -2,6 +2,10 @@
 
 An original dark-fantasy 3D RPG project built with Godot 4, designed mobile-first.
 
+## New-chat mandatory instruction
+
+**Before doing any work, every AI assistant must read [MASTER_PROJECT_RULES.md](MASTER_PROJECT_RULES.md).** It contains the non-negotiable rules against changing the user's design, the mobile-first requirement, canonical gameplay decisions, new-chat workflow, and links to all design documents. If a chat summary conflicts with the repository, the repository is authoritative. Never invent features or claim unverified implementation/testing.
+
 ## Current project status
 
 **Early prototype and pre-production.** The repository contains a small Godot project foundation, a basic main menu, a basic 3D player/controller and mobile-control scene, plus extensive design documents. The full RPG is not yet playable as a complete game.
