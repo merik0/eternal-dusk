@@ -81,6 +81,22 @@ func set_party(hero_ids: Array[String]) -> bool:
 	save_game()
 	return true
 
+## Start a fresh campaign only after the requested trio is fully validated.
+## Invalid selections must never clear an existing checkpoint or story progress.
+func start_new_campaign(hero_ids: Array[String]) -> bool:
+	if hero_ids.size() != 3:
+		return false
+	var unique_ids: Array[String] = []
+	for hero_id in hero_ids:
+		if not is_hero_unlocked(hero_id) or unique_ids.has(hero_id):
+			return false
+		unique_ids.append(hero_id)
+	selected_heroes = unique_ids
+	story_flags.clear()
+	campaign_checkpoint = {"checkpoint_id":"","region_id":"","scene_path":"","world_position":[0.0,0.0,0.0],"quest_flags":{}}
+	save_game()
+	return true
+
 func _is_valid_hero(hero_id: String) -> bool:
 	for hero in HEROES:
 		if hero["id"] == hero_id:
