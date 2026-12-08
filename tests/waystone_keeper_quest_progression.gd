@@ -1,16 +1,24 @@
 extends SceneTree
 
 const KEEPER_SCRIPT = preload("res://scripts/waystone_keeper.gd")
-const SESSION_SCRIPT = preload("res://scripts/game_session.gd")
+const SAVE_PATH := "user://eternal_dusk_save.json"
 
 func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	var session = SESSION_SCRIPT.new()
-	session.name = "GameSession"
-	root.add_child(session)
+	# Use the project's actual autoload. WaystoneKeeper reads the global
+	# GameSession singleton, so a separately-instantiated session would test
+	# a different object and produce a false result.
+	var session := root.get_node_or_null("GameSession")
+	assert(session != null, "The project GameSession autoload must be available.")
+
+	# Keep this regression test isolated from a developer's existing save.
+	var had_original_save := FileAccess.file_exists(SAVE_PATH)
+	var original_save := FileAccess.get_file_as_bytes(SAVE_PATH) if had_original_save else PackedByteArray()
 	var original_flags: Dictionary = session.story_flags.duplicate(true)
+	session.story_flags = {}
+
 	var world := Node3D.new()
 	var ui_layer := CanvasLayer.new()
 	world.add_child(ui_layer)
@@ -40,7 +48,17 @@ func _run() -> void:
 	assert(keeper.dialogue_label.text.contains("dikkatli ol"), "Completed objective must show the post-turn-in dialogue.")
 
 	world.queue_free()
+	await process_frame
 	session.story_flags = original_flags
-	session.save_game()
-	print("PASS: Waystone Keeper quest progresses from first talk to inscription turn-in and post-completion dialogue.")
+
+	# Restore the exact save bytes because set_story_flag() persists each step.
+	if had_original_save:
+		var restore := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+		assert(restore != null, "Could not restore original save file.")
+		restore.store_buffer(original_save)
+		restore.close()
+	else:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+
+	print("PASS: Waystone Keeper quest progresses using the real GameSession autoload; existing save data is preserved.")
 	quit(0)
