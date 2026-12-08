@@ -111,9 +111,7 @@ func _refresh_buttons() -> void:
 		card.disabled = not GameSession.is_hero_unlocked(String(hero_id))
 
 func _on_confirm_pressed() -> void:
-	GameSession.clear_campaign_checkpoint()
-	GameSession.story_flags.clear()
-	if not GameSession.set_party(selected_ids):
-		status_label.text = "Üç farklı kahraman seçmelisin."
+	if not GameSession.start_new_campaign(selected_ids):
+		status_label.text = "Üç farklı, kilidi açık kahraman seçmelisin."
 		return
 	get_tree().change_scene_to_file("res://scenes/campaign_world.tscn")
