@@ -14,11 +14,11 @@ This file records candidate third-party assets before they are imported. Every p
 
 | Purpose | Asset pack | Source | License / compatibility notes | Status |
 |---|---|---|---|---|
-| Main character bases | Quaternius — Universal Base Characters | https://quaternius.com/packs/universalbasecharacters.html | CC0; 6 rigged humanoid bases; glTF and FBX; compatible with the Universal Animation Library. | Candidate |
-| Character clothing | Quaternius — Modular Character Outfits: Fantasy | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html | CC0; 12 modular outfits / 62 parts; glTF and FBX; humanoid rig retargeting. | Candidate |
-| Character animation | Quaternius — Universal Animation Library | https://quaternius.com/packs/universalanimationlibrary.html | CC0; 120+ humanoid animations; includes glTF/GLB and Godot-tested exports. | Candidate |
-| Forest and natural regions | Quaternius — Stylized Nature MegaKit | https://quaternius.com/packs/stylizednaturemegakit.html | CC0; 116 textured nature models; glTF available; source version includes Godot implementation. | Candidate |
-| Medieval settlement / architecture | Quaternius — Medieval Village MegaKit | https://quaternius.com/packs/medievalvillagemegakit.html | CC0; 300+ modular pieces; glTF available; grid-based construction; source version includes Godot implementation. | Candidate |
+| Main character bases | Quaternius — Universal Base Characters | https://quaternius.com/packs/universalbasecharacters.html | CC0; 6 rigged humanoid bases; glTF and FBX; compatible with the Universal Animation Library. | Technical rig test only — not final hero art |
+| Character clothing | Quaternius — Modular Character Outfits: Fantasy | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html | CC0; 12 modular outfits / 62 parts; glTF and FBX; humanoid rig retargeting. | Technical rig test only — not final hero art |
+| Character animation | Quaternius — Universal Animation Library | https://quaternius.com/packs/universalanimationlibrary.html | CC0; 120+ humanoid animations; includes glTF/GLB and Godot-tested exports. | Free Standard tier: technical animation test only; not approved for final |
+| Forest and natural regions | Quaternius — Stylized Nature MegaKit | https://quaternius.com/packs/stylizednaturemegakit.html | CC0; 116 textured nature models; glTF available; source version includes Godot implementation. | Greybox/background only; not approved for final foreground |
+| Medieval settlement / architecture | Quaternius — Medieval Village MegaKit | https://quaternius.com/packs/medievalvillagemegakit.html | CC0; 300+ modular pieces; glTF available; grid-based construction; source version includes Godot implementation. | Greybox/background only; not approved for final architecture |
 
 
 ## Additional high-quality environment sources
@@ -48,7 +48,7 @@ These are researched candidates, not yet imported assets. No third-party model o
 
 | Purpose | Asset pack | Source | License / compatibility notes | Status |
 |---|---|---|---|---|
-| Medieval/fantasy props and set dressing | Quaternius — Fantasy Props MegaKit | https://quaternius.com/packs/fantasypropsmegakit.html | Publisher lists CC0, 200+ low-poly props, shared texture sets, FBX/OBJ/glTF/Blend. The free Standard download is a subset; Source version adds engine scenes/collisions. Check the exact downloaded archive and its included license. | Candidate — not imported |
+| Medieval/fantasy props and set dressing | Quaternius — Fantasy Props MegaKit | https://quaternius.com/packs/fantasypropsmegakit.html | Publisher lists CC0, 200+ low-poly props, shared texture sets, FBX/OBJ/glTF/Blend. The free Standard download is a subset; Source version adds engine scenes/collisions. Check the exact downloaded archive and its included license. | Prototype/set-dressing only; not approved for final hero assets |
 | Dark fantasy 2D UI | Amompharetus — Classic Dark Fantasy RPG UI Kit | https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit | Publisher page describes 114 PNGs, 98 SVGs, Godot 4 theme/demo, CC0 art; bundled fonts use SIL OFL 1.1. Verify archive contents and font notices before shipping. This is a 2D UI kit, not 3D art. | Candidate — not imported |
 
 ## Scope and quality notes
@@ -78,14 +78,14 @@ The current list is a **starter shortlist, not a complete production asset libra
 
 | Purpose | Asset pack | Source | License / compatibility notes | Status |
 |---|---|---|---|---|
-| Particle textures / 2D VFX masks | Kenney — Particle Pack | https://kenney.nl/assets/particle-pack | Publisher lists 80 particle assets and CC0. This is a supplementary 2D texture source for particle materials/masks; it is **not** a complete 3D spell/VFX library. Check texture dimensions, style fit and Android cost. | Candidate — not downloaded/imported |
+| Particle textures / 2D VFX masks | Kenney — Particle Pack | https://kenney.nl/assets/particle-pack | Publisher lists 80 particle assets and CC0. This is a supplementary 2D texture source for particle materials/masks; it is **not** a complete 3D spell/VFX library. Check texture dimensions, style fit and Android cost. | Not approved for final VFX; optional technical prototype only |
 
 ### Audio
 
 | Purpose | Asset pack / source | Source | License / compatibility notes | Status |
 |---|---|---|---|---|
-| Menu and interface feedback | Kenney — Interface Sounds | https://kenney.nl/assets/interface-sounds | Publisher lists 100 audio assets and CC0. Keep the pack's license file and inspect the actual OGG/WAV contents before use. | Candidate — not downloaded/imported |
-| Short event cues | Kenney — Music Jingles | https://kenney.nl/assets/music-jingles | Publisher lists 85 short audio jingles and CC0. These are brief event cues, **not** a full looping soundtrack. | Candidate — not downloaded/imported |
+| Menu and interface feedback | Kenney — Interface Sounds | https://kenney.nl/assets/interface-sounds | Publisher lists 100 audio assets and CC0. Keep the pack's license file and inspect the actual OGG/WAV contents before use. | Optional UI sound test only; not approved until auditioned |
+| Short event cues | Kenney — Music Jingles | https://kenney.nl/assets/music-jingles | Publisher lists 85 short audio jingles and CC0. These are brief event cues, **not** a full looping soundtrack. | Temporary short cue only; not approved as soundtrack |
 | Background music discovery | OpenGameArt | https://opengameart.org/ | Discovery source only. Every individual track must be checked on its own source page; do not assume the site or a collection page gives every track the same license. Prefer clearly documented CC0 tracks for the simplest project attribution workflow. | Discovery reference — no track selected |
 
 ### Fonts and text
@@ -164,3 +164,18 @@ All items in this document are source candidates only. No third-party pack from 
 8. User sees and approves the representative sample before any bulk integration.
 
 Decision rule: If a candidate fails the visual test, reject it even if free and CC0. Leave the category open and research another genuinely free source or create an original lightweight solution. Never lower the quality bar to fill a checklist.
+
+
+## Final-art candidate status — authoritative cleanup (2026-12-08)
+
+This section overrides any older generic "Candidate" wording above. The user requires $0 assets **and** a premium, coherent cinematic dark-fantasy result. No third-party pack listed here has been imported. There was no low-quality imported content to delete; this is a source-list cleanup only.
+
+- Quaternius Universal Base Characters, Fantasy Outfits and Universal Animation Library (free Standard tier only): technical rig/retargeting tests, not approved final hero models, outfits or animation presentation.
+- Quaternius Stylized Nature, Medieval Village and Fantasy Props: greybox, layout, distant/background or carefully selected set-dressing only. Not approved as final foreground/world identity.
+- Kenney Particle Pack: not approved as final VFX. Kenney generic UI packs/borders are not approved as final UI identity. Kenney Interface Sounds and Music Jingles may be auditioned as temporary placeholders only; reject if they sound/look mismatched.
+- Cenji Low Poly Winter Nature Pack: excluded pending clear license and quality proof.
+- Poly Haven and ambientCG: supporting CC0 PBR/HDRI/material sources only, not complete character/world kits; optimize for Android.
+- Amompharetus Classic Dark Fantasy RPG UI Kit: primary UI candidate to inspect, not approved. AnnoMotion Dark Fantasy FREE UI/HUD Kit: secondary candidate, not approved. Do not combine them without a visual reason.
+- OpenGameArt and Google Fonts are discovery catalogues only; each individual item/license/glyph set must be verified.
+
+**Nothing is approved for production art until an actual representative sample is shown in Godot at phone resolution, passes style/quality/mobile/license checks, and the user explicitly approves it.** If no free candidate passes, leave the art gap open and create original lightweight assets; never lower the quality bar or use paid content.
