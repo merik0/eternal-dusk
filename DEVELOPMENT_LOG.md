@@ -286,3 +286,25 @@ Latest workflow run for the correction: `48100510819`, queued at the time of thi
 **Changes in this entry:** Documentation checkpoint updates only. No gameplay code, scenes, assets, or canon changed.
 
 **Single next task:** Add a focused automated integration test for the full Ash Pass progression and combat-return state transitions, including victory completion and defeat retry, then run CI. Do not expand world content or import assets before this first-slice loop is verified.
+
+## 2026-12-08 — Ash Pass combat integration test diagnostics
+
+**Inspected:** `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`; current campaign-world scene/script, player controller/scene, mobile controls, Waystone Keeper, Ancient Inscription, encounter trigger, combat victory/return code, GameSession reward persistence, and relevant existing regression tests.
+
+**Findings:**
+- Keeper and Inscription interaction buttons are created dynamically and both connect their `pressed` signal to their interaction handler. Their current interaction areas are separate in the world; both buttons use the same bottom-right screen placement.
+- Mobile controls use `MOUSE_FILTER_IGNORE` and the dedicated touch-routing regression has passed in the current workflow run.
+- The campaign scene contains an 80×80 ground plane/collider and decorative, non-colliding stones/lanterns. It contains no authored vertical boundary-wall node. The reported white vertical wall is therefore **not diagnosed** by this source inspection; do not add arbitrary walls or claim a fix.
+- Player starts at world Z=7; the Keeper is at Z=13 and the Inscription is at Z=-18. The player's forward movement vector is toward -Z. This is a possible navigation/readability concern to verify in gameplay, not a confirmed defect.
+- Combat victory handler updates the Ash Pass completion flag, grants a distinct Ash Pass reward source, skips canonical Oath-Eater fixed loot, and changes the next action label to return to Kül Geçidi.
+- Defeat retry reloads combat; the existing victory button path returns to campaign world. Full touch-driven battle and scene-transition behavior is not yet device-verified.
+
+**Changed:** `tests/ash_pass_battle_return_integration.gd` now has a 90-second watchdog, staged diagnostic output, and explicit failure reporting/restoration handling instead of assertions that could leave a hanging CI process without a clear stage. This is test instrumentation only; no gameplay code, story, assets, or game rules changed.
+
+**Commit:** `358eef658e8c33c6e1f09cc7019044c84aa69d5d`.
+
+**CI status at log time:** New run `48119134823` for this commit was queued/in progress during container initialization; the combat integration test had not run yet. The preceding run `48117514503` had stalled while executing that integration-test step. Earlier run `48117371199` passed the existing suite but did not include the new combat integration step. Do not mark the integration test as CI-verified until run `48119134823` completes successfully.
+
+**Environment limitation:** No local Godot executable is available in this workspace, so the Godot project cannot be run locally here. GitHub Actions is the available automated Godot execution path.
+
+**Next task:** Check run `48119134823`. If the new diagnostic test fails, inspect its stage/error and correct only the confirmed issue. Then investigate the white wall and first Keeper approach on the user's Android editor/device with a screenshot or reproducible location; do not guess at its cause. No APK/export or new real-device test was performed in this session.
