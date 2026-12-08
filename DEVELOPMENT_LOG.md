@@ -132,3 +132,15 @@ This is an append-only handover log. It records what an assistant actually inspe
 
 **Next task:** Confirm run `48072154891`. If successful, continue tracing checkpoint trigger semantics and first-slice battle return state; if it fails, fix only the actual reported failure.
 **Final CI verification:** Run `48072154891` completed successfully on workflow commit `c76e53bb2c7576c58677c71d12292935da003c39`. The new checkpoint quest-flag restoration test passed, along with the battle reward idempotency test, new-campaign progress-preservation test, resource import, main-menu run and prototype-screen smoke tests. Headless CI only; no Android device test or APK export.
+
+## 2026-12-08 — Campaign checkpoint validation and round-trip regression
+
+**Inspected:** Existing checkpoint API in `scripts/game_session.gd`, `scripts/campaign_checkpoint.gd`, campaign world restore/save functions, campaign scene checkpoint placement, combat victory/return path, and existing save regression tests.
+
+**Change:** Added `tests/campaign_checkpoint_roundtrip.gd`. It verifies that a valid checkpoint accepts the expected region/scene/position/quest data, quest flags are defensively copied, invalid checkpoint updates (empty ID or missing scene path) are rejected without overwriting the valid checkpoint, and checkpoint fields survive a fresh GameSession load. The test saves and restores the pre-existing test save bytes (or removes the temporary save when none existed).
+
+**CI:** Added this test to `.github/workflows/godot-check.yml`. Test commit `c8dd5b061e54eed28fa67162e2f8f2d14847f8ff`; workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. Run `48073951133` was in progress at last check. Do not mark it passed until completion.
+
+**No game code, story, art, assets, or gameplay rules changed.** No Android device test or APK export.
+
+**Next:** Confirm run `48073951133`; if it passes, proceed with focused first-slice transition/re-entry validation. If it fails, fix only the failing regression test or confirmed defect.
