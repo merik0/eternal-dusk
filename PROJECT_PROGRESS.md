@@ -192,3 +192,11 @@ Added `tests/campaign_checkpoint_roundtrip.gd` to verify valid checkpoint persis
 ## First-slice transition audit (2026-12-08)
 
 Inspected the current Ash Pass encounter trigger, Keeper/Inscription touch interactions, combat victory/reward/return and defeat/retry paths, checkpoint restore/save and latest CI. No new reproducible defect was confirmed; no gameplay code changed. Latest checked CI: run `48074566222`, commit `5ed1a52b816980ae7f13ef176ea748d1ffd01d83`, success. Headless CI only. Next: targeted phone-aspect-ratio layout/touch HUD audit, preserving the already approved orientation and touch controls.
+
+
+## Latest repository and CI recheck (2026-12-08)
+
+- Latest `main` commit inspected: `f84a71d58d4dfe628c65c14f770a85cae861ce90`.
+- Latest Actions run: `48077839494`, `success`. It passed resource import, main-menu run, reward idempotency, new-campaign validation, checkpoint quest-flag migration, checkpoint round-trip and prototype-screen smoke tests.
+- The combat HUD source audit confirms a potential short-viewport overflow risk: the current single vertical stack includes enemy status/intent, target selection, party status, turn text, action controls and battle log. This is a source-level risk only; no device screenshot/test confirms clipping.
+- No gameplay code or assets changed during this audit. No Android export, APK or full device test was performed. Keep the mobile HUD proposal unapproved until phone-aspect testing demonstrates the exact issue.
