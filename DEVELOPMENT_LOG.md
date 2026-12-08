@@ -258,3 +258,16 @@ Latest workflow run for the correction: `48100510819`, queued at the time of thi
 **CI status discovered during this session:** Latest Actions run `48100732342` on commit `d5c179cdd8b1910914897bfd238f6530e41a84ef` failed at the Waystone Keeper regression test. The exact log reports GDScript parse errors because identifier `session` is not declared at test lines 23, 24, 30 and 35. The mobile touch-routing regression, resource import and main-menu run passed; later steps were skipped. Do not claim the Keeper test/CI passed. This source-documentation task does not fix that failure.
 
 **Next task:** Continue the user's already-approved first-region work by inspecting `tests/waystone_keeper_quest_progression.gd` and its referenced scripts, fixing only the confirmed test-scope/parse issue, then rerun CI. Do not expand into asset imports or new region content until the regression test is verified and the first-slice flow is checked.
+
+
+## 2026-12-08 — Strict visual-quality asset cleanup
+
+**User request:** Check GitHub, remove any unsuitable candidates from the final shortlist, and ensure the project uses only high-quality free assets.
+
+**Files inspected:** ASSET_SOURCES.md, CHARACTER_ASSET_PLAN.md, ENVIRONMENT_ASSET_PLAN.md, UI_ASSET_PLAN.md, MASTER_PROJECT_RULES.md, NEXT_CHAT_HANDOFF.md and PROJECT_PROGRESS.md.
+
+**Finding:** No third-party candidate packs had been downloaded/imported into the game, so there were no imported assets to delete. The source documentation did, however, contain generic candidate statuses that could be mistaken for final approval. These statuses are now clarified: Quaternius low-poly/stylized packs are technical/greybox/background only unless a real in-engine sample passes; Kenney generic particle/UI packs are not approved for final visual identity; Cenji low-poly winter pack is excluded pending license/quality proof; Poly Haven/ambientCG are supporting PBR/HDRI sources; Amompharetus and AnnoMotion UI packs remain unapproved inspection candidates.
+
+**Rule:** $0 exact download + compatible license + Godot/Android compatibility + cinematic dark-fantasy visual quality are all mandatory. A candidate must be shown in Godot at phone resolution and explicitly approved before download/import. If no free asset passes, leave the gap open or create original lightweight assets. No paid assets and no lowering the quality bar.
+
+**Changes:** Documentation only. No game code, scenes, third-party assets or canon changed. No Android/device test was run. Recent documentation-triggered Actions runs are failing; inspect the latest failure separately. The Waystone Keeper regression test remains an outstanding technical blocker and is not fixed by this documentation cleanup.
