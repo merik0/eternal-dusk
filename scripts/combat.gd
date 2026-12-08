@@ -549,12 +549,20 @@ func _finish_battle(victory: bool) -> void:
 			if int(fixed_loot["soluk_akce"]) > 0 or int(fixed_loot["yanki_kristali"]) > 0:
 				_log("İLK ZAFER EK ÖDÜLÜ: %d Soluk Akçe • %d Yankı Kristali" % [fixed_loot["soluk_akce"], fixed_loot["yanki_kristali"]])
 		turn_label.text = "ZAFER — Ödüller kazanıldı."
+		if bool(GameSession.story_flags.get("ash_pass_first_encounter_started", false)):
+			GameSession.set_story_flag("ash_pass_first_encounter_complete")
+			next_button.text = "KÜL GEÇİDİNE DÖN"
 	else:
 		_log("Ekip yenildi. Yeniden deneyebilirsin.")
 		turn_label.text = "YENİLGİ — Ekibini yeniden dene."
 	_refresh_ui()
 
 func _on_retry_pressed() -> void:
+	if battle_finished and _first_living_enemy() == -1 and bool(GameSession.story_flags.get("ash_pass_first_encounter_started", false)):
+		GameSession.story_flags.erase("ash_pass_first_encounter_started")
+		GameSession.save_game()
+		get_tree().change_scene_to_file("res://scenes/campaign_world.tscn")
+		return
 	get_tree().reload_current_scene()
 
 func _log(message: String) -> void:
