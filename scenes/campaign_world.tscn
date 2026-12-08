@@ -30,7 +30,6 @@ size = Vector3(4, 2.5, 4)
 
 [sub_resource type="BoxMesh" id="Inscription_mesh"]
 size = Vector3(1.1, 2.2, 0.35)
-size = Vector3(3, 2, 3)
 
 [node name="CampaignWorld" type="Node3D"]
 script = ExtResource("3_world")
