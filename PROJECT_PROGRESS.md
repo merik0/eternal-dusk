@@ -1,0 +1,156 @@
+# Eternal Dusk — Master Progress & Remaining Work
+
+> Last reviewed: 2026-12-08  
+> Purpose: prevent duplicate work and design drift across chats.  
+> Authority: this tracker supplements, and never overrides, MASTER_PROJECT_RULES.md and canonical design documents.  
+> Status labels are strict: **DESIGNED** = written in design docs; **CODED PROTOTYPE** = implementation exists but is not production-complete; **INTEGRATED** = actual asset/code is present and verified; **CI-VERIFIED** = automated checks passed; **DEVICE-VERIFIED** = tested on a real Android phone. Never treat these as interchangeable.
+
+## 1. Project truth at a glance
+
+- The project is an early Godot 4 / Android-first 3D RPG prototype and pre-production repository.
+- It is **not** a complete playable RPG.
+- Existing foundation includes a basic main menu, 3D player/controller foundation, mobile-control foundation, party/skill-tree/equipment screens, local save-data foundation, turn-based combat prototype, and a small Ash Pass campaign-world slice.
+- The current campaign slice is a prototype area. It is not a seventh canonical region and does not replace Oathlands. Its exact story placement must be reconciled against MAIN_QUEST_SCRIPT.md before expanding it.
+- The Ash Pass encounter currently reuses the Oath-Eater combat prototype; it is not a bespoke Ash Pass boss.
+- Visual direction is approved, but final character/environment/UI art assets are not yet integrated.
+- No real Android device test or verified distributable APK is recorded.
+- The last documented successful automated check is run 48051579721 on code commit 302a51ab54bd772774b1b37c873182ad0ebc5225. It passed headless Godot resource import, main-menu run and prototype-screen smoke tests. This old checkpoint must be rechecked against the latest code before relying on it.
+
+## 2. What is already documented (DESIGNED, not necessarily implemented)
+
+- [x] Six original heroes and their identities/roles: Kael Veyr, Lyra Venn, Soren Ashfall, Eira Solenne, Dain Orvek, Nym Aurel — see CHARACTER_ROSTER.md.
+- [x] Exactly three active heroes chosen from the six — see MASTER_PROJECT_RULES.md and CHARACTER_ROSTER.md.
+- [x] The Last Hearth hub and six canonical regions — see WORLD_MAP_AND_REGIONS.md.
+- [x] Twelve main missions in fixed order — see MAIN_QUEST_SCRIPT.md.
+- [x] Main story/lore and opening cinematic — see MAIN_STORY_AND_LORE.md, STORYBOOK_NARRATIVE.md, OPENING_CINEMATIC.md.
+- [x] Six regional bosses and Duskbound Sovereign; two optional secret super-bosses — see ENEMIES_AND_BOSSES.md and SECRET_BOSS_DISCOVERY.md.
+- [x] Economy, three currencies, shared progression, skill and equipment rules — see ECONOMY_DESIGN.md and PROGRESSION_AND_EQUIPMENT.md.
+- [x] Regional dungeons, side-quest chains, NPCs and companion arcs — see DUNGEON_DESIGN.md and SIDE_QUESTS_AND_NPCS.md.
+- [x] Cinematic and companion scene plans — see CINEMATIC_PRODUCTION_PLAN.md.
+- [x] Visual target: original cinematic, atmospheric, semi-stylized dark fantasy with high-quality 3D presentation; first reference image and Expedition 33 are broad inspiration only. See MASTER_PROJECT_RULES.md.
+- [x] Candidate asset source lists and license notes — see ASSET_SOURCES.md, CHARACTER_ASSET_PLAN.md, ENVIRONMENT_ASSET_PLAN.md, UI_ASSET_PLAN.md.
+
+**Important:** A design document being complete does not mean the feature is coded or playable.
+
+## 3. What exists in code (CODED PROTOTYPE; verify before extending)
+
+According to the current README and handoff, the repository contains:
+
+- [x] Godot project configuration and startup scene.
+- [x] Basic main menu and settings/navigation foundation.
+- [x] Basic 3D player/controller foundation.
+- [x] Mobile touch-control foundation.
+- [x] Six-hero skill-tree screen prototype (three branches per hero).
+- [x] Starter equipment/inventory UI with four ordinary gear slots; relics remain a separate canonical system.
+- [x] Local JSON save/load foundation for party, shared progression, skill nodes, currencies, inventory, equipped gear and upgrade ranks.
+- [x] Turn-based combat prototype with six hero kits and three active party slots.
+- [x] Combat prototype additions documented in README: hero elements/weaknesses, break/stagger, ultimate charge/abilities, enemy roles, interruptible charging area spell, ally shields, target selection, two-phase Oath-Eater encounter, victory/defeat summary and prototype rewards.
+- [x] Shared roster XP/level foundation up to the designed cap, Skill Points and skill-tree stat/ability bonuses.
+- [x] First campaign-world slice: Ash Pass environment dressing, checkpoint, saved scene/position/quest flags, Continue route requiring valid saved scene, selected party entry, touch interactions with Waystone Keeper and Ancient Inscription, objective/journal, gated encounter, victory route/return.
+- [x] Prototype reward summary using existing reward-claim functions.
+
+These are not declared production complete. The README explicitly says there is not yet a complete quest loop, robust world-state restoration, finished art, or verified mobile gameplay. Review actual scenes/scripts before assuming every listed path works.
+
+## 4. Asset sourcing and integration status
+
+**Current source status: RESEARCHED CANDIDATES — NOT DOWNLOADED/IMPORTED.**
+
+Candidate sources recorded in ASSET_SOURCES.md and related plans include:
+- Quaternius Universal Base Characters.
+- Quaternius Modular Character Outfits: Fantasy.
+- Quaternius Universal Animation Library.
+- Quaternius Stylized Nature MegaKit.
+- Quaternius Medieval Village MegaKit.
+- Quaternius Fantasy Props MegaKit.
+- Poly Haven (selected environment models/HDRIs/textures).
+- ambientCG (PBR materials/textures).
+- loafbrr Castle Wall Kit.
+- loafbrr Mines and Cave Modular Set.
+- Kenney Modular Cave Kit.
+- Cenji Low Poly Winter Nature Pack — license still needs inspection; do not integrate until verified.
+- Amompharetus Classic Dark Fantasy RPG UI Kit.
+- Supplementary UI candidates: Cursed Essentials icons, Kenney Fantasy UI Borders, Fantasy RPG UI Kit free sample, AnnoMotion Dark Fantasy FREE UI & HUD Kit.
+
+Rules:
+- A URL in the source list does not mean the asset was downloaded.
+- Do not say any pack is integrated until its actual files exist in the repository, its included license is saved, and Godot import/compatibility is checked.
+- Quaternius packs are stylized/low-poly candidates and may not meet the approved final visual target without selection, material work, rigging/animation checks and art direction.
+- Poly Haven/ambientCG are support sources, not a complete character/animation/world solution.
+- Do not purchase or use paid assets without asking the user first.
+- Never bulk-import a pack before a small representative sample passes format, skeleton, material, scale, collision and Android performance checks.
+
+## 5. Not done / not verified yet
+
+### Critical first playable slice
+- [ ] Re-inspect and run the latest Godot project; the last known CI result is old.
+- [ ] Verify party selection → Ash Pass entry → checkpoint → journal/objective → inscription → Keeper interaction → encounter → victory → return as one continuous flow.
+- [ ] Fix any confirmed broken scene paths, state transitions, save/load or retry behavior.
+- [ ] Verify robust world-state restoration after app close/relaunch and after battle.
+- [ ] Complete the first canonical Oathlands slice according to MAIN_QUEST_SCRIPT.md; do not expand Ash Pass as a new canonical region.
+- [ ] Ensure defeat/retry and victory rewards cannot duplicate one-time claims.
+- [ ] Verify all visible buttons have real actions and all interactions are touch-accessible.
+
+### Characters, animation and visuals
+- [ ] Obtain the selected candidate packs and preserve their license files.
+- [ ] Import one representative humanoid sample; verify rig, skeleton, materials, scale and animation playback.
+- [ ] Establish the reusable character scene/pipeline.
+- [ ] Create/import the six distinct canonical heroes and verify each in exploration and combat cameras.
+- [ ] Replace placeholder player/party visuals only after the sample pipeline is proven.
+- [ ] Select/import appropriate enemy and boss models; Oath-Eater first.
+- [ ] Import and validate walk/run/idle/attack/hit/guard/skill/ultimate animations as appropriate.
+- [ ] Build first-region environment blockout with selected assets, lighting, fog and landmarks.
+- [ ] Add combat VFX and readable telegraphs without harming Android performance.
+- [ ] Integrate the chosen UI pack only after license and Godot compatibility checks; wire every control to real functions.
+- [ ] Add audio/music/SFX from licensed sources and verify mobile memory/volume behavior.
+
+### Android readiness
+- [ ] Confirm Android export templates and export preset.
+- [ ] Configure Android SDK/JDK requirements in a supported workflow.
+- [ ] Produce a signed/debug APK as appropriate; record exact artifact.
+- [ ] Install and launch on the user's actual Android phone.
+- [ ] Test touch input, UI scaling, safe areas, orientation as already decided by project (do not invent orientation), frame rate, memory, loading, save/resume, audio and thermal behavior.
+- [ ] Fix phone-specific issues and repeat tests.
+- [ ] Only then mark DEVICE-VERIFIED.
+
+### Larger game (after first slice is stable)
+- [ ] Implement the full canonical Oathlands missions and boss progression.
+- [ ] Build remaining regions, routes, dungeons, side quests and NPCs in the documented order.
+- [ ] Implement recruitment and companion arcs for all six heroes.
+- [ ] Complete progression/equipment/economy/relic/crafting systems as specified.
+- [ ] Implement all six regional bosses, final boss and two secret super-bosses.
+- [ ] Implement story cinematics and ending.
+- [ ] Full balance, accessibility, localization, save migration, performance and regression testing.
+
+## 6. Strict next-task order (avoid duplicate work)
+
+The next assistant must NOT restart the menu, rewrite the combat prototype, re-create the quest journal, or re-add the mobile controls unless a concrete bug is first demonstrated.
+
+Proceed in this order:
+1. Read MASTER_PROJECT_RULES.md, README.md, this file, NEXT_CHAT_HANDOFF.md, then the relevant canonical docs.
+2. Inspect current repository tree and latest commit; fetch actual scenes/scripts referenced below.
+3. Re-run current CI on the latest code commit and inspect failures. Do not cite an old run as current.
+4. Trace the existing first-slice flow across the current party-selection, game-session/save, campaign-world/checkpoint, journal/objective, mobile-controls, combat and main-menu scripts/scenes.
+5. Produce a verified bug list with file/function references. Do not edit until a real defect is identified.
+6. Fix the highest-priority confirmed defect with a small change; add/adjust a regression check where practical.
+7. Re-run CI; record exact commit and run result here and in README.
+8. Only after the slice is stable, proceed to Android export setup and an actual phone test.
+
+## 7. Definition of done for the first phone test
+
+The first test build is ready only when all are true:
+- [ ] A reproducible Godot project state exists at a named commit.
+- [ ] Latest CI passes on that commit.
+- [ ] Android export succeeds and produces an actual APK artifact.
+- [ ] APK installs and opens on the target phone.
+- [ ] The player can complete the first slice using touch controls only.
+- [ ] Party selection, combat victory/defeat, rewards and save/resume work without blocking defects.
+- [ ] No new canonical content has been invented to fill gaps.
+- [ ] Known limitations are documented and shown to the user.
+
+## 8. How to update this tracker
+
+- Update checkboxes only after inspecting actual files or test results.
+- Record commit SHA and workflow run ID for CI.
+- Record APK artifact path/release URL and device model/Android version only after confirmed.
+- Keep planned/design tasks unchecked until implemented.
+- Never mark “done” based solely on an assistant saying it was done in chat.
