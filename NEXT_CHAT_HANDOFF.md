@@ -121,3 +121,11 @@ The loader now merges missing quest flags from a validated campaign checkpoint i
 
 Added `tests/campaign_checkpoint_roundtrip.gd` to verify valid checkpoint persistence, defensive copying of quest flags, rejection of invalid checkpoint updates without overwriting the current checkpoint, and save/load round-trip. Added to `.github/workflows/godot-check.yml`. Test commit `c8dd5b061e54eed28fa67162e2f8f2d14847f8ff`; workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. CI run `48073951133` was in progress at last check; do not treat as passed until complete. No game code/assets/device build changed.
 **Checkpoint round-trip CI verified:** Run `48073951133` completed successfully on workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. The new test for checkpoint save/load, defensive copying and invalid-update protection passed, along with all existing regression and smoke tests. This is headless CI only; no Android phone test or APK export.
+
+## Latest continuation checkpoint (2026-12-08)
+
+- Latest checked CI: run `48074566222`, commit `5ed1a52b816980ae7f13ef176ea748d1ffd01d83`, completed successfully. Headless CI only.
+- Source audit traced Ash Pass encounter start/resume, combat victory/reward/completion/return, defeat/retry, and checkpoint save/restore. No additional reproducible defect confirmed; no gameplay code changed in this audit.
+- Existing interaction is touch-based (on-screen KONUŞ / İNCELE buttons); do not add keyboard-only controls.
+- Known limitation remains: Ash Pass encounter reuses Oath-Eater combat prototype; placeholder visuals remain; Android export and real-device validation are not complete.
+- Next safe task: audit mobile HUD/combat layout at phone aspect ratios without inventing or changing orientation; fix only demonstrated clipping/overlap/touch-target defects.
