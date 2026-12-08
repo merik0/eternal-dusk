@@ -114,3 +114,5 @@ Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every 
 ## Latest save/load hardening (2026-12-08)
 
 The loader now merges missing quest flags from a validated campaign checkpoint into `story_flags`, without overriding explicit top-level values (including `false`). Regression test: `tests/checkpoint_quest_flag_migration.gd`; CI run `48072154891` includes it and was still in progress at last check. See `DEVELOPMENT_LOG.md` and `PROJECT_PROGRESS.md` for commits and verification status. This is not an Android device test.
+
+**Checkpoint quest-flag migration verified:** GitHub Actions run `48072154891` completed successfully on workflow commit `c76e53bb2c7576c58677c71d12292935da003c39`. The legacy checkpoint-flag restoration regression and all existing automated tests passed. This is headless CI only, not a phone test or APK export.
