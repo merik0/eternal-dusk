@@ -242,6 +242,7 @@ At the beginning of every new chat:
 
 - README.md — current project status, platform, implementation and remaining work.
 - NEXT_CHAT_HANDOFF.md — concise current checkpoint, last verified CI result, prototype flow and required continuation workflow for new chats.
+- PROJECT_PROGRESS.md — authoritative progress tracker separating designed, coded prototype, integrated assets, CI-verified, device-verified, remaining work, and strict next-task order. Update only from verified repository/test evidence.
 - CHARACTER_ROSTER.md — six heroes, identity, design and party rules.
 - WORLD_MAP_AND_REGIONS.md — world structure, hub, six regions and routes.
 - MAIN_STORY_AND_LORE.md — connected lore and main-story foundation.
