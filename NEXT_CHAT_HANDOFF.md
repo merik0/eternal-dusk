@@ -162,3 +162,20 @@ The user explicitly requires:
 8. Never claim APK/device testing, asset integration or completed gameplay without evidence.
 
 **First action in the next chat:** re-fetch the current versions of these continuity files and check latest commit/Actions; do not rely on this checkpoint if newer commits exist.
+
+
+## Latest session checkpoint — 2026-12-08 — Waystone Keeper touch fix
+
+**Latest code/test/workflow commits:** 15421c9903cf761fe45d4500961bcac28efdc6cd, 7c44e667ba6994b03f8bee3d4ceb06e3682ce52f, 7df36e1b820e6e6a1591fb64aa54726f6a223927 (workflow commit is current last write at checkpoint time).
+
+**User's real-device finding:** KONUŞ appears near the Waystone Keeper, but tapping it did not open dialogue. The user explicitly approved investigating/fixing this interaction.
+
+**Root cause confirmed in source:** scenes/mobile_controls.tscn sets the full-screen MobileControls Control's mouse filter to IGNORE, but scripts/mobile_controls.gd::_ready() overwrote it to STOP. This full-screen Control could consume GUI touches intended for the KONUŞ / İNCELE buttons. This is consistent with the device report; post-fix Android verification is still pending.
+
+**Changes:** scripts/mobile_controls.gd now sets IGNORE; tests/mobile_controls_touch_routing.gd verifies IGNORE plus the joystick API and initial neutral state; .github/workflows/godot-check.yml runs the new test.
+
+**CI:** Not yet checked for workflow commit 7df36e1b820e6e6a1591fb64aa54726f6a223927. Do not claim the new test passed until the run is inspected.
+
+**Not done:** No Android retest, APK export, asset integration, story redesign, or other gameplay change.
+
+**Next action:** Check the Actions run for the workflow commit. If successful, ask the user to download the updated repository ZIP and repeat the KONUŞ tap test on the phone. Then verify the dialogue panel, KAPAT, and the existing inscription quest sequence. If CI fails, address only the actual failure.
