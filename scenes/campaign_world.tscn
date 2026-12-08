@@ -24,6 +24,7 @@ roughness = 0.95
 size = Vector3(80, 0.3, 80)
 
 [sub_resource type="BoxShape3D" id="Checkpoint_shape"]
+size = Vector3(3, 2, 3)
 
 [sub_resource type="BoxShape3D" id="Inscription_shape"]
 size = Vector3(4, 2.5, 4)
