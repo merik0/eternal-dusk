@@ -27,6 +27,10 @@
 
 The user chose reference image 1 and requested an **Expedition 33-like** visual feel. This means high-level inspiration only: cinematic atmospheric semi-stylized 3D dark fantasy, expressive original characters, detailed materials, dramatic lighting, environmental depth and polished readable combat presentation. Do not copy Expedition 33's characters, creatures, costumes, environments, story, dialogue, UI, assets, animations or distinctive designs. Preserve Eternal Dusk's original world and art plans. This is an approved visual target, not an implemented asset or finished graphics claim. Optimize for Android and mobile readability.
 
+## Mandatory progress tracking
+
+Before changing code or assets, read [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md). It is the current task ledger: what is designed, what code prototypes exist, what assets are only candidates, what remains, and the strict next-task order. Do not repeat completed prototype work unless the tracker or a reproduced test shows a defect. Update the tracker only after verifying actual repository changes and tests.
+
 ## Current implementation checkpoint
 
 The README is the status source of truth. At the last verified repository inspection:
