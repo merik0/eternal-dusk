@@ -188,3 +188,20 @@ The user explicitly requires:
 **Verified scope:** KONUŞ button activation and dialogue opening. Do not overstate this as full quest completion or full region validation; those remain untested.
 
 **Next test sequence:** (1) close the dialogue and reopen it; (2) verify dialogue text/progression; (3) use the İNCELE interaction on the white inscription; (4) return to the Keeper and verify the quest objective/turn-in updates; (5) check save/reload persistence. Preserve the current working touch-input fix and avoid unrelated redesign while testing.
+
+
+## 2026-12-08 — Waystone Keeper quest progression regression coverage
+
+**User approval:** User approved continuing the Ash Pass / Kül Geçidi first-slice completion work, prioritizing region quest progression before further combat or visual expansion.
+
+**Live repository audit:** Rechecked master rules, README, handoff, progress tracker, region/side-quest design references, development log, campaign world, Waystone Keeper, Ancient Inscription, encounter gate, GameSession, campaign scene and CI workflow. Existing implementation shows the Keeper turn-in is intended to set `ash_pass_waystone_task_complete` when the player returns after `ash_pass_ancient_inscription_found`; this flag gates the dark-area encounter. The user reported the journal's final 'show inscription' step remained incomplete before entering the dark area. Their later report that combat automatically opened after walking into the dark area is consistent with the task-complete flag being true, but the journal/screenshot state should still be verified on-device; do not claim the whole region is complete.
+
+**Change:** Added `tests/waystone_keeper_quest_progression.gd` to exercise the Keeper's first conversation, inscription-found turn-in, completion dialogue and repeat interaction. Added this regression test to `.github/workflows/godot-check.yml`.
+
+**Commits:** test `efc87425e8e3880270d584faaf704576c6367bb9`; CI workflow `4114a76a9f9f5f4cdb9d08311ce9ef674f664bca`.
+
+**CI status at checkpoint:** Test commit run `48100039180` was in progress; workflow commit run `48100064497` was queued. Do not report the new test as passed until the workflow run completes successfully. Previous checked run `48094992406` passed on commit `958a503a8b96ee065c9670feebf8796df1448beb`.
+
+**Not done:** No new quests/story/NPCs or assets added; no gameplay logic changed; no Android build or phone retest performed; no claim of full Ash Pass completion. Existing Ash Pass encounter still uses the Oath-Eater combat prototype and placeholder environment/UI art remains.
+
+**Next:** Check run `48100064497`. If successful, give the user a short phone test path: open updated project, verify journal shows all three first quest steps checked, enter dark area, finish encounter, and check victory return/checkpoint. If it fails, inspect the failing step and fix only the confirmed issue. Continue adding region content only after the quest/encounter loop is verified; follow canonical design documents and do not invent canon.
