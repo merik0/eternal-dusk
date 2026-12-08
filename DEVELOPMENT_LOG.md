@@ -144,3 +144,4 @@ This is an append-only handover log. It records what an assistant actually inspe
 **No game code, story, art, assets, or gameplay rules changed.** No Android device test or APK export.
 
 **Next:** Confirm run `48073951133`; if it passes, proceed with focused first-slice transition/re-entry validation. If it fails, fix only the failing regression test or confirmed defect.
+**Final CI verification:** Run `48073951133` completed successfully on workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. The new checkpoint round-trip test passed (valid data persistence, defensive copy, invalid-update rejection without overwriting existing data), together with reward idempotency, new-campaign validation, quest-flag migration, resource import, main-menu run and prototype scene smoke tests. Headless CI only; no Android device test or APK export.
