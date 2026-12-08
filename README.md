@@ -42,6 +42,10 @@ These are fixed project decisions and must be preserved across future chats and 
 - When continuing work in a new chat, read this README and the relevant design/source documents before changing project decisions.
 - A source listed as a candidate is not an integrated asset. Only mark it integrated after its files and license are present in the repository and verified.
 
+## Approved visual direction (2026-12-08)
+
+The user approved reference image 1 and asked for an Expedition 33-like visual feel. This is a high-level mood/presentation reference only: cinematic atmospheric semi-stylized 3D dark fantasy, expressive original characters, detailed materials, dramatic lighting, environmental depth and readable polished combat presentation. Do not copy Expedition 33 characters, creatures, costumes, settings, story, dialogue, UI, assets, animations or distinctive designs. Preserve Eternal Dusk's original art direction and optimize for Android. This is a design target only; it does not mean finished art/assets are already implemented.
+
 ## Implemented project foundation
 
 These files exist in the repository as starter implementation:
