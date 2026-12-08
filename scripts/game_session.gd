@@ -339,9 +339,10 @@ func claim_battle_completion_rewards(source_id: String, xp_amount: int, akce_amo
 	var claim_id := "battle:" + source_id
 	if source_id.strip_edges().is_empty() or claimed_reward_sources.has(claim_id):
 		return {"xp_each":0,"embers":0,"dusk_shards":0,"level_ups":[],"shared_level":int(shared_progress["level"]),"skill_points":int(shared_progress["skill_points"])}
-	var rewards := award_battle_rewards(xp_amount, akce_amount, crystal_amount)
+	# Record the claim before award_battle_rewards() saves. The reward and
+	# its one-time claim marker are therefore persisted together in one save.
 	claimed_reward_sources.append(claim_id)
-	save_game()
+	var rewards := award_battle_rewards(xp_amount, akce_amount, crystal_amount)
 	return rewards
 
 func claim_fixed_battle_loot(source_id: String) -> Dictionary:
