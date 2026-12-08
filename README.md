@@ -119,3 +119,7 @@ Starting a new campaign now validates exactly three unique unlocked heroes befor
 Loading a valid campaign checkpoint now restores quest flags that are missing from the top-level story dictionary, while preserving explicit top-level values (including `false`). Added `tests/checkpoint_quest_flag_migration.gd` and wired it into CI. Commits: code `8683e1a90458bc3f6ddbaa0366f93ab8fec3a4f9`; test `b640dccc563ccd38b157eef54cced1b969ecbf2b`; workflow `c76e53bb2c7576c58677c71d12292935da003c39`. CI run `48072154891` was in progress at last check; the new regression is not yet marked passed. No device test or APK export.
 
 **Checkpoint quest-flag migration verified:** GitHub Actions run `48072154891` completed successfully on workflow commit `c76e53bb2c7576c58677c71d12292935da003c39`. The legacy checkpoint-flag restoration regression and all existing automated tests passed. This is headless CI only, not a phone test or APK export.
+
+## Campaign checkpoint round-trip test (2026-12-08)
+
+Added `tests/campaign_checkpoint_roundtrip.gd` to verify valid checkpoint persistence, defensive copying of quest flags, rejection of invalid checkpoint updates without overwriting the current checkpoint, and save/load round-trip. Added to `.github/workflows/godot-check.yml`. Test commit `c8dd5b061e54eed28fa67162e2f8f2d14847f8ff`; workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. CI run `48073951133` was in progress at last check; do not treat as passed until complete. No game code/assets/device build changed.
