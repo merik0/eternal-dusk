@@ -29,6 +29,9 @@ jobs:
       - name: Test one-time battle reward claims
         run: godot --headless --path . --script res://tests/reward_claim_idempotency.gd
 
+      - name: Test Ash Pass battle reward isolation
+        run: godot --headless --path . --script res://tests/ash_pass_battle_reward_isolation.gd
+
       - name: Test new campaign validation preserves existing progress
         run: godot --headless --path . --script res://tests/new_campaign_validation.gd
 
