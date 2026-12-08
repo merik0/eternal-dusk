@@ -41,3 +41,10 @@ Create a short device checklist covering startup, party selection, touch movemen
 ## Decision rule
 
 The assistant may identify risks and recommend next steps, but must label every new idea **PROPOSED — NOT APPROVED**. Do not implement or add it to canonical game design until the user explicitly approves it.
+
+## Proposal P-004 — Interface readability and accessibility pass
+
+**Status:** PROPOSED — NOT APPROVED  
+**Priority:** Medium; perform after the first-slice mobile layout is verified.
+
+Review text contrast, font scaling, safe-area spacing, touch-target spacing and clarity of combat intent/selection feedback across phone sizes. Preserve the current controls and gameplay meaning. Do not reduce or hide information simply to make the screen fit; validate every change on an actual Android phone.
