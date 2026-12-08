@@ -200,3 +200,25 @@ Inspected the current Ash Pass encounter trigger, Keeper/Inscription touch inter
 - Latest Actions run: `48077839494`, `success`. It passed resource import, main-menu run, reward idempotency, new-campaign validation, checkpoint quest-flag migration, checkpoint round-trip and prototype-screen smoke tests.
 - The combat HUD source audit confirms a potential short-viewport overflow risk: the current single vertical stack includes enemy status/intent, target selection, party status, turn text, action controls and battle log. This is a source-level risk only; no device screenshot/test confirms clipping.
 - No gameplay code or assets changed during this audit. No Android export, APK or full device test was performed. Keep the mobile HUD proposal unapproved until phone-aspect testing demonstrates the exact issue.
+
+
+## Mandatory continuation checkpoint — 2026-12-08
+
+### Last verified state before this documentation update
+- Repository commit: `f2ef25931354014179b61aab10b85c6311da596c`.
+- Latest checked GitHub Actions run: `48079759022`, conclusion `success`, on the same commit.
+- This is headless CI. It does not prove Android export, APK installation, or complete phone gameplay.
+
+### Last completed task
+A source-level combat HUD audit inspected `scripts/combat.gd` and `scenes/combat.tscn`. The current combat screen builds its information and controls in one vertical `VBoxContainer`. Short phone viewports may cause overflow, but clipping has not been demonstrated on a real device. No gameplay/UI code or assets were changed.
+
+### Current outstanding work
+- [ ] Run the combat scene in Godot Android Editor and inspect the actual phone layout.
+- [ ] If a specific clipping, overlap, readability or touch-target defect is confirmed, describe the minimal fix and obtain user approval before editing.
+- [ ] Integrate original/licensed visual assets in controlled, approved batches.
+- [ ] Complete Android export and produce a real APK.
+- [ ] Install and test the APK on the user's phone.
+- [ ] Validate the first playable slice end-to-end with touch controls, combat, rewards and save/resume.
+
+### Permanent work-session rule
+Before each session, check the live GitHub repository, current commit, latest Actions run, this tracker, `README.md`, `MASTER_PROJECT_RULES.md`, `NEXT_CHAT_HANDOFF.md` and `DEVELOPMENT_LOG.md`. Ask for permission before repository/game changes. At the end of every approved session, record inspected/changed files, exact work, commit(s), test results, untested areas, remaining work and the exact next task in `DEVELOPMENT_LOG.md`; refresh this tracker and handoff, and update README when the verified project checkpoint changes. Verify all writes by fetching the files again. Never report unverified work as complete.
