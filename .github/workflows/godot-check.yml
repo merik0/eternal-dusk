@@ -29,6 +29,9 @@ jobs:
       - name: Test checkpoint quest flag restoration
         run: godot --headless --path . --script res://tests/checkpoint_quest_flag_migration.gd
 
+      - name: Test campaign checkpoint validation and save roundtrip
+        run: godot --headless --path . --script res://tests/campaign_checkpoint_roundtrip.gd
+
       - name: Smoke-test prototype screens
         shell: bash
         run: |
