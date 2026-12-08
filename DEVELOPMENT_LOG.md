@@ -163,3 +163,20 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Current CI recheck:** Latest workflow run at inspection was `48074566222`, commit `5ed1a52b816980ae7f13ef176ea748d1ffd01d83`, completed successfully. This is headless CI only and does not validate the Android device flow.
 
 **Next safe task:** Continue a targeted mobile usability/layout audit of the existing touch HUD and combat screen at phone aspect ratios, without changing the project's established orientation or controls. Only implement changes after a concrete overflow/interaction defect is demonstrated.
+
+
+## 2026-12-08 — User-mandated GitHub continuity and approval workflow
+
+**User instruction:** At the start of every continuation, check the live GitHub repository first. Before changing project files or code, explain the proposed scope and ask the user for permission. At the end of every work session, save a complete, truthful checkpoint in GitHub so a new chat can continue without repeating work.
+
+**Inspected:** `MASTER_PROJECT_RULES.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`, `DEVELOPMENT_LOG.md`, `README.md`, latest Actions runs, `scripts/combat.gd`, and `scenes/combat.tscn`.
+
+**Last verified checkpoint before this documentation update:** commit `f2ef25931354014179b61aab10b85c6311da596c`; Actions run `48079759022` completed successfully on that commit. Headless CI only.
+
+**Work recorded:** This documentation update adds a mandatory workflow to check live GitHub state before each session, obtain explicit user approval before changes, maintain per-session logs, update progress/README/handoff as appropriate, verify writes by re-fetching, and record exact commits/checks/limitations/remaining work/next task. Documentation-only; no gameplay code, scenes, assets or design were changed.
+
+**Current technical point:** Combat HUD uses a vertical `VBoxContainer` containing enemy information/intent, target selection, party status, turn/result text, action buttons and battle log. Short phone viewport overflow is a source-level risk, not a confirmed device bug. Next step is actual phone-aspect inspection in Godot Android Editor. Only propose a minimal correction if a concrete issue is shown, then wait for user approval.
+
+**Not done / not verified:** No Android export, APK, installation, full phone gameplay test, combat-screen phone screenshot, or new visual asset integration was performed in this session.
+
+**Next task:** Verify this documentation update by re-fetching the changed files and checking the resulting commit/Actions run. Then, in a later approved development session, guide the user through opening the existing combat scene in Godot Android Editor and capturing its phone layout.
