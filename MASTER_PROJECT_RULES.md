@@ -229,6 +229,7 @@ At the beginning of every new chat:
 ## 15. Canonical document index
 
 - README.md — current project status, platform, implementation and remaining work.
+- NEXT_CHAT_HANDOFF.md — concise current checkpoint, last verified CI result, prototype flow and required continuation workflow for new chats.
 - CHARACTER_ROSTER.md — six heroes, identity, design and party rules.
 - WORLD_MAP_AND_REGIONS.md — world structure, hub, six regions and routes.
 - MAIN_STORY_AND_LORE.md — connected lore and main-story foundation.
