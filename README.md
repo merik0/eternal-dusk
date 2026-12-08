@@ -128,3 +128,8 @@ Added `tests/campaign_checkpoint_roundtrip.gd` to verify valid checkpoint persis
 ## Latest verified CI and first-slice audit (2026-12-08)
 
 Latest checked GitHub Actions run: `48074566222` on commit `5ed1a52b816980ae7f13ef176ea748d1ffd01d83` — completed successfully. A source-level audit traced the current Ash Pass encounter start, combat resume, victory/reward completion, return-to-region, defeat/retry and checkpoint save/restore paths. No additional reproducible defect was confirmed, so no gameplay code was changed in that audit. CI is headless only; no Android export or real-phone gameplay test is claimed. See `DEVELOPMENT_LOG.md` and `NEXT_CHAT_HANDOFF.md` for details.
+
+
+## User-requested improvement proposals (2026-12-08)
+
+Non-approved suggestions are tracked in [IMPROVEMENT_PROPOSALS.md](IMPROVEMENT_PROPOSALS.md). The current combat HUD source audit found a potential short-phone-viewport layout risk: its information, party status, action buttons and battle log are arranged in one vertical stack. This is not yet a confirmed device bug. No gameplay code or assets changed; the next step is phone-aspect testing before any HUD redesign.
