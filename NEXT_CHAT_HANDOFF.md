@@ -227,3 +227,12 @@ The user explicitly asked that asset-source decisions and links be saved in GitH
 - Never claim a candidate is downloaded, integrated or tested until repository evidence supports that status.
 
 **Latest CI warning to preserve:** Actions run `48100732342` on commit `d5c179cdd8b1910914897bfd238f6530e41a84ef` failed in `Test Waystone Keeper inscription quest progression`. The log reports a GDScript parse error: identifier `session` is not declared at lines 23, 24, 30 and 35 of `tests/waystone_keeper_quest_progression.gd`. Mobile touch-routing test, resource import and main-menu run passed; later workflow steps were skipped. This regression test is **not passing** and needs a focused source inspection/fix before relying on it. Do not make asset work the next task ahead of the approved first-slice regression check.
+
+
+## User's zero-budget requirement (2026-12-08)
+The user clarified that all asset recommendations must be **free and good quality**; project asset budget is $0. Read the "Zero-budget quality policy" section in `ASSET_SOURCES.md` and the mandatory rule in `MASTER_PROJECT_RULES.md` before further asset research.
+- Kenney Particle Pack, Interface Sounds, Music Jingles, Impact Sounds and UI Pack are free CC0 candidates on their official pages; each has a limited role. Jingles are not a full soundtrack; particle textures are not a complete 3D VFX system.
+- Quaternius Universal Animation Library: test only the free Standard archive. Paid Pro/Source archives are prohibited; do not imply all 120+ animations are free.
+- Google Fonts is a catalogue: verify each chosen font's exact license and Turkish glyph coverage. OpenGameArt is discovery only; verify each individual track is $0 and licensed for intended game use.
+- Never propose paid upgrades, Patreon-only content, subscriptions or paid plugins. If no quality free candidate fits, document the gap or consider an original lightweight implementation.
+- Do not download/import until the user explicitly approves.
