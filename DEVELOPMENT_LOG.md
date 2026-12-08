@@ -71,3 +71,22 @@ This is an append-only handover log. It records what an assistant actually inspe
 
 **Remaining:** Run/check CI for this code commit; later test Continue with a real saved checkpoint and verify the complete first-region touch flow, combat return, save/resume and mobile joystick on the user's phone. Final art and assets remain unintegrated.
 **CI result:** GitHub Actions run `48061290425` completed successfully on code commit `5275f46c2c0d89b73e4a944b718ad111a7574bdf`. Resource import, main-menu run and all prototype-screen smoke tests passed. This is automated headless CI, not a real-device retest of the changed label or full gameplay.
+
+## 2026-12-08 — One-time battle reward persistence hardening
+
+**Inspected:** `scripts/game_session.gd` reward claim and save/load functions, `scripts/combat.gd` victory reward flow, `.github/workflows/godot-check.yml`, and the existing progress tracker.
+
+**Confirmed defect:** `claim_battle_completion_rewards()` previously called `award_battle_rewards()` (which saved reward amounts) and only afterwards appended/saved the one-time claim marker. An interruption between those saves could persist the reward without its claim marker and allow a duplicate reward on a later attempt.
+
+**Changed:**
+- `scripts/game_session.gd`: append the claim marker before calling the existing reward function, whose save now persists both the reward and marker together. The existing reward API, amounts, and progression rules remain unchanged.
+- `tests/reward_claim_idempotency.gd`: added a headless regression test covering first claim, immediate duplicate, and duplicate after loading a fresh session from the saved file. The test restores the user's pre-test save bytes (or removes the test save if none existed).
+- `.github/workflows/godot-check.yml`: added the regression test to the existing CI workflow.
+
+**Commits:** code fix `487d36aae7c65ae50857a0faa61ea461f5396ad2`; regression test `ba4e035b82e83c839a94af27212459168b365bcf`; CI workflow `9967b16a899377b7f3144add73995bd04a00baa6`.
+
+**Verification status:** GitHub Actions run `48062275478` for workflow commit `9967b16a899377b7f3144add73995bd04a00baa6` was observed as `in_progress` at the time of this entry. Do not mark the new regression test as passed until that run completes successfully. Previous workflow run `48061601902` passed the pre-existing import/menu/prototype smoke tests on the immediately prior progress-doc commit, but did not include this new regression step.
+
+**No other game systems, story, characters, regions, art assets, or combat rules were changed.** No asset was imported, no APK exported, and no new phone test was performed.
+
+**Next task:** Confirm run `48062275478`; if the new regression test fails, inspect its exact Godot error and fix only that test/defect. After it passes, continue auditing the first-slice save/return flow and add similarly focused tests before visual asset integration.
