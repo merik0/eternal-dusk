@@ -11,7 +11,7 @@ var _knob_position: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("mobile_controls")
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_joystick_center = Vector2(edge_margin + joystick_radius, size.y - edge_margin - joystick_radius)
 	_knob_position = _joystick_center
 	queue_redraw()
