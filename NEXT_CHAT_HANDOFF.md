@@ -179,3 +179,12 @@ The user explicitly requires:
 **Not done:** No Android retest, APK export, asset integration, story redesign, or other gameplay change.
 
 **Next action:** Check the Actions run for the workflow commit. If successful, ask the user to download the updated repository ZIP and repeat the KONUŞ tap test on the phone. Then verify the dialogue panel, KAPAT, and the existing inscription quest sequence. If CI fails, address only the actual failure.
+
+
+## Android verification update — 2026-12-08
+
+**User-reported device test:** After importing/running the updated project on their Android phone, the user confirmed that the Waystone Keeper dialogue now opens when tapping KONUŞ. This verifies the previously blocked interaction button is now working in the user's reported test.
+
+**Verified scope:** KONUŞ button activation and dialogue opening. Do not overstate this as full quest completion or full region validation; those remain untested.
+
+**Next test sequence:** (1) close the dialogue and reopen it; (2) verify dialogue text/progression; (3) use the İNCELE interaction on the white inscription; (4) return to the Keeper and verify the quest objective/turn-in updates; (5) check save/reload persistence. Preserve the current working touch-input fix and avoid unrelated redesign while testing.
