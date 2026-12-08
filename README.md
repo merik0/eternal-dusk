@@ -153,3 +153,10 @@ Non-approved suggestions are tracked in [IMPROVEMENT_PROPOSALS.md](IMPROVEMENT_P
 - Android export, APK creation/installation and full real-device gameplay testing remain outstanding.
 
 **Continuity rule:** Every new chat must check the live GitHub repository and latest CI before continuing. The assistant must ask permission before making project changes. At the end of every approved work session, it must record inspected/changed files, exact work, commit SHA, checks/results, untested areas, remaining issues and next task in `DEVELOPMENT_LOG.md`, and refresh `PROJECT_PROGRESS.md` and `NEXT_CHAT_HANDOFF.md` (plus this README when the verified project checkpoint changes). It must fetch the files again to verify every claimed write. See `MASTER_PROJECT_RULES.md` for the binding workflow.
+
+
+## Latest verified project work — 2026-12-08 — Touch routing fix pending verification
+
+The user reported that KONUŞ appears beside the Waystone Keeper but tapping it does not open dialogue. Source inspection found the full-screen MobileControls Control was configured IGNORE in its scene but overwritten to STOP in _ready(), potentially consuming GUI button touches. Narrow fix committed in scripts/mobile_controls.gd (STOP → IGNORE), with regression test tests/mobile_controls_touch_routing.gd and CI wiring in .github/workflows/godot-check.yml.
+
+Commits: code 15421c9903cf761fe45d4500961bcac28efdc6cd; test 7c44e667ba6994b03f8bee3d4ceb06e3682ce52f; workflow 7df36e1b820e6e6a1591fb64aa54726f6a223927. CI for the workflow commit has not yet been checked; no Android retest/APK is claimed. Next: inspect Actions, then provide the updated project for the user's phone retest.
