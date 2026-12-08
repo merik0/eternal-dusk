@@ -28,6 +28,7 @@ var party_label: Label
 var enemy_label: Label
 var intent_label: Label
 var turn_label: Label
+var result_summary_label: Label
 var log_label: RichTextLabel
 var basic_button: Button
 var skill_button: Button
@@ -130,6 +131,11 @@ func _build_ui() -> void:
 	layout.add_child(party_label)
 	turn_label = _label("", 19, Color(0.88, 0.83, 0.70))
 	layout.add_child(turn_label)
+	result_summary_label = _label("", 17, Color(0.84, 0.82, 0.72))
+	result_summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	result_summary_label.custom_minimum_size = Vector2(0, 54)
+	result_summary_label.visible = false
+	layout.add_child(result_summary_label)
 
 	var actions_title := _label("AKSİYON", 16, Color(0.53, 0.72, 0.72))
 	layout.add_child(actions_title)
@@ -540,14 +546,26 @@ func _finish_battle(victory: bool) -> void:
 		if not battle_rewards_granted:
 			battle_rewards_granted = true
 			var rewards: Dictionary = GameSession.claim_battle_completion_rewards("oath_eater_trial", 180, 90, 5)
+			var reward_lines: Array[String] = ["KAZANILAN ÖDÜLLER"]
+			reward_lines.append("%d ortak XP  •  %d Soluk Akçe  •  %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			_log("GANİMET: %d ortak XP • %d Soluk Akçe • %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			for level_up in rewards["level_ups"]:
 				_log("ORTAK SEVİYE %d%s" % [level_up["level"], " • Ustalık dönüm noktası!" if level_up["milestone"] else ""])
 			var fixed_loot: Dictionary = GameSession.claim_fixed_battle_loot("oath_eater_trial")
 			if not fixed_loot["items"].is_empty():
-				_log("SABİT GANİMET: " + ", ".join(fixed_loot["items"]))
+				var catalog: Dictionary = GameSession.get_equipment_catalog()
+				var item_names: Array[String] = []
+				for item_id in fixed_loot["items"]:
+					item_names.append(String(catalog.get(item_id, {}).get("name", item_id)))
+				reward_lines.append("Sabit eşya: " + ", ".join(item_names))
+				_log("SABİT GANİMET: " + ", ".join(item_names))
 			if int(fixed_loot["soluk_akce"]) > 0 or int(fixed_loot["yanki_kristali"]) > 0:
+				reward_lines.append("Ek ödül: %d Soluk Akçe • %d Yankı Kristali" % [fixed_loot["soluk_akce"], fixed_loot["yanki_kristali"]])
 				_log("İLK ZAFER EK ÖDÜLÜ: %d Soluk Akçe • %d Yankı Kristali" % [fixed_loot["soluk_akce"], fixed_loot["yanki_kristali"]])
+			if int(rewards["xp_each"]) == 0 and int(rewards["embers"]) == 0 and int(rewards["dusk_shards"]) == 0 and fixed_loot["items"].is_empty():
+				reward_lines.append("Bu savaşın sabit ödülleri daha önce alınmış.")
+			result_summary_label.text = "\n".join(reward_lines)
+			result_summary_label.visible = true
 		turn_label.text = "ZAFER — Ödüller kazanıldı."
 		if bool(GameSession.story_flags.get("ash_pass_first_encounter_started", false)):
 			GameSession.set_story_flag("ash_pass_first_encounter_complete")
@@ -555,6 +573,8 @@ func _finish_battle(victory: bool) -> void:
 	else:
 		_log("Ekip yenildi. Yeniden deneyebilirsin.")
 		turn_label.text = "YENİLGİ — Ekibini yeniden dene."
+		result_summary_label.text = "Bu karşılaşma tamamlanmadı. Ekibini yeniden deneyebilirsin."
+		result_summary_label.visible = true
 	_refresh_ui()
 
 func _on_retry_pressed() -> void:
