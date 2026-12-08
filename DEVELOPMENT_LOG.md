@@ -90,3 +90,4 @@ This is an append-only handover log. It records what an assistant actually inspe
 **No other game systems, story, characters, regions, art assets, or combat rules were changed.** No asset was imported, no APK exported, and no new phone test was performed.
 
 **Next task:** Confirm run `48062275478`; if the new regression test fails, inspect its exact Godot error and fix only that test/defect. After it passes, continue auditing the first-slice save/return flow and add similarly focused tests before visual asset integration.
+**Final CI verification:** Run `48062275478` completed with `success` on workflow commit `9967b16a899377b7f3144add73995bd04a00baa6`. The new one-time reward persistence regression test passed, as did resource import, main-menu run and all existing prototype-screen smoke tests. This is headless CI only; no new Android device test or APK export was performed.
