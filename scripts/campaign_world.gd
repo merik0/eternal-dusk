@@ -3,6 +3,11 @@ extends Node3D
 @onready var player: CharacterBody3D = $Player
 @onready var hint: Label = $CanvasLayer/Hint
 @onready var objective_label: Label = $CanvasLayer/QuestObjective
+@onready var canvas_layer: CanvasLayer = $CanvasLayer
+
+var quest_journal_button: Button
+var quest_journal_panel: PanelContainer
+var quest_journal_content: Label
 
 const REGION_ID := "ash_pass"
 
@@ -13,6 +18,7 @@ func _ready() -> void:
 	if not GameSession.has_campaign_checkpoint():
 		_save_checkpoint()
 	hint.text = "Kül Geçidi • Harabeleri keşfet ve kontrol noktasından geçerek ilerlemeni kaydet."
+	_build_quest_journal()
 	refresh_quest_objective()
 
 func refresh_quest_objective() -> void:
@@ -27,6 +33,88 @@ func refresh_quest_objective() -> void:
 		objective_label.text = "HEDEF: Kül Geçidi'nin kuzeyindeki Kadim Yazıt'ı bul."
 	else:
 		objective_label.text = "HEDEF: Yol Bekçisi ile konuş."
+	_refresh_quest_journal_content()
+
+func _build_quest_journal() -> void:
+	quest_journal_button = Button.new()
+	quest_journal_button.name = "QuestJournalButton"
+	quest_journal_button.text = "GÖREVLER"
+	quest_journal_button.custom_minimum_size = Vector2(156, 54)
+	quest_journal_button.anchor_left = 1.0
+	quest_journal_button.anchor_right = 1.0
+	quest_journal_button.offset_left = -180
+	quest_journal_button.offset_right = -24
+	quest_journal_button.offset_top = 20
+	quest_journal_button.offset_bottom = 74
+	canvas_layer.add_child(quest_journal_button)
+	quest_journal_button.pressed.connect(_toggle_quest_journal)
+
+	quest_journal_panel = PanelContainer.new()
+	quest_journal_panel.name = "QuestJournalPanel"
+	quest_journal_panel.anchor_left = 0.5
+	quest_journal_panel.anchor_top = 0.5
+	quest_journal_panel.anchor_right = 0.5
+	quest_journal_panel.anchor_bottom = 0.5
+	quest_journal_panel.offset_left = -250
+	quest_journal_panel.offset_top = -190
+	quest_journal_panel.offset_right = 250
+	quest_journal_panel.offset_bottom = 190
+	quest_journal_panel.visible = false
+	quest_journal_panel.z_index = 30
+	canvas_layer.add_child(quest_journal_panel)
+
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 14)
+	quest_journal_panel.add_child(layout)
+	var title := Label.new()
+	title.text = "GÖREV GÜNLÜĞÜ"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 24)
+	layout.add_child(title)
+	quest_journal_content = Label.new()
+	quest_journal_content.name = "QuestJournalContent"
+	quest_journal_content.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	quest_journal_content.custom_minimum_size = Vector2(0, 230)
+	quest_journal_content.add_theme_font_size_override("font_size", 18)
+	layout.add_child(quest_journal_content)
+	var close_button := Button.new()
+	close_button.text = "KAPAT"
+	close_button.custom_minimum_size = Vector2(0, 54)
+	layout.add_child(close_button)
+	close_button.pressed.connect(_toggle_quest_journal)
+
+func _toggle_quest_journal() -> void:
+	if not is_instance_valid(quest_journal_panel):
+		return
+	quest_journal_panel.visible = not quest_journal_panel.visible
+	if is_instance_valid(quest_journal_button):
+		quest_journal_button.visible = not quest_journal_panel.visible
+	_refresh_quest_journal_content()
+
+func _refresh_quest_journal_content() -> void:
+	if not is_instance_valid(quest_journal_content):
+		return
+	var flags: Dictionary = GameSession.story_flags
+	var lines: Array[String] = ["Kül Geçidi — İlk İzler", ""]
+	if bool(flags.get("ash_pass_waystone_task_started", false)):
+		lines.append("✓ Yol Bekçisi ile konuşuldu")
+	else:
+		lines.append("○ Yol Bekçisi ile konuş")
+	if bool(flags.get("ash_pass_ancient_inscription_found", false)):
+		lines.append("✓ Kadim Yazıt incelendi")
+	else:
+		lines.append("○ Kadim Yazıtı bul ve incele")
+	if bool(flags.get("ash_pass_waystone_task_complete", false)):
+		lines.append("✓ Yazıt Yol Bekçisi’ne gösterildi")
+	else:
+		lines.append("○ Yazıtı Yol Bekçisi’ne göster")
+	if bool(flags.get("ash_pass_first_encounter_complete", false)):
+		lines.append("✓ İlk karşılaşma tamamlandı")
+	elif bool(flags.get("ash_pass_waystone_task_complete", false)):
+		lines.append("○ İlerideki karanlık alana ulaş")
+	lines.append("")
+	lines.append("Günlük, hikâye ilerledikçe güncellenir.")
+	quest_journal_content.text = "\n".join(lines)
 
 func _build_environment_details() -> void:
 	var stone_material := StandardMaterial3D.new()
