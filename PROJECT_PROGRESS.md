@@ -267,3 +267,18 @@ Commits: code 15421c9903cf761fe45d4500961bcac28efdc6cd; regression test 7c44e667
 The first run of the new Keeper regression test exposed a test-harness issue, not a game-script defect: the standalone SceneTree test referenced the project autoload name `GameSession`, which is not available as a compile-time identifier in this script context. The test now explicitly instantiates `scripts/game_session.gd` and uses that session instance for its assertions and state changes. Correction commit: `d2f2483e2c8f372dcaac83b8daa86fc48ac064af`.
 
 Latest workflow run for the correction: `48100510819`, queued at the time of this note. Do not mark the regression or full CI as passing until this run completes. The earlier run `48100039180` passed on the initial test commit, but it did not include the workflow step; workflow run `48100151110` failed at the test compile step described above. No gameplay code was modified. Next action: inspect run `48100510819`; if it passes, continue with user verification of the Keeper journal and encounter/victory return. If it fails, inspect the exact new log before editing further.
+
+
+## Asset source review update — 2026-12-08
+
+- [x] Re-read the repository's actual `ASSET_SOURCES.md` and the character, environment and UI plans before adding sources.
+- [x] Confirmed the list is a useful starter shortlist, not a production-complete library.
+- [x] Recorded supplementary candidates: Kenney Particle Pack (2D particle textures only), Kenney Interface Sounds, Kenney Music Jingles (short event cues only), and Google Fonts as a discovery source restricted to individually verified SIL OFL 1.1 font families.
+- [x] Confirmed Quaternius Universal Animation Library was already in the source list; it remains a candidate and should be sample-tested before researching another animation pack.
+- [ ] Select and verify a complete looping background-music source.
+- [ ] Select final-quality 3D VFX sources or build original Godot effects after the first region's core loop is stable.
+- [ ] Select final character art/animation only after representative rig, materials, style and Android performance checks.
+- [ ] Download/import any candidate (requires explicit user approval first).
+- [ ] Preserve exact license files/attribution and update integration status after verification.
+
+All newly listed sources remain **RESEARCHED CANDIDATES / DISCOVERY REFERENCES — NOT DOWNLOADED OR IMPORTED**. No game code, scenes, assets or canon changed in this source review.
