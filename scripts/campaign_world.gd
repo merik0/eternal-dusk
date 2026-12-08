@@ -12,8 +12,16 @@ var quest_journal_content: Label
 const REGION_ID := "ash_pass"
 
 
+func _configure_mobile_hud() -> void:
+	for label in [hint, objective_label, $CanvasLayer/RegionTitle]:
+		label.anchor_right = 1.0
+		label.offset_right = -24.0
+	quest_journal_button = null
+
+
 func _ready() -> void:
 	_build_environment_details()
+	_configure_mobile_hud()
 	_restore_checkpoint()
 	if not GameSession.has_campaign_checkpoint():
 		_save_checkpoint()
@@ -62,14 +70,14 @@ func _build_quest_journal() -> void:
 
 	quest_journal_panel = PanelContainer.new()
 	quest_journal_panel.name = "QuestJournalPanel"
-	quest_journal_panel.anchor_left = 0.5
-	quest_journal_panel.anchor_top = 0.5
-	quest_journal_panel.anchor_right = 0.5
-	quest_journal_panel.anchor_bottom = 0.5
-	quest_journal_panel.offset_left = -250
-	quest_journal_panel.offset_top = -190
-	quest_journal_panel.offset_right = 250
-	quest_journal_panel.offset_bottom = 190
+	quest_journal_panel.anchor_left = 0.06
+	quest_journal_panel.anchor_top = 0.24
+	quest_journal_panel.anchor_right = 0.94
+	quest_journal_panel.anchor_bottom = 0.76
+	quest_journal_panel.offset_left = 0
+	quest_journal_panel.offset_top = 0
+	quest_journal_panel.offset_right = 0
+	quest_journal_panel.offset_bottom = 0
 	quest_journal_panel.visible = false
 	quest_journal_panel.z_index = 30
 	canvas_layer.add_child(quest_journal_panel)
