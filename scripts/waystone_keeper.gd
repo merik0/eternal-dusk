@@ -63,3 +63,5 @@ func _interact() -> void:
 	else:
 		if hint != null:
 			hint.text = "Yol Bekçisi: 'Kadim Yazıt'ı geçidin kuzeyinde ara."
+	if world != null and world.has_method("refresh_quest_objective"):
+		world.refresh_quest_objective()
