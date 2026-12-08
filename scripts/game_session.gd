@@ -276,6 +276,11 @@ func load_game() -> void:
 		var saved_quests: Variant = saved_checkpoint.get("quest_flags", {})
 		if saved_scene.begins_with("res://") and ResourceLoader.exists(saved_scene) and saved_position is Array and saved_position.size() == 3 and saved_quests is Dictionary:
 			campaign_checkpoint = {"checkpoint_id":String(saved_checkpoint.get("checkpoint_id", "")),"region_id":String(saved_checkpoint.get("region_id", "")),"scene_path":saved_scene,"world_position":[float(saved_position[0]),float(saved_position[1]),float(saved_position[2])],"quest_flags":saved_quests.duplicate(true)}
+			# Older saves may have checkpoint quest flags but no top-level story flags.
+			# Keep explicit current story values (including false); only restore missing keys.
+			for quest_flag in saved_quests:
+				if not story_flags.has(quest_flag):
+					story_flags[quest_flag] = saved_quests[quest_flag]
 	var saved_party: Array = data.get("selected_heroes", [])
 	if saved_party.size() == 3:
 		var party_ids: Array[String] = []
