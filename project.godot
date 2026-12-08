@@ -12,6 +12,9 @@ run/main_scene="res://scenes/main_menu.tscn"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 
+[input_devices]
+pointing/emulate_mouse_from_touch=true
+
 [autoload]
 GameSession="*res://scripts/game_session.gd"
 
