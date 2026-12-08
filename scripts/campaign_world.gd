@@ -20,6 +20,17 @@ func _ready() -> void:
 	hint.text = "Kül Geçidi • Harabeleri keşfet ve kontrol noktasından geçerek ilerlemeni kaydet."
 	_build_quest_journal()
 	refresh_quest_objective()
+	_resume_pending_encounter()
+
+func _resume_pending_encounter() -> void:
+	if bool(GameSession.story_flags.get("ash_pass_first_encounter_started", false)) and not bool(GameSession.story_flags.get("ash_pass_first_encounter_complete", false)):
+		call_deferred("_open_pending_encounter")
+
+func _open_pending_encounter() -> void:
+	if ResourceLoader.exists("res://scenes/combat.tscn"):
+		get_tree().change_scene_to_file("res://scenes/combat.tscn")
+	else:
+		push_warning("Pending Ash Pass encounter could not resume: combat scene is missing.")
 
 func refresh_quest_objective() -> void:
 	var flags: Dictionary = GameSession.story_flags
