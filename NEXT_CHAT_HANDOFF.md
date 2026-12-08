@@ -84,3 +84,21 @@ Continue hardening the existing first campaign slice and its mobile usability be
 - Verify the actual scene transitions and save/load behavior from code and automated checks.
 - Fix only confirmed defects without changing canon.
 - Then prepare and verify an Android export path; actual phone testing must be reported separately from CI.
+
+## Continuity lock — mandatory for every new chat (2026-12-08)
+
+The user explicitly requires the next assistant to continue **this exact project** and not drift outside the established design. Treat the rules below as binding:
+
+- Do not create a different game, alternate version, reboot, redesign, or unrelated prototype. Continue the existing Eternal Dusk repository and its current Godot project.
+- The canonical source of truth is this repository. Read `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, then the relevant design documents and actual scripts/scenes before making changes.
+- Do not add, remove, rename, replace, or reinterpret any hero, region, boss, currency, quest, story event, combat rule, equipment slot, progression rule, or planned content count without the user's explicit approval.
+- Preserve the six named heroes and exactly three active battle heroes; The Last Hearth; the six named regions; 12 main missions; the named bosses and exactly two optional secret super-bosses; exactly three currencies; shared roster level cap 60; four ordinary equipment slots plus the separate relic system. Consult the canonical documents for full details.
+- The approved visual target is cinematic, atmospheric, semi-stylized high-quality original dark fantasy, using the first reference image and Expedition 33 only as broad presentation inspiration. Never copy its protected designs, characters, environments, story, UI, assets or animations.
+- Keep all implementation mobile-first for Android and touch input. The user has only an Android phone, not a PC. Never require PC-only steps or keyboard-only gameplay controls. Explain phone-based Godot limitations honestly.
+- Keep candidate asset links and license notes in `ASSET_SOURCES.md`. Candidate does not mean downloaded, imported, tested or approved for final use. Do not claim otherwise.
+- Never claim background work between chats, completed APK/export, successful testing, or implementation unless the repository/artifact/workflow proves it. Clearly separate design, code, imported assets, CI checks and real-device tests.
+- When the user says “Devam et”, do not ask them to repeat settled decisions. Inspect the current repository and continue the next safe, verifiable implementation task. Ask only if an actual consequential design decision is missing.
+- If a proposed improvement would change canon, label it **PROPOSAL — NOT APPROVED** and wait for the user's explicit approval.
+- After changes, commit them to GitHub, report the exact commit and files changed, and update this handoff only with verified facts.
+
+**Next assistant opening instruction:** Read the three project continuity files and continue the existing Eternal Dusk project exactly within these boundaries. Do not improvise beyond them.
