@@ -308,3 +308,13 @@ Latest workflow run for the correction: `48100510819`, queued at the time of thi
 **Environment limitation:** No local Godot executable is available in this workspace, so the Godot project cannot be run locally here. GitHub Actions is the available automated Godot execution path.
 
 **Next task:** Check run `48119134823`. If the new diagnostic test fails, inspect its stage/error and correct only the confirmed issue. Then investigate the white wall and first Keeper approach on the user's Android editor/device with a screenshot or reproducible location; do not guess at its cause. No APK/export or new real-device test was performed in this session.
+
+
+## 2026-12-08 — Ash Pass integration test passes
+
+- Latest GitHub Actions run: **48122383045** — completed successfully.
+- The workflow passed project import, main-menu smoke test, mobile touch routing, Waystone Keeper quest progression, one-time reward claims, Ash Pass reward isolation, the real combat victory/return integration, campaign validation, checkpoint restoration/roundtrip, and prototype screen smoke tests.
+- The integration test now runs as a scene under the real project, so the actual GameSession autoload is available. This fixed the test harness issue; no combat gameplay change was required.
+- Reviewed the current campaign world and interaction scripts. The scene has a finite 80×80 ground plane but no authored vertical boundary wall. The player camera uses a SpringArm3D with 5.0 length and 0.2 margin. The Keeper and inscription create their own interaction buttons at the same screen anchor, but only show them while their separate Area3D is entered. Do not claim the white wall cause is fixed: it still needs a device screenshot/reproduction to distinguish camera/geometry/UI.
+- Mobile controls intentionally use MOUSE_FILTER_IGNORE; the dedicated touch-routing test passes. Keeper and inscription both connect their button pressed signals to their interaction handlers. The integration/quest tests pass in CI, but real Android touch behavior remains unverified.
+- Next: ask for or use a fresh screenshot showing the white vertical wall and the player's exact position/camera angle; reproduce before changing geometry. Then add a focused automated check for Area3D interaction-button visibility and ensure only one contextual interaction button can be visible at a time if overlap is reproduced.
