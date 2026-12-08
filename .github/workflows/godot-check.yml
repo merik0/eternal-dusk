@@ -26,6 +26,9 @@ jobs:
       - name: Test new campaign validation preserves existing progress
         run: godot --headless --path . --script res://tests/new_campaign_validation.gd
 
+      - name: Test checkpoint quest flag restoration
+        run: godot --headless --path . --script res://tests/checkpoint_quest_flag_migration.gd
+
       - name: Smoke-test prototype screens
         shell: bash
         run: |
