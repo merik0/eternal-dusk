@@ -106,3 +106,7 @@ The user explicitly requires the next assistant to continue **this exact project
 - After changes, commit them to GitHub, report the exact commit and files changed, and update this handoff only with verified facts.
 
 **Next assistant opening instruction:** Read the three project continuity files and continue the existing Eternal Dusk project exactly within these boundaries. Do not improvise beyond them.
+
+## Development activity log
+
+Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every work session. It records files inspected/changed, commit SHA, checks run, remaining issues and the next task. Never repeat a feature without checking this log and the current code first.
