@@ -103,3 +103,7 @@ Work in small, verifiable stages. Keep design plans clearly separated from imple
 ## User-confirmed Android editor test (2026-12-08)
 
 The user successfully pressed Run in Godot Android Editor 4.8.rc1 and reported that the existing main menu launched and looked good. This is a main-menu-only test, not a complete gameplay, touch-control, save/resume, export or APK verification. See `DEVELOPMENT_LOG.md` for the inspected flow and next task.
+
+## Battle reward persistence hardening (2026-12-08)
+
+The one-time battle reward claim was made safer: the claim marker is now added before the existing reward function saves, so reward amounts and the claim marker persist together. Added `tests/reward_claim_idempotency.gd` for first claim, duplicate claim, and duplicate-after-reload checks, and added it to `.github/workflows/godot-check.yml`. Commits: code `487d36aae7c65ae50857a0faa61ea461f5396ad2`; test `ba4e035b82e83c839a94af27212459168b365bcf`; workflow `9967b16a899377b7f3144add73995bd04a00baa6`. CI run `48062275478` was still in progress at last check; regression is NOT yet marked passed. No art/APK/device changes.
