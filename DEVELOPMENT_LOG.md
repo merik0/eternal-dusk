@@ -145,3 +145,21 @@ This is an append-only handover log. It records what an assistant actually inspe
 
 **Next:** Confirm run `48073951133`; if it passes, proceed with focused first-slice transition/re-entry validation. If it fails, fix only the failing regression test or confirmed defect.
 **Final CI verification:** Run `48073951133` completed successfully on workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. The new checkpoint round-trip test passed (valid data persistence, defensive copy, invalid-update rejection without overwriting existing data), together with reward idempotency, new-campaign validation, quest-flag migration, resource import, main-menu run and prototype scene smoke tests. Headless CI only; no Android device test or APK export.
+
+## 2026-12-08 — First-slice transition audit and current CI recheck
+
+**Inspected:** `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`, `scripts/campaign_world.gd`, `scripts/ash_pass_encounter.gd`, `scripts/waystone_keeper.gd`, `scripts/ash_pass_inscription.gd`, `scripts/combat.gd`, `scripts/game_session.gd`, `scenes/campaign_world.tscn`, `scenes/combat.tscn`, `project.godot`, and current CI workflow.
+
+**Verified flow facts:**
+- Ash Pass sets the encounter-start flag before switching to combat; the flag is persisted through the GameSession story-flag API.
+- Re-entering the campaign scene resumes combat only while encounter-started is true and encounter-complete is false.
+- Victory awards are protected by the persisted one-time reward claims; the first-slice completion flag is then set through the story-flag API.
+- The combat result button returns to Ash Pass after victory; defeat/retry reloads the combat scene.
+- Campaign world restores a checkpoint for the Ash Pass region and stores current player position and story flags through the existing checkpoint API.
+- Touch interaction remains through the on-screen interaction buttons; no keyboard-only interaction was introduced.
+
+**Audit result:** No new reproducible defect was confirmed in the inspected transition path, so no gameplay code was changed. The Ash Pass encounter still reuses the Oath-Eater combat prototype; it is not a bespoke regional encounter. Placeholder UI/environment visuals remain. Android export and actual phone validation remain outstanding.
+
+**Current CI recheck:** Latest workflow run at inspection was `48074566222`, commit `5ed1a52b816980ae7f13ef176ea748d1ffd01d83`, completed successfully. This is headless CI only and does not validate the Android device flow.
+
+**Next safe task:** Continue a targeted mobile usability/layout audit of the existing touch HUD and combat screen at phone aspect ratios, without changing the project's established orientation or controls. Only implement changes after a concrete overflow/interaction defect is demonstrated.
