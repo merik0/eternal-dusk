@@ -131,3 +131,4 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Design preserved:** No new mission, region, character, boss, currency, or gameplay system added. The canonical six heroes / three active battle members and existing Ash Pass prototype story flags remain unchanged.
 
 **Next task:** Confirm run `48072154891`. If successful, continue tracing checkpoint trigger semantics and first-slice battle return state; if it fails, fix only the actual reported failure.
+**Final CI verification:** Run `48072154891` completed successfully on workflow commit `c76e53bb2c7576c58677c71d12292935da003c39`. The new checkpoint quest-flag restoration test passed, along with the battle reward idempotency test, new-campaign progress-preservation test, resource import, main-menu run and prototype-screen smoke tests. Headless CI only; no Android device test or APK export.
