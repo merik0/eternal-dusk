@@ -183,13 +183,16 @@ Use PROGRESSION_AND_EQUIPMENT.md and EQUIPMENT_REWARDS.md for precise item detai
 
 ## 11. Art, asset sources and licensing
 
-- Use the exact candidate asset URLs and license notes in ASSET_SOURCES.md.
-- Also consult CHARACTER_ASSET_PLAN.md, ENVIRONMENT_ASSET_PLAN.md and UI_ASSET_PLAN.md.
+- Use the exact candidate asset URLs and license notes in ASSET_SOURCES.md first.
+- Also consult CHARACTER_ASSET_PLAN.md, ENVIRONMENT_ASSET_PLAN.md and UI_ASSET_PLAN.md before proposing any new source.
+- In every new chat, inspect the repository's source list and the relevant publisher pages; do not skip the existing shortlist or substitute unrelated sources. Search externally only to fill a specific gap or replace a candidate that fails a documented quality/compatibility check.
+- Record every newly researched source, exact URL, license caveat, intended role and candidate/import status in ASSET_SOURCES.md so the next chat can continue from the repository.
 - Candidate sources are not integrated assets. Never claim an asset is imported until the files exist in the repository and have been inspected.
 - At download/import time verify the exact pack's license, formats, rig, textures, attribution and mobile suitability. Keep license files/attribution with the project.
 - Prefer ready-made, high-quality assets, glTF/GLB where available, optimized textures, reusable modular environments and original project-specific visual direction.
 - Godot official documentation: https://docs.godotengine.org/en/stable/
 - Asset libraries already listed include Quaternius, Poly Haven and ambientCG; their exact candidate status and license caveats live in ASSET_SOURCES.md. Do not assume all assets from a publisher share one license.
+- Treat every new source as **PROPOSAL — NOT APPROVED** until the user approves the asset-import scope. Do not download/import assets before approval.
 - Do not download or use copyrighted game assets, ripped models, proprietary character likenesses, or unlicensed audio.
 
 ## 12. Mobile quality requirements
