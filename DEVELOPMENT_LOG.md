@@ -180,3 +180,23 @@ This is an append-only handover log. It records what an assistant actually inspe
 **Not done / not verified:** No Android export, APK, installation, full phone gameplay test, combat-screen phone screenshot, or new visual asset integration was performed in this session.
 
 **Next task:** Verify this documentation update by re-fetching the changed files and checking the resulting commit/Actions run. Then, in a later approved development session, guide the user through opening the existing combat scene in Godot Android Editor and capturing its phone layout.
+
+
+## 2026-12-08 — Fix mobile interaction-button touch routing
+
+**User-approved scope:** Diagnose why the visible KONUŞ button appeared near the Waystone Keeper but tapping it did not open dialogue. Keep the existing touch-first controls and story flow; make only the narrow input-routing correction and add a regression check.
+
+**Inspected:** Current main-branch scripts/waystone_keeper.gd, scripts/campaign_world.gd, scripts/player_controller.gd, scripts/ash_pass_inscription.gd, scripts/game_session.gd, scenes/campaign_world.tscn, scenes/mobile_controls.tscn, and .github/workflows/godot-check.yml.
+
+**Confirmed root cause in source:** MobileControls is a full-screen Control. Its scene resource sets mouse_filter = 2 (IGNORE), but scripts/mobile_controls.gd::_ready() overwrote this with Control.MOUSE_FILTER_STOP. That full-screen control can consume GUI pointer/touch events before they reach the dynamically-created KONUŞ / İNCELE buttons. This explains why proximity detection can show the button while tapping it does not activate it. This is a source-level diagnosis consistent with the user's device report; it is not yet verified on-device after the fix.
+
+**Changed:**
+- scripts/mobile_controls.gd: changed the full-screen controls root mouse filter from STOP to IGNORE. Joystick input remains handled by its existing _input touch-event code and get_movement_vector() API; child interaction buttons can now receive GUI touch events.
+- tests/mobile_controls_touch_routing.gd: added a headless regression test checking the instantiated mobile controls root uses IGNORE and the joystick API remains available/neutral at startup.
+- .github/workflows/godot-check.yml: added the regression test to CI.
+
+**Commits:** code 15421c9903cf761fe45d4500961bcac28efdc6cd; test 7c44e667ba6994b03f8bee3d4ceb06e3682ce52f; workflow 7df36e1b820e6e6a1591fb64aa54726f6a223927.
+
+**Not yet verified:** No CI result has yet been checked for workflow commit 7df36e1b820e6e6a1591fb64aa54726f6a223927. The regression test is newly added but has not yet been observed passing. No Android editor/device retest or APK export has been performed. The user must download the updated project after CI is checked, run the same KONUŞ test, and report whether the dialogue opens.
+
+**Next task:** Check GitHub Actions for the workflow commit and inspect the new run/test result. If CI passes, provide the user the updated project ZIP/commit instructions and guide a real-phone KONUŞ/İNCELE retest. If CI fails, fix only the reported test/code issue.
