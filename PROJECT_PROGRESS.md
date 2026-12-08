@@ -162,3 +162,7 @@ Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every 
 ## Latest user-confirmed device/editor test (2026-12-08)
 
 The user reports that pressing Run in Godot Android Editor 4.8.rc1 successfully launched the existing main menu and it looked good. This verifies **main-menu launch only**. It does not verify campaign-world gameplay, touch joystick movement, party selection, combat, save/resume, Android export or APK installation. Keep the full first-phone-test checklist unchecked until those are tested.
+
+## Small main-menu consistency fix (2026-12-08)
+
+The Continue button's stale “HİKÂYE KAYDI YAKINDA” placeholder caption was changed to “DEVAM ET” in `scenes/main_menu.tscn` (commit `5275f46c2c0d89b73e4a944b718ad111a7574bdf`). Existing Continue logic was not rewritten. Scene text was re-fetched and verified; CI for this code commit is not yet confirmed, and the new caption has not yet been retested on the user's phone. See `DEVELOPMENT_LOG.md`.
