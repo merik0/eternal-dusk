@@ -112,3 +112,22 @@ This is an append-only handover log. It records what an assistant actually inspe
 
 **Next task:** Confirm CI run `48070880341`. If it passes, continue auditing the existing first-slice checkpoint/quest restoration behavior; if it fails, fix only the reproducible regression/test issue.
 **Final CI verification:** Run `48070880341` completed successfully on workflow commit `ebbeee68949ddb59fca9aa617bf73911e5f85d70`. Both the battle-reward idempotency test and the new-campaign validation/progress-preservation test passed, along with resource import, main-menu run and all prototype-screen smoke tests. This is headless CI; no new Android device test or APK export was performed.
+
+## 2026-12-08 — Restore missing quest flags from checkpoint data
+
+**Inspected:** `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`, `MAIN_QUEST_SCRIPT.md`, `scripts/game_session.gd`, `scripts/campaign_world.gd`, `scenes/campaign_world.tscn`, `scripts/ash_pass_encounter.gd`, `scripts/waystone_keeper.gd`, `scripts/ash_pass_inscription.gd`, existing regression tests and CI workflow.
+
+**Confirmed issue:** Save data stores quest flags both in the top-level `story_flags` dictionary and inside `campaign_checkpoint.quest_flags`. During load, only top-level flags were restored. A legacy/partial save with checkpoint quest flags but no top-level story flags could load the checkpoint position but lose objective progress.
+
+**Changed:**
+- `scripts/game_session.gd`: after validating/loading checkpoint data, merge checkpoint quest flags only for keys absent from top-level `story_flags`. Explicit current story values, including `false`, remain authoritative.
+- `tests/checkpoint_quest_flag_migration.gd`: added regression coverage for legacy checkpoint-only flags and for explicit top-level values overriding checkpoint copies.
+- `.github/workflows/godot-check.yml`: added the new regression test to CI.
+
+**Commits:** code `8683e1a90458bc3f6ddbaa0366f93ab8fec3a4f9`; test `b640dccc563ccd38b157eef54cced1b969ecbf2b`; workflow `c76e53bb2c7576c58677c71d12292935da003c39`.
+
+**Verification:** CI run `48072154891` includes the new test and was still in progress at the last check. Do not mark this regression passed until that run completes successfully. Earlier runs for the code/test commits are also in progress. Previous latest completed CI remains run `48071336571` on docs-only commit `ea7b0abe70656afae7ce237595eadc899a5f1ff2`, which predates this code fix. No Android device retest, asset import, or APK export was performed.
+
+**Design preserved:** No new mission, region, character, boss, currency, or gameplay system added. The canonical six heroes / three active battle members and existing Ash Pass prototype story flags remain unchanged.
+
+**Next task:** Confirm run `48072154891`. If successful, continue tracing checkpoint trigger semantics and first-slice battle return state; if it fails, fix only the actual reported failure.
