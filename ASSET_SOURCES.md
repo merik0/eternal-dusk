@@ -127,3 +127,40 @@ The current list is a **starter shortlist, not a complete production asset libra
 5. User explicitly approves before download/import.
 
 If no high-quality free candidate fits a category, document the gap and consider an original lightweight Godot solution. Do not silently substitute a paid asset.
+
+
+## Visual quality cleanup — user instruction (2026-12-08)
+
+The user explicitly rejected cheap-looking / low-quality graphics. The approved target is cinematic, atmospheric, semi-stylized high-quality original dark fantasy, inspired only at a broad presentation level by reference image 1 / Expedition 33. Free is mandatory, but free alone is never a reason to accept an asset.
+
+### Status correction: no junk assets were imported
+All items in this document are source candidates only. No third-party pack from this list has been downloaded or imported into the game. Therefore there were no imported assets to delete. The cleanup below changes candidate status so prototype-oriented packs are not mistaken for final-quality production art.
+
+### Demoted — prototype/reference only, not final art approval
+- Quaternius stylized/low-poly environment and prop packs (Stylized Nature, Medieval Village, Fantasy Props): optional blockout, greybox, distant/background or rig-pipeline references only. Do not use as final hero/foreground art unless a representative in-engine sample demonstrably reaches the approved visual bar after materials, lighting and set dressing.
+- Quaternius Universal Base Characters / free Standard animation archive / modular outfits: technical rig and animation-pipeline candidates only. Not approved as final playable hero visuals. The free Standard archive is the only permitted animation tier; paid Pro/Source tiers are excluded.
+- Kenney Particle Pack: removed from the visual-quality shortlist; generic 2D particle textures are not an acceptable substitute for bespoke cinematic 3D VFX. Reconsider only for technical masks/prototyping if explicitly useful.
+- Kenney UI Pack and Fantasy UI Borders: not approved as the game's visual identity. Generic UI pieces may be used only for temporary wireframes.
+- Kenney Music Jingles: optional temporary UI/event placeholder only, not soundtrack or final score.
+- Cenji Low Poly Winter Nature Pack: excluded from active sourcing because the exact license was not sufficiently established and the low-poly look is not a fit for final foreground art.
+- OpenGameArt: discovery catalogue only, not an approved source pack. Individual track/model licenses and quality must be checked separately; unclear-license assets are excluded.
+- Google Fonts: font discovery only, not a visual asset pack. Select a specific family only after license, Turkish glyph coverage and phone readability are checked.
+
+### Still worth evaluating as focused candidates (not approved or imported)
+- Poly Haven — CC0 PBR materials/HDRIs and selected environment models. High-detail models and large textures need mobile optimization; realistic materials can help a coherent scene.
+- ambientCG — CC0 PBR surface materials. Supporting material library, not a source of finished characters or environments.
+- Classic Dark Fantasy RPG UI Kit by Amompharetus — strongest current UI candidate because its publisher listing describes a Godot 4 theme and coherent dark-fantasy UI set. Inspect actual files at phone resolution; reject if generic, cluttered or cheap.
+- Dark Fantasy FREE UI & HUD Kit by AnnoMotion — supplementary UI candidate only; compare actual assets against the primary kit before choosing one. Do not combine packs just to increase quantity.
+- Quaternius and other stylized packs must pass a representative in-game quality review; free Standard availability does not imply final-art approval.
+
+### Strict visual acceptance test (must pass every item)
+1. Representative screenshot in the actual Godot project looks coherent with the approved cinematic dark-fantasy target — not like a generic low-poly mobile game or mixed asset-store demo.
+2. Character silhouettes, faces, clothing, materials and animation deformation look intentional at phone resolution.
+3. Environment assets have believable scale, surface response, variation, lighting and composition; no obvious repeated modular seams or toy-like proportions.
+4. UI looks bespoke and readable, with restrained ornament, consistent iconography and proper touch spacing; no mismatched pack collage.
+5. VFX and audio are polished and tonally consistent; no generic/cartoon effects merely because they are free.
+6. Godot 4 import, Android frame-time, memory and texture budgets are acceptable.
+7. Exact free download tier and license are verified and preserved.
+8. User sees and approves the representative sample before any bulk integration.
+
+Decision rule: If a candidate fails the visual test, reject it even if free and CC0. Leave the category open and research another genuinely free source or create an original lightweight solution. Never lower the quality bar to fill a checklist.
