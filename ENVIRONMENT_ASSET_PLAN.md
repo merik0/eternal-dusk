@@ -132,3 +132,15 @@ https://polyhaven.com/
 - [ ] First region blockout assembled.
 
 **Note:** This is a sourcing plan. The candidate assets are not yet part of the project files.
+
+
+## Visual quality cleanup — 2026-12-08
+
+The current Quaternius environment packs and the low-poly winter pack are not approved as final environment art. Their free availability and modular quantity do not prove they meet the approved cinematic dark-fantasy quality target.
+
+- Quaternius Stylized Nature, Medieval Village and Fantasy Props may be used only for greyboxing, layout tests, distant/background set dressing or a carefully reviewed subset. Do not build the final foreground/world identity from obvious low-poly pack pieces.
+- Cenji Low Poly Winter Nature Pack is excluded from active sourcing until its exact license is proven; its low-poly style is not approved for final foreground use.
+- Poly Haven and ambientCG remain useful supporting sources for PBR surfaces, HDRIs and selected optimized models; they are not complete world kits. Avoid raw high-poly/8K assets on Android.
+- Castle/cave packs remain unapproved candidates until actual geometry, texture quality, license and style are inspected. No pack is accepted merely because its listing says CC0 or provides many objects.
+- Build a representative Kül Geçidi scene sample with consistent materials, lighting, fog and composition before selecting any production pack. A pack that looks like a cheap mobile game in context must be rejected.
+- All imports require a verified $0 tier/license and explicit user approval.
