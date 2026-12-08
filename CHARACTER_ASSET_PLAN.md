@@ -59,3 +59,14 @@ Do not finalize names, biographies, facial details, or exact outfits in this tec
 - [ ] Six final hero designs approved.
 
 **Important:** The models are selected as the first pipeline candidate, not yet integrated. No imported character or runtime test is claimed until the actual asset files are in the repository and inspected.
+
+
+## Visual quality decision — 2026-12-08
+
+The Quaternius base characters, outfits and animation archive remain technical pipeline candidates only, not approved final hero art. Their free/CC0 status does not establish that their appearance meets the approved cinematic, semi-stylized dark-fantasy target.
+
+- Do not replace the capsule placeholder with these models as final heroes solely because they are free or easy to rig.
+- They may be used for a temporary rig/retargeting test only if useful; keep them out of final presentation if they look generic, low-poly or toy-like.
+- Final six hero visuals require a coherent premium-looking style, distinct silhouettes, convincing materials, good facial/cloth detail and polished animation, while remaining mobile performant.
+- Do not search for paid alternatives. If no suitable $0 licensed candidate is found, record the gap and propose an original lightweight workflow.
+- Before any import, show a representative sample and obtain the user's explicit approval.
