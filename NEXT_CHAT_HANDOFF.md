@@ -212,3 +212,18 @@ The user explicitly requires:
 The first run of the new Keeper regression test exposed a test-harness issue, not a game-script defect: the standalone SceneTree test referenced the project autoload name `GameSession`, which is not available as a compile-time identifier in this script context. The test now explicitly instantiates `scripts/game_session.gd` and uses that session instance for its assertions and state changes. Correction commit: `d2f2483e2c8f372dcaac83b8daa86fc48ac064af`.
 
 Latest workflow run for the correction: `48100510819`, queued at the time of this note. Do not mark the regression or full CI as passing until this run completes. The earlier run `48100039180` passed on the initial test commit, but it did not include the workflow step; workflow run `48100151110` failed at the test compile step described above. No gameplay code was modified. Next action: inspect run `48100510819`; if it passes, continue with user verification of the Keeper journal and encounter/victory return. If it fails, inspect the exact new log before editing further.
+
+
+## Asset source continuity — user-requested rule (2026-12-08)
+
+The user explicitly asked that asset-source decisions and links be saved in GitHub so a new chat does not lose them.
+
+- **First action for any art/asset task:** read `ASSET_SOURCES.md`, `CHARACTER_ASSET_PLAN.md`, `ENVIRONMENT_ASSET_PLAN.md` and `UI_ASSET_PLAN.md`. Use the exact existing shortlist and publisher links before looking for alternatives.
+- Do not say the source list is complete. It is a good starter shortlist, but not production-complete.
+- Existing Quaternius Universal Animation Library is already listed as a candidate. Test it with a representative character before adding another animation source; no pack is approved/imported yet.
+- Additional researched candidates now recorded in `ASSET_SOURCES.md`: Kenney Particle Pack (supplementary 2D particle textures), Kenney Interface Sounds, Kenney Music Jingles (short cues only), and Google Fonts as a discovery source for SIL OFL 1.1 fonts.
+- OpenGameArt is recorded only as a track-discovery source; verify each individual track's license. A complete background score and final-quality 3D VFX/character assets remain open gaps.
+- These are candidates/proposals, not approved imports. Do not download/import anything without the user's explicit approval. Verify each exact archive, license, format, Godot compatibility, Turkish font glyphs, and Android performance; retain license files and update the source table.
+- Never claim a candidate is downloaded, integrated or tested until repository evidence supports that status.
+
+**Latest CI warning to preserve:** Actions run `48100732342` on commit `d5c179cdd8b1910914897bfd238f6530e41a84ef` failed in `Test Waystone Keeper inscription quest progression`. The log reports a GDScript parse error: identifier `session` is not declared at lines 23, 24, 30 and 35 of `tests/waystone_keeper_quest_progression.gd`. Mobile touch-routing test, resource import and main-menu run passed; later workflow steps were skipped. This regression test is **not passing** and needs a focused source inspection/fix before relying on it. Do not make asset work the next task ahead of the approved first-slice regression check.
