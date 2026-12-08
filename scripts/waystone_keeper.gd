@@ -91,21 +91,24 @@ func _interact() -> void:
 	if not player_nearby or dialogue_panel.visible:
 		return
 	var world := get_parent()
+	var game_session: Variant = get_node_or_null("/root/GameSession")
+	if game_session == null:
+		push_error("Waystone Keeper could not find /root/GameSession.")
+		return
 	var dialogue := ""
-	if not bool(GameSession.story_flags.get(QUEST_STARTED, false)):
-		GameSession.set_story_flag(QUEST_STARTED)
+	if not bool(game_session.story_flags.get(QUEST_STARTED, false)):
+		game_session.set_story_flag(QUEST_STARTED)
 		dialogue = "Yol Bekçisi\n\nKülün altındaki yazıtı bul. Bu geçidin neden sustuğunu öğrenmeliyiz."
-	elif bool(GameSession.story_flags.get(INSCRIPTION_FOUND, false)) and not bool(GameSession.story_flags.get(QUEST_COMPLETE, false)):
-		GameSession.set_story_flag(QUEST_COMPLETE)
+	elif bool(game_session.story_flags.get(INSCRIPTION_FOUND, false)) and not bool(game_session.story_flags.get(QUEST_COMPLETE, false)):
+		game_session.set_story_flag(QUEST_COMPLETE)
 		dialogue = "Yol Bekçisi\n\nYazıtı buldun. İlerideki karanlıkta bir şey kıpırdıyor. Hazırlan."
-	elif bool(GameSession.story_flags.get(QUEST_COMPLETE, false)):
+	elif bool(game_session.story_flags.get(QUEST_COMPLETE, false)):
 		dialogue = "Yol Bekçisi\n\nİleride dikkatli ol. Geçidin sessizliği artık bozuldu."
 	else:
 		dialogue = "Yol Bekçisi\n\nKadim Yazıt'ı geçidin kuzeyinde ara."
 	_show_dialogue(dialogue)
 	if world != null and world.has_method("refresh_quest_objective"):
 		world.refresh_quest_objective()
-
 
 func _show_dialogue(message: String) -> void:
 	if not is_instance_valid(dialogue_panel) or not is_instance_valid(dialogue_label):
