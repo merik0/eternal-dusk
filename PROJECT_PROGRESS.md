@@ -222,3 +222,15 @@ A source-level combat HUD audit inspected `scripts/combat.gd` and `scenes/combat
 
 ### Permanent work-session rule
 Before each session, check the live GitHub repository, current commit, latest Actions run, this tracker, `README.md`, `MASTER_PROJECT_RULES.md`, `NEXT_CHAT_HANDOFF.md` and `DEVELOPMENT_LOG.md`. Ask for permission before repository/game changes. At the end of every approved session, record inspected/changed files, exact work, commit(s), test results, untested areas, remaining work and the exact next task in `DEVELOPMENT_LOG.md`; refresh this tracker and handoff, and update README when the verified project checkpoint changes. Verify all writes by fetching the files again. Never report unverified work as complete.
+
+
+## 2026-12-08 — Mobile interaction button input routing
+
+- [x] Diagnosed source-level touch routing conflict: full-screen MobileControls root changed from scene IGNORE to script STOP at runtime.
+- [x] Narrow fix committed: MobileControls root now keeps GUI mouse/touch routing transparent (IGNORE); joystick continues using its existing raw touch input path.
+- [x] Added tests/mobile_controls_touch_routing.gd and wired it into CI.
+- [ ] Verify CI run for workflow commit 7df36e1b820e6e6a1591fb64aa54726f6a223927.
+- [ ] User retests KONUŞ and İNCELE on Android using the updated project.
+- [ ] If the button works, verify dialogue text, close/reopen, quest flag progression, and inscription-to-keeper turn-in.
+
+Commits: code 15421c9903cf761fe45d4500961bcac28efdc6cd; regression test 7c44e667ba6994b03f8bee3d4ceb06e3682ce52f; CI workflow 7df36e1b820e6e6a1591fb64aa54726f6a223927. No device retest or APK export yet.
