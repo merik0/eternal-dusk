@@ -129,6 +129,16 @@ theme_override_font_sizes/font_size = 16
 theme_override_colors/font_color = Color(0.76, 0.79, 0.82, 1)
 text = "Keşfe başla. Kontrol noktasından geçerek ilerlemeni kaydet."
 
+[node name="QuestObjective" type="Label" parent="CanvasLayer"]
+offset_left = 24.0
+offset_top = 116.0
+offset_right = 720.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.91, 0.84, 0.67, 1)
+autowrap_mode = 3
+text = "HEDEF: Yol Bekçisi ile konuş"
+
 [node name="MobileUI" type="CanvasLayer" parent="."]
 
 [node name="MobileControls" parent="MobileUI" instance=ExtResource("2_controls")]
