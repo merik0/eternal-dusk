@@ -271,3 +271,18 @@ Latest workflow run for the correction: `48100510819`, queued at the time of thi
 **Rule:** $0 exact download + compatible license + Godot/Android compatibility + cinematic dark-fantasy visual quality are all mandatory. A candidate must be shown in Godot at phone resolution and explicitly approved before download/import. If no free asset passes, leave the gap open or create original lightweight assets. No paid assets and no lowering the quality bar.
 
 **Changes:** Documentation only. No game code, scenes, third-party assets or canon changed. No Android/device test was run. Recent documentation-triggered Actions runs are failing; inspect the latest failure separately. The Waystone Keeper regression test remains an outstanding technical blocker and is not fixed by this documentation cleanup.
+
+
+## 2026-12-08 — Latest CI green; first-slice code trace
+
+**Verified repository state:** commit `4507eaeeb627936d48dfdf05b636bf5802327c88`; GitHub Actions run `48115466492` completed successfully. All 12 workflow steps passed, including resource import, main menu, mobile touch-routing, Waystone Keeper quest progression, one-time reward claims, new-campaign validation, checkpoint quest-flag restoration, checkpoint save roundtrip and prototype-screen smoke tests.
+
+**Files inspected:** `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`, `MAIN_QUEST_SCRIPT.md`, `scripts/campaign_world.gd`, `scripts/game_session.gd`, `scripts/waystone_keeper.gd`, `scripts/ash_pass_inscription.gd`, `scripts/campaign_checkpoint.gd`, `scripts/ash_pass_encounter.gd`, `scripts/combat.gd`, `scripts/player_controller.gd`, `scripts/main_menu.gd`, `scripts/party_select.gd`, and `scenes/campaign_world.tscn`.
+
+**Flow traced in code:** New Game -> party selection -> campaign world -> Keeper objective -> inscription -> Keeper turn-in -> gated encounter -> combat -> victory flag/rewards -> return to campaign world. Pending encounter resumption and defeat retry paths are also present in code. The Keeper regression and save/checkpoint paths now have automated coverage. The full touch-only sequence has not yet been observed end-to-end on a real Android phone.
+
+**Confirmed status:** The CI-verified tests pass. The Ash Pass scene remains a prototype slice; its encounter reuses the Oath-Eater prototype. Visual assets remain placeholders/prototype geometry; no final-quality third-party art pack has been imported. No APK export or full device gameplay test is recorded.
+
+**Changes in this entry:** Documentation checkpoint updates only. No gameplay code, scenes, assets, or canon changed.
+
+**Single next task:** Add a focused automated integration test for the full Ash Pass progression and combat-return state transitions, including victory completion and defeat retry, then run CI. Do not expand world content or import assets before this first-slice loop is verified.
