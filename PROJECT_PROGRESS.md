@@ -158,3 +158,7 @@ The first test build is ready only when all are true:
 ## Development activity log
 
 Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every work session. It records files inspected/changed, commit SHA, checks run, remaining issues and the next task. Never repeat a feature without checking this log and the current code first.
+
+## Latest user-confirmed device/editor test (2026-12-08)
+
+The user reports that pressing Run in Godot Android Editor 4.8.rc1 successfully launched the existing main menu and it looked good. This verifies **main-menu launch only**. It does not verify campaign-world gameplay, touch joystick movement, party selection, combat, save/resume, Android export or APK installation. Keep the full first-phone-test checklist unchecked until those are tested.
