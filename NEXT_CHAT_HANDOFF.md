@@ -236,3 +236,8 @@ The user clarified that all asset recommendations must be **free and good qualit
 - Google Fonts is a catalogue: verify each chosen font's exact license and Turkish glyph coverage. OpenGameArt is discovery only; verify each individual track is $0 and licensed for intended game use.
 - Never propose paid upgrades, Patreon-only content, subscriptions or paid plugins. If no quality free candidate fits, document the gap or consider an original lightweight implementation.
 - Do not download/import until the user explicitly approves.
+
+
+## Strict visual quality cleanup — 2026-12-08
+
+The user requires all assets to cost $0 and explicitly rejects cheap/low-quality graphics. No third-party candidates have been downloaded or imported, so there was nothing in-game to delete. The source list has been reconciled: Quaternius low-poly/stylized packs are technical/greybox/background candidates only; Kenney Particle Pack and generic Kenney UI are not approved final art; Kenney jingles/interface sounds are temporary audition-only candidates; Cenji low-poly winter pack is excluded pending license/quality proof. Poly Haven/ambientCG are supporting PBR/HDRI sources only. Amompharetus is the primary UI candidate to inspect and AnnoMotion secondary; neither is approved. Read the authoritative cleanup section in ASSET_SOURCES.md and the three asset plans before art work. Show a Godot phone-resolution sample and get explicit user approval before any import. If no free candidate meets the visual bar, leave the gap open or create original lightweight art; never use paid assets or lower quality.
