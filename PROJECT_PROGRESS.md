@@ -166,3 +166,4 @@ The user reports that pressing Run in Godot Android Editor 4.8.rc1 successfully 
 ## Small main-menu consistency fix (2026-12-08)
 
 The Continue button's stale “HİKÂYE KAYDI YAKINDA” placeholder caption was changed to “DEVAM ET” in `scenes/main_menu.tscn` (commit `5275f46c2c0d89b73e4a944b718ad111a7574bdf`). Existing Continue logic was not rewritten. Scene text was re-fetched and verified; CI for this code commit is not yet confirmed, and the new caption has not yet been retested on the user's phone. See `DEVELOPMENT_LOG.md`.
+**CI result:** GitHub Actions run `48061290425` completed successfully on code commit `5275f46c2c0d89b73e4a944b718ad111a7574bdf`. Resource import, main-menu run and all prototype-screen smoke tests passed. This is automated headless CI, not a real-device retest of the changed label or full gameplay.
