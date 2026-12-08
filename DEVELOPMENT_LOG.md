@@ -236,3 +236,25 @@ This is an append-only handover log. It records what an assistant actually inspe
 The first run of the new Keeper regression test exposed a test-harness issue, not a game-script defect: the standalone SceneTree test referenced the project autoload name `GameSession`, which is not available as a compile-time identifier in this script context. The test now explicitly instantiates `scripts/game_session.gd` and uses that session instance for its assertions and state changes. Correction commit: `d2f2483e2c8f372dcaac83b8daa86fc48ac064af`.
 
 Latest workflow run for the correction: `48100510819`, queued at the time of this note. Do not mark the regression or full CI as passing until this run completes. The earlier run `48100039180` passed on the initial test commit, but it did not include the workflow step; workflow run `48100151110` failed at the test compile step described above. No gameplay code was modified. Next action: inspect run `48100510819`; if it passes, continue with user verification of the Keeper journal and encounter/victory return. If it fails, inspect the exact new log before editing further.
+
+
+## 2026-12-08 — Repository-first asset source review and new-chat continuity
+
+**User request:** Save the asset-source discussion in GitHub so it survives a new chat, review whether the existing sources are sufficient, and record any useful additional sources.
+
+**Repository sources inspected:** `ASSET_SOURCES.md`, `MASTER_PROJECT_RULES.md`, `README.md`, `NEXT_CHAT_HANDOFF.md`, `PROJECT_PROGRESS.md`, `DEVELOPMENT_LOG.md`, `CHARACTER_ASSET_PLAN.md`, `ENVIRONMENT_ASSET_PLAN.md`, and `UI_ASSET_PLAN.md`.
+
+**Finding:** The existing list is a solid starter shortlist for characters, environments, architecture, materials and UI, but it is not a production-complete asset library. The Quaternius Universal Animation Library was already present as a candidate; do not duplicate it or claim it is approved/integrated. First test a representative clip/rig with one project character.
+
+**New sources recorded in `ASSET_SOURCES.md`:**
+- Kenney Particle Pack — supplementary 2D particle textures/masks only; not a finished 3D VFX library.
+- Kenney Interface Sounds — interface feedback audio candidate.
+- Kenney Music Jingles — short event cues only, not a looping soundtrack.
+- Google Fonts — discovery source only; select individual families only when their exact font files are SIL OFL 1.1 and include required Turkish glyphs.
+- OpenGameArt — music discovery source only; every individual track must be checked at its own page/license.
+
+**Remaining asset gaps:** a complete looping background score, final-quality 3D VFX, and final character/animation quality selection. No candidate was downloaded or imported. No user approval for asset import was inferred. No game code, scenes, assets or canon changed.
+
+**CI status discovered during this session:** Latest Actions run `48100732342` on commit `d5c179cdd8b1910914897bfd238f6530e41a84ef` failed at the Waystone Keeper regression test. The exact log reports GDScript parse errors because identifier `session` is not declared at test lines 23, 24, 30 and 35. The mobile touch-routing regression, resource import and main-menu run passed; later steps were skipped. Do not claim the Keeper test/CI passed. This source-documentation task does not fix that failure.
+
+**Next task:** Continue the user's already-approved first-region work by inspecting `tests/waystone_keeper_quest_progression.gd` and its referenced scripts, fixing only the confirmed test-scope/parse issue, then rerun CI. Do not expand into asset imports or new region content until the regression test is verified and the first-slice flow is checked.
