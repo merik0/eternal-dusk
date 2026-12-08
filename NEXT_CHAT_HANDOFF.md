@@ -129,3 +129,36 @@ Added `tests/campaign_checkpoint_roundtrip.gd` to verify valid checkpoint persis
 - Existing interaction is touch-based (on-screen KONUŞ / İNCELE buttons); do not add keyboard-only controls.
 - Known limitation remains: Ash Pass encounter reuses Oath-Eater combat prototype; placeholder visuals remain; Android export and real-device validation are not complete.
 - Next safe task: audit mobile HUD/combat layout at phone aspect ratios without inventing or changing orientation; fix only demonstrated clipping/overlap/touch-target defects.
+
+
+## Mandatory session checkpoint — 2026-12-08
+
+**Last verified repository checkpoint before this documentation update:** commit `f2ef25931354014179b61aab10b85c6311da596c`. Latest Actions run checked: `48079759022`, completed with `success` on that commit. This is headless CI, not an Android build/device test.
+
+### Exact last completed work
+- Re-fetched the canonical project rules, README, handoff, progress, development log, and improvement proposals from the default branch.
+- Re-inspected `scripts/combat.gd` and `scenes/combat.tscn`.
+- Confirmed the combat UI is assembled in a vertical `VBoxContainer` with enemy information/intent, target selection, party status, turn/result labels, action buttons and battle log.
+- This is a **potential short-phone-viewport overflow risk only**. No phone screenshot or runtime test has confirmed clipping.
+- No gameplay code, scene, art, asset or design was changed in this audit.
+- The checked CI run passed automated headless checks (resource import, main-menu run, reward idempotency, new-campaign validation, checkpoint quest-flag migration, checkpoint round-trip and prototype-screen smoke tests).
+
+### Current state and remaining work
+- Existing main-menu launch was previously reported successful in Godot Android Editor 4.8.rc1. That verifies only the main menu.
+- Ash Pass encounter still reuses the Oath-Eater combat prototype; it is not a bespoke Ash Pass encounter.
+- Placeholder visuals remain. Original/licensed character, enemy and environment assets are not yet integrated.
+- Android export/APK and full real-device gameplay validation remain incomplete.
+- Next technical focus: verify combat HUD at phone aspect ratios and check touch-target/readability behavior. Do not redesign the HUD or alter orientation/controls until a concrete issue is demonstrated and the user approves the proposed fix.
+
+### User's mandatory workflow instruction
+The user explicitly requires:
+1. Check the live GitHub repository before starting each continuation chat.
+2. Read the master rules, README, handoff, progress tracker and latest development log; inspect relevant code/scenes.
+3. Tell the user what is done, what remains, the last verified checkpoint and the next exact task.
+4. **Ask the user for permission before making repository/game changes.** Wait for explicit approval; do not interpret a vague “continue” as blanket permission for unrelated changes.
+5. Record every work session in GitHub. Append a truthful entry to `DEVELOPMENT_LOG.md`; update `PROJECT_PROGRESS.md`, `README.md` and this handoff when needed so the next chat knows the exact state.
+6. Record files inspected/changed, exact work performed, commit SHA, CI run/result, what was not tested, remaining issues, approvals needed and next task.
+7. Re-fetch updated files and verify GitHub writes before claiming they were saved.
+8. Never claim APK/device testing, asset integration or completed gameplay without evidence.
+
+**First action in the next chat:** re-fetch the current versions of these continuity files and check latest commit/Actions; do not rely on this checkpoint if newer commits exist.
