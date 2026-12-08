@@ -91,3 +91,23 @@ This is an append-only handover log. It records what an assistant actually inspe
 
 **Next task:** Confirm run `48062275478`; if the new regression test fails, inspect its exact Godot error and fix only that test/defect. After it passes, continue auditing the first-slice save/return flow and add similarly focused tests before visual asset integration.
 **Final CI verification:** Run `48062275478` completed with `success` on workflow commit `9967b16a899377b7f3144add73995bd04a00baa6`. The new one-time reward persistence regression test passed, as did resource import, main-menu run and all existing prototype-screen smoke tests. This is headless CI only; no new Android device test or APK export was performed.
+
+## 2026-12-08 — Protect existing progress when starting a new campaign
+
+**Inspected:** `scripts/party_select.gd`, `scripts/game_session.gd`, campaign checkpoint save/load, current tests and CI workflow.
+
+**Confirmed defect:** The party-selection confirmation handler cleared the current campaign checkpoint and story flags before validating the requested trio. A malformed/invalid party could therefore erase existing progress even though starting the new campaign failed.
+
+**Changed:**
+- `scripts/game_session.gd`: added `start_new_campaign(hero_ids)`. It validates exactly three unique unlocked heroes first; only after validation does it set the selected trio, clear old story flags/checkpoint and save once.
+- `scripts/party_select.gd`: confirmation now calls the new validated operation and shows an error without clearing progress if validation fails.
+- `tests/new_campaign_validation.gd`: added coverage for duplicate and locked hero selections preserving the existing party/story/checkpoint, plus valid trio reset and save/reload.
+- `.github/workflows/godot-check.yml`: added the new-campaign validation regression test to CI.
+
+**Commits:** session `d99c4a0c48a52972abfac70debb06c3d35477047`; party UI `23582c027722e56901f1b51e775ef7868a6dade0`; test `c0cf49f9c669711225501a2ce5df8694be646ef8`; CI `ebbeee68949ddb59fca9aa617bf73911e5f85d70`.
+
+**Verification:** CI run `48070661593` passed after the code/test commits but before the new regression test was wired into CI. CI run `48070880341` includes the new test and was **in progress** at the time of this entry; do not mark the new test passed until that run completes successfully. No Android device retest or APK export was performed.
+
+**Design preserved:** exactly six canonical heroes and exactly three active party members; no new story content, region, currency or gameplay system.
+
+**Next task:** Confirm CI run `48070880341`. If it passes, continue auditing the existing first-slice checkpoint/quest restoration behavior; if it fails, fix only the reproducible regression/test issue.
