@@ -20,6 +20,9 @@ jobs:
       - name: Run main menu
         run: godot --headless --path . res://scenes/main_menu.tscn --quit-after 10
 
+      - name: Test one-time battle reward claims
+        run: godot --headless --path . --script res://tests/reward_claim_idempotency.gd
+
       - name: Smoke-test prototype screens
         shell: bash
         run: |
