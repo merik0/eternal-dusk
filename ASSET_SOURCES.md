@@ -20,6 +20,15 @@ This file records candidate third-party assets before they are imported. Every p
 | Forest and natural regions | Quaternius — Stylized Nature MegaKit | https://quaternius.com/packs/stylizednaturemegakit.html | CC0; 116 textured nature models; glTF available; source version includes Godot implementation. | Candidate |
 | Medieval settlement / architecture | Quaternius — Medieval Village MegaKit | https://quaternius.com/packs/medievalvillagemegakit.html | CC0; 300+ modular pieces; glTF available; grid-based construction; source version includes Godot implementation. | Candidate |
 
+
+## Additional high-quality environment sources
+
+| Purpose | Source | License / compatibility notes | Status |
+|---|---|---|---|
+| Environment models, HDRIs and textures | https://polyhaven.com/ | Published assets are CC0; verify each asset page and preserve source metadata. Prefer optimized glTF/GLB where offered. | Candidate |
+| PBR materials, ground surfaces and environment textures | https://ambientcg.com/ | CC0 asset library; verify downloaded asset metadata and retain license information. | Candidate |
+| Engine implementation reference | https://docs.godotengine.org/en/stable/ | Official Godot documentation; documentation reference, not a game asset. | Reference |
+
 ## Integration checklist
 
 - [ ] Download the selected free package from its publisher page.
