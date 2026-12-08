@@ -60,3 +60,46 @@ These are researched candidates, not yet imported assets. No third-party model o
 - Before integration, check each asset's exact license, formats, polygon/texture budgets, skeleton compatibility, scale, Android rendering cost and whether it matches Eternal Dusk's art direction.
 - No listed pack is claimed to be downloaded, integrated, tested or shipped unless the project contains the actual files and the relevant checks have passed.
 
+
+
+## Additional source categories and gap review (checked 2026-12-08)
+
+The current list is a **starter shortlist, not a complete production asset library**. Keep using the existing sources first; do not replace them or add duplicates without a concrete gap.
+
+### Character animation
+
+| Purpose | Existing candidate | Source | License / compatibility notes | Status |
+|---|---|---|---|---|
+| Humanoid animation set | Quaternius — Universal Animation Library | https://quaternius.com/packs/universalanimationlibrary.html | The publisher page describes 120+ retargetable humanoid animations and a CC0 license, with Godot-compatible exports. Verify the exact downloaded archive, included license, rig mapping and clip quality against Eternal Dusk's six character bases. | Already listed above — candidate only; not imported or approved for final use |
+
+**Gap decision:** No extra animation publisher is needed yet. First test the already-listed Quaternius animation candidate with one representative character. The Character Asset Plan's “no animation pack approved yet” means no pack has passed the project's integration/quality gate; it does not mean the source is missing from this shortlist.
+
+### Visual effects (supplementary 2D source)
+
+| Purpose | Asset pack | Source | License / compatibility notes | Status |
+|---|---|---|---|---|
+| Particle textures / 2D VFX masks | Kenney — Particle Pack | https://kenney.nl/assets/particle-pack | Publisher lists 80 particle assets and CC0. This is a supplementary 2D texture source for particle materials/masks; it is **not** a complete 3D spell/VFX library. Check texture dimensions, style fit and Android cost. | Candidate — not downloaded/imported |
+
+### Audio
+
+| Purpose | Asset pack / source | Source | License / compatibility notes | Status |
+|---|---|---|---|---|
+| Menu and interface feedback | Kenney — Interface Sounds | https://kenney.nl/assets/interface-sounds | Publisher lists 100 audio assets and CC0. Keep the pack's license file and inspect the actual OGG/WAV contents before use. | Candidate — not downloaded/imported |
+| Short event cues | Kenney — Music Jingles | https://kenney.nl/assets/music-jingles | Publisher lists 85 short audio jingles and CC0. These are brief event cues, **not** a full looping soundtrack. | Candidate — not downloaded/imported |
+| Background music discovery | OpenGameArt | https://opengameart.org/ | Discovery source only. Every individual track must be checked on its own source page; do not assume the site or a collection page gives every track the same license. Prefer clearly documented CC0 tracks for the simplest project attribution workflow. | Discovery reference — no track selected |
+
+### Fonts and text
+
+| Purpose | Source | License / compatibility notes | Status |
+|---|---|---|---|
+| Readable UI / title fonts | Google Fonts | https://fonts.google.com/ — select only a family whose own files/page clearly identify SIL Open Font License 1.1 (OFL). Verify Turkish glyph coverage (ğ, Ğ, ş, Ş, ı, İ, ö, Ö, ü, Ü, ç, Ç), weights, readability at phone size and font file size. Preserve the exact OFL and copyright notices. | Discovery source — no font selected |
+
+### New source review rules
+
+1. These additions are **proposals/candidates**, not user-approved imports. Do not download, import, or replace existing assets without the user's explicit approval.
+2. Check the exact publisher page and the exact archive's included license at download time. A platform, publisher, or collection's general license statement is not a substitute for the individual asset's license.
+3. Preserve license/readme/attribution notices and record the exact asset version/date.
+4. Test a small sample in the existing Godot 4 project before any bulk import. Check rig/material compatibility, texture memory, draw calls, shader cost, audio size and Android performance.
+5. Avoid mixing packs with visibly incompatible art styles. Prefer the existing art direction and adjust materials/lighting rather than building a patchwork of unrelated packs.
+6. Do not treat a particle texture pack as finished VFX, short jingles as a full soundtrack, or an animation library as final character animation without in-project review.
+7. Before searching for more sources, inspect this file and the three asset plans. Search externally only for a clearly documented missing category or a quality gap in an existing candidate.
