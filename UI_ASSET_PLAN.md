@@ -84,3 +84,10 @@ The project is not locked to one pack. These are supplementary candidates, not y
   - Publisher states CC0 1.0 and 9-slice-friendly flat centres.
   - Candidate for the in-game HUD and inventory once downloaded and the included license is checked. It is a stronger supplementary source than mixing unrelated icon packs into the main menu.
   - Status: researched, not downloaded/imported.
+
+
+## Strict visual-quality decision — 2026-12-08
+
+The Classic Dark Fantasy RPG UI Kit remains the primary pack to inspect, and AnnoMotion remains secondary; **neither is approved or imported**. The generic Kenney UI Pack/Fantasy UI Borders and AI-assisted Cursed Essentials icons are not approved for the final game's visual identity. The Station Supply free sample must not be represented as the full paid kit. No pack may be selected from its thumbnail or file count alone.
+
+Before approval, show the actual menu, dialogue panel, journal and combat HUD in Godot at phone resolution. Reject cluttered, generic, mismatched, low-resolution or cheap-looking results. Prefer one coherent bespoke dark-fantasy UI system over mixing unrelated packs. Confirm exact $0 download, license, Turkish text readability, touch spacing and Android performance. If no free pack passes, keep the UI gap open and create original Godot Control/Theme assets. No download/import without the user's explicit approval.
