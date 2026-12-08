@@ -42,3 +42,21 @@ This file records candidate third-party assets before they are imported. Every p
 ## Important
 
 These are researched candidates, not yet imported assets. No third-party model or animation is claimed to be integrated until the actual files are present in the repository and verified.
+
+
+## Additional shortlisted packs (checked 2026-12-08)
+
+| Purpose | Asset pack | Source | License / compatibility notes | Status |
+|---|---|---|---|---|
+| Medieval/fantasy props and set dressing | Quaternius — Fantasy Props MegaKit | https://quaternius.com/packs/fantasypropsmegakit.html | Publisher lists CC0, 200+ low-poly props, shared texture sets, FBX/OBJ/glTF/Blend. The free Standard download is a subset; Source version adds engine scenes/collisions. Check the exact downloaded archive and its included license. | Candidate — not imported |
+| Dark fantasy 2D UI | Amompharetus — Classic Dark Fantasy RPG UI Kit | https://amompharetus.itch.io/classic-dark-fantasy-rpg-ui-kit | Publisher page describes 114 PNGs, 98 SVGs, Godot 4 theme/demo, CC0 art; bundled fonts use SIL OFL 1.1. Verify archive contents and font notices before shipping. This is a 2D UI kit, not 3D art. | Candidate — not imported |
+
+## Scope and quality notes
+
+- The current shortlist is a useful starter library, not a complete production-ready asset set for a cinematic, Expedition 33-inspired visual target.
+- Quaternius packs are stylized/low-poly. They can help with blockout, prototypes, props and selected background assets, but they may not meet the final character/hero quality target without substantial art direction, material work, rig/animation checks and replacement of unsuitable assets.
+- Poly Haven and ambientCG are material/environment support sources; they do not provide a complete cast, bespoke hero animations, narrative scenes or a finished game world.
+- The UI kit is a visual starting point only. It must be adapted for the project's Android screen sizes, touch targets and established UI design.
+- Before integration, check each asset's exact license, formats, polygon/texture budgets, skeleton compatibility, scale, Android rendering cost and whether it matches Eternal Dusk's art direction.
+- No listed pack is claimed to be downloaded, integrated, tested or shipped unless the project contains the actual files and the relevant checks have passed.
+
