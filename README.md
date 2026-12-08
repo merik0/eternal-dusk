@@ -41,6 +41,8 @@ These are fixed project decisions and must be preserved across future chats and 
 - Keep story, systems and progression decisions in their corresponding design documents listed below.
 - When continuing work in a new chat, read this README and the relevant design/source documents before changing project decisions.
 - A source listed as a candidate is not an integrated asset. Only mark it integrated after its files and license are present in the repository and verified.
+- In every new chat, read `ASSET_SOURCES.md` and the relevant character/environment/UI asset plans before searching elsewhere. Use the existing shortlist first, check the actual publisher pages and exact licenses, and add researched sources/gaps back to GitHub. New sources are proposals only; do not import/download without explicit user approval.
+- Current shortlist gaps and additions are recorded in `ASSET_SOURCES.md`: the existing Quaternius animation library remains a candidate; supplementary particle textures, interface audio, short music cues and font discovery sources have been added. Background music and final-quality 3D VFX/character art still need proper selection.
 
 ## Approved visual direction (2026-12-08)
 
