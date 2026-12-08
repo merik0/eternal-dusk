@@ -310,3 +310,12 @@ Every new chat must begin by checking the live repository, not by trusting a cha
 - Verify each font's own license and Turkish glyphs; verify each music track's individual price and license. Catalogue-wide assumptions are forbidden.
 - Quality is mandatory too: reject assets that fail art direction, Godot 4 compatibility, or Android performance. If no suitable high-quality free asset exists, document the gap or build an original lightweight solution; never switch to paid assets.
 - All downloads/imports still require explicit user approval.
+
+
+### Visual quality rejection policy (mandatory)
+- The user explicitly rejects cheap-looking, low-quality or generic graphics. Target: coherent, cinematic, atmospheric, semi-stylized original dark fantasy; Expedition 33 is broad presentation inspiration only.
+- Free/CC0 status is necessary but never sufficient. Reject low-poly/toy-like, generic, inconsistent, poorly textured, badly animated or cheap-looking assets in the actual game.
+- Prototype/blockout packs must not become final art by default. Quaternius stylized packs are technical/greybox/background candidates only unless a representative in-game sample passes the quality gate. Kenney generic particle/UI packs are not approved final visual assets.
+- Inspect actual files and render a representative sample in Godot at phone resolution. Check style coherence, material quality, silhouette, rig/animation, repetition/seams, readability, Android performance and exact $0 license.
+- If no genuinely high-quality free source passes, leave the category open or create original lightweight assets. Never lower quality or switch to paid assets.
+- No asset download/import without explicit user approval. Candidate/researched/reference is never the same as selected, integrated, CI-verified or device-verified.
