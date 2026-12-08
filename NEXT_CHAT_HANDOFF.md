@@ -45,12 +45,12 @@ The README is the status source of truth. At the last verified repository inspec
 
 ## Last verified automated check
 
-- Commit: `302a51ab54bd772774b1b37c873182ad0ebc5225`
-- Commit URL: https://github.com/merik0/eternal-dusk/commit/302a51ab54bd772774b1b37c873182ad0ebc5225
-- GitHub Actions run: `48051579721` — **completed / success**.
-- Successful steps: Godot resource import, main-menu run, smoke tests for prototype screens.
-- This is an automated headless CI check only. It does **not** prove Android export, phone performance, touch usability on a real device, complete quest progression, or full-game readiness.
-- No verified Android APK or real-device test is recorded by this checkpoint. Recheck the latest commit and workflow before reporting status in a future chat.
+- Commit: `4507eaeeb627936d48dfdf05b636bf5802327c88`
+- Commit URL: https://github.com/merik0/eternal-dusk/commit/4507eaeeb627936d48dfdf05b636bf5802327c88
+- GitHub Actions run: `48115466492` — **completed / success**.
+- All 12 workflow steps passed, including the Waystone Keeper quest progression, mobile touch-routing, one-time reward, new-campaign validation, checkpoint flag restoration, checkpoint save roundtrip and prototype-screen smoke tests.
+- This is an automated headless CI check only. It does **not** prove Android export, phone performance, touch usability on a real device, the entire first-slice flow, or full-game readiness.
+- No verified Android APK or complete real-device gameplay test is recorded. The user has separately confirmed that the project main menu opened in Godot Android Editor; this is not a complete device gameplay test. Recheck the latest commit and workflow before reporting status in a future chat.
 
 ## Example of the current prototype flow
 
