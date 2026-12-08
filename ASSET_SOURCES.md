@@ -103,3 +103,27 @@ The current list is a **starter shortlist, not a complete production asset libra
 5. Avoid mixing packs with visibly incompatible art styles. Prefer the existing art direction and adjust materials/lighting rather than building a patchwork of unrelated packs.
 6. Do not treat a particle texture pack as finished VFX, short jingles as a full soundtrack, or an animation library as final character animation without in-project review.
 7. Before searching for more sources, inspect this file and the three asset plans. Search externally only for a clearly documented missing category or a quality gap in an existing candidate.
+
+
+## Zero-budget quality policy — user requirement (2026-12-08)
+
+**Hard budget: $0 for every asset used in Eternal Dusk.** Never recommend paid tiers, subscriptions, paid plugins, Patreon-only files, or trial-only resources. Optional donations are acceptable only when the download itself is free. For mixed free/paid packs, use only the exact free tier and record its limitations. Verify the exact archive and license at download time.
+
+### Free candidates and limitations
+- **Quaternius Universal Animation Library** — free Standard download is the candidate; its Pro and Source archives are paid and excluded. Do not describe the whole 120+ collection as free. Test the Standard archive on one project character for rig/retargeting compatibility. Official page: https://quaternius.com/packs/universalanimationlibrary.html
+- **Kenney Particle Pack** — official pack page lists 80 particle assets at 512×512, CC0/free. Useful as 2D textures/masks, not a finished 3D VFX system. https://kenney.nl/assets/particle-pack
+- **Kenney Interface Sounds** — official page lists 100 UI sounds, CC0/free. https://kenney.nl/assets/interface-sounds
+- **Kenney Music Jingles** — official page lists 85 short jingles, CC0/free. Event cues only; not a looping soundtrack. https://kenney.nl/assets/music-jingles
+- **Kenney Impact Sounds** — free CC0 candidate for general impact/foley; select only sounds fitting the game's tone. https://kenney.nl/assets/impact-sounds
+- **Kenney UI Pack** — 430 UI assets, CC0/free candidate; check visual fit before use. https://kenney.nl/assets/ui-pack
+- **Google Fonts** — catalogue, not a blanket license. Verify the individual font's SIL OFL 1.1 (or compatible) license and Turkish glyphs ğ Ğ ş Ş ı İ ö Ö ü Ü ç Ç; retain its license. https://fonts.google.com/
+- **OpenGameArt** — discovery only. For each music track, verify exact $0 download, individual license, and game/commercial-use permission. Reject unclear, non-commercial, paid, or missing-license tracks.
+
+### Approval gate (every candidate)
+1. Exact archive costs $0; no subscription or paid account.
+2. Exact archive license permits intended game use; retain LICENSE/README/attribution.
+3. Free tier actually contains the needed files (no Pro/Source assumptions).
+4. Test in Godot 4 and on Android; check style, compatibility, and performance.
+5. User explicitly approves before download/import.
+
+If no high-quality free candidate fits a category, document the gap and consider an original lightweight Godot solution. Do not silently substitute a paid asset.
