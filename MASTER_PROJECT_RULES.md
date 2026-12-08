@@ -270,3 +270,7 @@ At the beginning of every new chat:
 ## New-chat continuity lock
 
 Every new assistant must follow the **Continuity lock** section in `NEXT_CHAT_HANDOFF.md`. The user explicitly requires continuation of this exact Eternal Dusk project without design drift. Do not invent or alter canon, do not restart/reboot the project, keep Android phone and touch-first constraints, inspect repository code before edits, and report only verified work. Repository documents are authoritative over chat summaries.
+
+## Development activity log
+
+Read and append to [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) at the end of every work session. It records files inspected/changed, commit SHA, checks run, remaining issues and the next task. Never repeat a feature without checking this log and the current code first.
