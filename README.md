@@ -133,3 +133,11 @@ Latest checked GitHub Actions run: `48074566222` on commit `5ed1a52b816980ae7f13
 ## User-requested improvement proposals (2026-12-08)
 
 Non-approved suggestions are tracked in [IMPROVEMENT_PROPOSALS.md](IMPROVEMENT_PROPOSALS.md). The current combat HUD source audit found a potential short-phone-viewport layout risk: its information, party status, action buttons and battle log are arranged in one vertical stack. This is not yet a confirmed device bug. No gameplay code or assets changed; the next step is phone-aspect testing before any HUD redesign.
+
+
+## Latest repository and CI recheck (2026-12-08)
+
+- Latest `main` commit checked: `f84a71d58d4dfe628c65c14f770a85cae861ce90` (`docs: add readability proposal`).
+- Latest GitHub Actions run checked: `48077839494`, completed successfully on that commit. Resource import, main-menu run, battle reward idempotency, new-campaign validation, checkpoint quest-flag migration, checkpoint round-trip and prototype-screen smoke tests all passed.
+- Combat HUD source audit: `scripts/combat.gd` builds enemy status/intent, target buttons, party status, turn description, result summary, five 48px action buttons and battle log in one vertical `VBoxContainer`. This confirms a short-viewport layout risk, not actual clipping on a phone. No layout or gameplay code changed; test the combat screen at phone aspect ratios before deciding on a redesign.
+- CI is headless only. No Android APK export or full real-device gameplay test is claimed.
