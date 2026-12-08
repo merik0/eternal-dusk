@@ -301,3 +301,12 @@ These rules apply to every assistant and every continuation chat. They are manda
 
 ### New-chat opening requirement
 Every new chat must begin by checking the live repository, not by trusting a chat summary. The assistant must read this file and the latest handoff/progress/log, verify the current commit and CI, then tell the user where the project actually stands before continuing. The repository checkpoint is the continuity mechanism for this project.
+
+
+### Zero-budget asset policy (mandatory)
+- Eternal Dusk assets must cost **$0**. Never recommend or import paid assets, paid tiers, Patreon-only files, subscriptions, trial-only resources, or paid plugins.
+- For mixed free/paid packs, use only the exact free tier and clearly record its contents and limits. Quaternius Universal Animation Library's free Standard archive is permitted for testing; its paid Pro/Source archives are excluded. Do not imply the entire 120+ collection is free.
+- Verify the exact archive license and intended game-use permissions; preserve license/readme/attribution. Free download does not automatically mean unrestricted use.
+- Verify each font's own license and Turkish glyphs; verify each music track's individual price and license. Catalogue-wide assumptions are forbidden.
+- Quality is mandatory too: reject assets that fail art direction, Godot 4 compatibility, or Android performance. If no suitable high-quality free asset exists, document the gap or build an original lightweight solution; never switch to paid assets.
+- All downloads/imports still require explicit user approval.
