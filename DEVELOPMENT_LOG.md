@@ -203,3 +203,12 @@ This is an append-only handover log. It records what an assistant actually inspe
 
 
 **Verification update (2026-12-08):** GitHub Actions run 48092455133 on workflow commit 7df36e1b820e6e6a1591fb64aa54726f6a223927 completed successfully. Its 'Test mobile controls do not block GUI touch buttons' step passed, as did all other CI steps (resource import, main menu, existing regressions and prototype scene smoke tests). This is headless CI only; no Android retest or APK export. Documentation-only commits followed; latest docs commit at this checkpoint is 1eeb18e6f659c68b13eff1e8857484ef96b6f3de, with Actions run 48093030797 still in progress. The touch-fix code and regression test are verified by run 48092455133.
+
+
+## Android verification update — 2026-12-08
+
+**User-reported device test:** After importing/running the updated project on their Android phone, the user confirmed that the Waystone Keeper dialogue now opens when tapping KONUŞ. This verifies the previously blocked interaction button is now working in the user's reported test.
+
+**Verified scope:** KONUŞ button activation and dialogue opening. Do not overstate this as full quest completion or full region validation; those remain untested.
+
+**Next test sequence:** (1) close the dialogue and reopen it; (2) verify dialogue text/progression; (3) use the İNCELE interaction on the white inscription; (4) return to the Keeper and verify the quest objective/turn-in updates; (5) check save/reload persistence. Preserve the current working touch-input fix and avoid unrelated redesign while testing.
