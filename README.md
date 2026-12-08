@@ -160,3 +160,12 @@ Non-approved suggestions are tracked in [IMPROVEMENT_PROPOSALS.md](IMPROVEMENT_P
 The user reported that KONUŞ appears beside the Waystone Keeper but tapping it does not open dialogue. Source inspection found the full-screen MobileControls Control was configured IGNORE in its scene but overwritten to STOP in _ready(), potentially consuming GUI button touches. Narrow fix committed in scripts/mobile_controls.gd (STOP → IGNORE), with regression test tests/mobile_controls_touch_routing.gd and CI wiring in .github/workflows/godot-check.yml.
 
 Commits: code 15421c9903cf761fe45d4500961bcac28efdc6cd; test 7c44e667ba6994b03f8bee3d4ceb06e3682ce52f; workflow 7df36e1b820e6e6a1591fb64aa54726f6a223927. CI for the workflow commit has not yet been checked; no Android retest/APK is claimed. Next: inspect Actions, then provide the updated project for the user's phone retest.
+
+
+## Android verification update — 2026-12-08
+
+**User-reported device test:** After importing/running the updated project on their Android phone, the user confirmed that the Waystone Keeper dialogue now opens when tapping KONUŞ. This verifies the previously blocked interaction button is now working in the user's reported test.
+
+**Verified scope:** KONUŞ button activation and dialogue opening. Do not overstate this as full quest completion or full region validation; those remain untested.
+
+**Next test sequence:** (1) close the dialogue and reopen it; (2) verify dialogue text/progression; (3) use the İNCELE interaction on the white inscription; (4) return to the Keeper and verify the quest objective/turn-in updates; (5) check save/reload persistence. Preserve the current working touch-input fix and avoid unrelated redesign while testing.
