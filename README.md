@@ -99,3 +99,7 @@ Design documents describe intended content. They are not equivalent to implement
 ## Development approach
 
 Work in small, verifiable stages. Keep design plans clearly separated from implemented features. Do not call a feature complete until it exists in the project and has been tested.
+
+## User-confirmed Android editor test (2026-12-08)
+
+The user successfully pressed Run in Godot Android Editor 4.8.rc1 and reported that the existing main menu launched and looked good. This is a main-menu-only test, not a complete gameplay, touch-control, save/resume, export or APK verification. See `DEVELOPMENT_LOG.md` for the inspected flow and next task.
