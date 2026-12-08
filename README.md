@@ -141,3 +141,15 @@ Non-approved suggestions are tracked in [IMPROVEMENT_PROPOSALS.md](IMPROVEMENT_P
 - Latest GitHub Actions run checked: `48077839494`, completed successfully on that commit. Resource import, main-menu run, battle reward idempotency, new-campaign validation, checkpoint quest-flag migration, checkpoint round-trip and prototype-screen smoke tests all passed.
 - Combat HUD source audit: `scripts/combat.gd` builds enemy status/intent, target buttons, party status, turn description, result summary, five 48px action buttons and battle log in one vertical `VBoxContainer`. This confirms a short-viewport layout risk, not actual clipping on a phone. No layout or gameplay code changed; test the combat screen at phone aspect ratios before deciding on a redesign.
 - CI is headless only. No Android APK export or full real-device gameplay test is claimed.
+
+
+## Latest verified continuation checkpoint (2026-12-08)
+
+- Repository checkpoint before this documentation update: `f2ef25931354014179b61aab10b85c6311da596c`.
+- Latest checked GitHub Actions run: `48079759022`, completed successfully on that commit. This is headless CI only.
+- Latest source audit: the combat HUD is a vertical stack of enemy information/intent, target selection, party status, turn/result labels, action buttons and battle log. Short phone viewport overflow is a potential risk, not a confirmed device bug.
+- No gameplay code, art or assets changed in that audit.
+- Next step: inspect the combat scene at the user's actual phone aspect ratio in Godot Android Editor. Do not redesign the HUD unless a concrete issue is demonstrated and the user approves the proposed change.
+- Android export, APK creation/installation and full real-device gameplay testing remain outstanding.
+
+**Continuity rule:** Every new chat must check the live GitHub repository and latest CI before continuing. The assistant must ask permission before making project changes. At the end of every approved work session, it must record inspected/changed files, exact work, commit SHA, checks/results, untested areas, remaining issues and next task in `DEVELOPMENT_LOG.md`, and refresh `PROJECT_PROGRESS.md` and `NEXT_CHAT_HANDOFF.md` (plus this README when the verified project checkpoint changes). It must fetch the files again to verify every claimed write. See `MASTER_PROJECT_RULES.md` for the binding workflow.
