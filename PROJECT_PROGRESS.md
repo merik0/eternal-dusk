@@ -188,3 +188,7 @@ Loading a valid campaign checkpoint now restores quest flags that are missing fr
 
 Added `tests/campaign_checkpoint_roundtrip.gd` to verify valid checkpoint persistence, defensive copying of quest flags, rejection of invalid checkpoint updates without overwriting the current checkpoint, and save/load round-trip. Added to `.github/workflows/godot-check.yml`. Test commit `c8dd5b061e54eed28fa67162e2f8f2d14847f8ff`; workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. CI run `48073951133` was in progress at last check; do not treat as passed until complete. No game code/assets/device build changed.
 **Checkpoint round-trip CI verified:** Run `48073951133` completed successfully on workflow commit `7cb45aaf824e84c4dfe8807c378c1f18c9b324a7`. The new test for checkpoint save/load, defensive copying and invalid-update protection passed, along with all existing regression and smoke tests. This is headless CI only; no Android phone test or APK export.
+
+## First-slice transition audit (2026-12-08)
+
+Inspected the current Ash Pass encounter trigger, Keeper/Inscription touch interactions, combat victory/reward/return and defeat/retry paths, checkpoint restore/save and latest CI. No new reproducible defect was confirmed; no gameplay code changed. Latest checked CI: run `48074566222`, commit `5ed1a52b816980ae7f13ef176ea748d1ffd01d83`, success. Headless CI only. Next: targeted phone-aspect-ratio layout/touch HUD audit, preserving the already approved orientation and touch controls.
