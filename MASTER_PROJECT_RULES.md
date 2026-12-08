@@ -29,6 +29,18 @@
 - Mobile requirements: touch controls, readable small-screen UI, scalable layouts, limited simultaneous objects/enemies, efficient assets, memory/performance budgets, save/resume reliability, and actual Android device testing.
 - Screen orientation is not declared fixed here. Do not decide it without approval/testing.
 
+## Approved visual direction — confirmed 2026-12-08
+
+The user approved the first reference image as the visual target and described the desired presentation as **Expedition 33-like**. Treat this as a high-level mood and presentation reference only, not a request to reproduce that game's protected content.
+
+- Target: cinematic, atmospheric, semi-stylized high-quality 3D dark fantasy.
+- Priorities: expressive but original character designs, detailed believable materials, strong silhouettes, layered lighting, atmospheric depth/fog, dramatic but readable combat framing, polished environmental composition, and clear mobile UI.
+- Keep the established Eternal Dusk identity, six original heroes, six canonical regions, story, bosses, combat rules and progression.
+- Do not copy Expedition 33 characters, creatures, costumes, environments, story, dialogue, UI, assets, animations or distinctive designs.
+- Build an original visual identity using the existing CHARACTER_ROSTER.md, ENVIRONMENT_ASSET_PLAN.md and UI_ASSET_PLAN.md as the source of truth.
+- This is an approved visual target, not a claim that these graphics or assets have already been produced or integrated.
+- Optimize every visual decision for Android performance and small-screen readability. Preserve the project's existing renderer/platform decisions.
+
 ## 3. Fixed roster and party rules
 
 There are **exactly six playable main heroes**:
