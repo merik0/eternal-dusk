@@ -265,3 +265,7 @@ At the beginning of every new chat:
 ## Final instruction
 
 **Do not make Eternal Dusk into a different game.** The user's approved decisions above and the linked canonical design documents are the specification. Preserve them, implement carefully for Android, verify before claiming completion, and ask before changing anything important.
+
+## New-chat continuity lock
+
+Every new assistant must follow the **Continuity lock** section in `NEXT_CHAT_HANDOFF.md`. The user explicitly requires continuation of this exact Eternal Dusk project without design drift. Do not invent or alter canon, do not restart/reboot the project, keep Android phone and touch-first constraints, inspect repository code before edits, and report only verified work. Repository documents are authoritative over chat summaries.
