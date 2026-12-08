@@ -545,13 +545,18 @@ func _finish_battle(victory: bool) -> void:
 		_log("Zafer! İlk savaş prototipi tamamlandı.")
 		if not battle_rewards_granted:
 			battle_rewards_granted = true
-			var rewards: Dictionary = GameSession.claim_battle_completion_rewards("oath_eater_trial", 180, 90, 5)
+			# The Ash Pass prototype reuses the Oath-Eater combat scene, but it is
+			# not the canonical Oath-Eater boss reward source. Keep its rewards
+			# separate so this early encounter cannot consume the main-quest loot.
+			var is_ash_pass_encounter := bool(GameSession.story_flags.get("ash_pass_first_encounter_started", false))
+			var reward_source := "ash_pass_first_encounter" if is_ash_pass_encounter else "oath_eater_trial"
+			var rewards: Dictionary = GameSession.claim_battle_completion_rewards(reward_source, 180, 90, 5)
 			var reward_lines: Array[String] = ["KAZANILAN ÖDÜLLER"]
 			reward_lines.append("%d ortak XP  •  %d Soluk Akçe  •  %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			_log("GANİMET: %d ortak XP • %d Soluk Akçe • %d Yankı Kristali" % [rewards["xp_each"], rewards["embers"], rewards["dusk_shards"]])
 			for level_up in rewards["level_ups"]:
 				_log("ORTAK SEVİYE %d%s" % [level_up["level"], " • Ustalık dönüm noktası!" if level_up["milestone"] else ""])
-			var fixed_loot: Dictionary = GameSession.claim_fixed_battle_loot("oath_eater_trial")
+			var fixed_loot: Dictionary = GameSession.claim_fixed_battle_loot("oath_eater_trial") if not is_ash_pass_encounter else {"items": [], "soluk_akce": 0, "yanki_kristali": 0}
 			if not fixed_loot["items"].is_empty():
 				var catalog: Dictionary = GameSession.get_equipment_catalog()
 				var item_names: Array[String] = []
