@@ -1,6 +1,6 @@
 extends SceneTree
 
-const KEEPER_SCRIPT = preload("res://scripts/waystone_keeper.gd")
+const KEEPER_SCRIPT = load("res://scripts/waystone_keeper.gd")
 const SAVE_PATH := "user://eternal_dusk_save.json"
 const TEST_TIMEOUT_SECONDS := 45.0
 
@@ -36,7 +36,7 @@ func _run() -> void:
 	world.add_child(ui_layer)
 	root.add_child(world)
 
-	var keeper := Area3D.new()
+	var keeper: Variant = Area3D.new()
 	keeper.name = "WaystoneKeeper"
 	keeper.set_script(KEEPER_SCRIPT)
 	world.add_child(keeper)
